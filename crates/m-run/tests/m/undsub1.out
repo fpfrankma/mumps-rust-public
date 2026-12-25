@@ -1,0 +1,42 @@
+W $G(Y(U)) => 
+W $G(Y(U,1/0)) => DIVZERO, Attempt to divide by zero
+W $G(X(U)) => LVUNDEF, Undefined local variable: U
+W $G(X(5,U)) => 
+W $G(X(1,U)) => 
+W $G(X(2,U)) => LVUNDEF, Undefined local variable: U
+W $G(X(U,2)) => LVUNDEF, Undefined local variable: U
+W $D(Y(U)) => 0
+W $D(X(1,U)) => 0
+W $D(X(2,U)) => LVUNDEF, Undefined local variable: U
+W $D(X(5,U,7)) => 0
+W $O(Y(U)) => 
+W $O(Y(U,1)) => 
+W $O(X(1,U)) => 
+W $O(X(5,U)) => 
+W $O(X(5,U,1)) => 
+W $O(X(2,U)) => LVUNDEF, Undefined local variable: U
+W $Q(Y(U)) => 
+W $Q(X(5,U)) => 
+K Y(U) => 
+K X(5,U) => 
+ZK X(5,U) => 
+W Y(U) => LVUNDEF, Undefined local variable: U
+W X(5,U) => LVUNDEF, Undefined local variable: U
+W X(5,6) => LVUNDEF, Undefined local variable: X(5
+M Z=X(5,U) => 
+M X(5,U)=X(2) => LVUNDEF, Undefined local variable: U
+W $NA(X(5,U)) => LVUNDEF, Undefined local variable: U
+W $I(X(5,U)) => LVUNDEF, Undefined local variable: U
+S X(5,U)=1 => LVUNDEF, Undefined local variable: U
+S $P(X(5,U),",")=1 => LVUNDEF, Undefined local variable: U
+D P(X(5,U)) => LVUNDEF, Undefined local variable: U
+S Z=X(5,U)+1 => LVUNDEF, Undefined local variable: U
+W $G(X(5,U),7) => 7
+S Y=1 W $G(Y(U)) => 
+S Y=1 W $D(Y(U)) => 0
+S Y(1)=1 K Y(1) W $G(Y(U)) => 
+W $G(@"X(5,U)") => LVUNDEF, Undefined local variable: U
+W $G(@"X"@(5,U)) => LVUNDEF, Undefined local variable: U
+W $G(X(5,U(1))) => LVUNDEF, Undefined local variable: U(1)
+W $G(X(5,U+1)) => LVUNDEF, Undefined local variable: U
+ => 

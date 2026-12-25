@@ -1,0 +1,5 @@
+size 66 300
+run A
+file A A ;\x0a F I="E","ES","ESC","ESCA","ESCAPE","ESCAPES","ESCAPESX","C","CH","CHA","CHAR","CHARACTER","CHARACTERS","NOE","NOES","NOESC","NOESCAPES","NOC","NOCH","NOCHA","NOCHAR","NO","","esc","NOFILTER","ESCAPES,CHARACTERS","CHAR,X","ESC,","ESC X",",ESC" D T(I,"NOFILTER"),T(I,"FILTER=""ESC"":FILTER=""CHAR""")\x0a U $P:NOFILTER W "DONE"\x0a Q\x0aT(I,P) N Z U @("$P:(WIDTH=0:"_P_")") U $P:FILTER=I ZSHOW "D":Z W !,"{",I,"|",$E(P),"} ",$P($P($G(Z("D",1)),"FIL=",2),"TTSYNC"),!\x0a Q\x0a
+< DONE
+= 200

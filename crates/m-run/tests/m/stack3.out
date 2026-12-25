@@ -1,0 +1,4 @@
+-run stack3|stack3^stack3|stack3 W $ST(0),"|",$ST(0,"PLACE"),"|",$ST(0,"MCODE"),"|",$ST(0,"ECODE"),"|",$ST(1),"|",$ST(-1),"|",$ST(1,"PLACE"),!|||0|
+1:-run stack3 stack3+1^stack3,DO A^stack3, ,
+2:-run stack3 stack3+1^stack3,XECUTE @,DO A^stack3, ,
+3:-run stack3 stack3+1^stack3,$$ B^stack3,DO B+1^stack3,DO A^stack3, ,

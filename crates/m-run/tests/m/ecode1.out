@@ -1,0 +1,23 @@
+,U1,U2,|150379506,A^ecode1,%YDB-E-SETECODE, Non-empty value assigned to $ECODE (user-defined error trap)
+,M6,|150379506,B^ecode1,%YDB-E-SETECODE, Non-empty value assigned to $ECODE (user-defined error trap)
+,Z150373850,|150379506,C^ecode1,%YDB-E-SETECODE, Non-empty value assigned to $ECODE (user-defined error trap)
+ok
+,M101,Z150379498,|150379498,E^ecode1,%YDB-E-INVECODEVAL, Invalid value for $ECODE (,U1)
+,M101,Z150379498,|150379498,F^ecode1,%YDB-E-INVECODEVAL, Invalid value for $ECODE (M6)
+,M9,Z150373210,|150373210,G^ecode1,%YDB-E-DIVZERO, Attempt to divide by zero
+,M7,Z150372994,|150372994,H^ecode1,%YDB-E-GVUNDEF, Global variable undefined: ^UND(1,"a")
+,M6,Z150373850,|150373850,I^ecode1,%YDB-E-LVUNDEF, Undefined local variable: A(1,"b")
+,Z150373642,|150373642,K^ecode1,%YDB-E-RPARENMISSING, Right parenthesis expected
+,M7,Z150372994,|150372994,L^ecode1,%YDB-E-GVUNDEF, Global variable undefined: ^UND(1,1)
+,M4,Z150373698,|150373698,M^ecode1,%YDB-E-SELECTFALSE, No argument to $SELECT was true
+,M13,Z150373194,|150373194,N^ecode1,%YDB-E-LABELMISSING, Label referenced but not defined: a
+ok
+,M92,Z150373506,|150373506,P^ecode1,%YDB-E-NUMOFLOW, Numeric overflow
+,M92,Z150373506,|150373506,Q^ecode1,%YDB-E-NUMOFLOW, Numeric overflow
+1.41421356237309515
+,M95,Z150376226,|150376226,R^ecode1,%YDB-E-NEGFRACPWR, Invalid operation: fractional power of negative number
+ok
+,Z150373170,|150373170,T^ecode1,%YDB-E-JUSTFRACT, Fraction specifier to $JUSTIFY cannot be negative
+,M2,Z150372818,|150372818,U^ecode1,%YDB-E-FNARGINC, Format specifiers to $FNUMBER are incompatible: "PT"
+,M9,Z150373210,|150373210,V^ecode1,%YDB-E-DIVZERO, Attempt to divide by zero
+150373498,W^ecode1,%YDB-E-NULSUBSC

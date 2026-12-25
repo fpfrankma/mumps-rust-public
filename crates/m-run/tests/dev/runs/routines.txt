@@ -1,0 +1,25 @@
+B	B ;\n S $ET="W $ZS,! H"\n R X W "1:",$ZEOF,! R X W "2:",$ZEOF,!\n Q\n
+C	C ;\n R X W "1:",$ZEOF,! U 0 R X W "2:",$ZEOF,!\n
+D	D ;\n W "abc" R X W X,1/0 W "z"\n
+E	E ;\n W $ZCMDLINE,"|",$P,"|",$I,"|",$ZMODE,"|",$ZEOF,!\n ZHALT 7\nX W "x"\n W $ZCMDLINE,"y" S A=1/0\nY W "last"\n
+H	H ;\n U 0:EXCEPTION="W ""ex"",$ZS,! H"\n R X W "1:",$ZEOF,! R X W "2:",$ZEOF,!\n 
+HA	HA ;\n W "abc"\n H\n
+PG	PG ;\n W "a",#,"b",#,!,#\n
+PH	PH ;\n W "a",#,"b",#,!,"abc"\n
+ET	ET ;\n S $ET="W $ZS,! H" W "abc",A\n
+G	G ;\n F  R X Q:$ZEOF  W X,"|",$X,"|",$Y,"|",$ZWRITE($KEY),"|",$ZWRITE($ZB),"|",$ZA,"|",$ZEOF,"|",$DEVICE,"|",$T,!\n W X,"|",$X,"|",$ZWRITE($KEY),$ZA,$DEVICE\n U 0 R X\n
+G1	G1 ;\n F I=1:1:4 R X#2 W X,"|",$X,"|",$ZWRITE($KEY),"|",$T,!\n R *X W X,! R *X:0 W X,$T,! R X:0 W X,$T,!\n
+I	I ;\n S A=5 W "x" B  W "y",!\n
+K	K ;\n S $ZT="W ""zt"",! ZG 1:XX" W A\n Q\nXX W "xx",! ZHALT 3\n
+L	L ;\n W $J("",32760),"abcdefghijklmnop",!\n W $X,!\n ZSHOW "D"\n U $P:WIDTH=20 W $J("",25),"x",!\n
+W	W ;\n U $P:NOWRAP W $J("x",40000),! W $X," ",$Y,! W "a",$C(13),"b",$C(8),"c",$C(9),"d",$X,! W ?5,"e",*65,*7,$X,!\n
+Z	Z ;\n ZHALT 300\n
+ZN	ZN ;\n ZHALT 256\n
+ZM	ZM ;\n ZHALT -1\n
+T1	T ;\n S A=1\n D SUB\n W "back",!\n D S2 W "after",!\n Q\nSUB ;\n W UNDEFD\n W "after",!\n Q\nBR W "x" B  W "y",! Q\nQ() Q 5\nS2 D S3 W "s2",! Q\nS3 W "s3" B\n W "s3b",! Q\nE N $ET S $ET="W ""T"",! B  W ""u"",!" W 1/0 W "no" Q\nF D F1 W "f",! Q\nF1 N $ZT S $ZT="B" W 1/0 Q\n
+T2	T ;\n S A=1\n D SUB\n W "back",!\n Q\nSUB ;\n W UNDEFD\n W "after",!\n Q\nS2 D S3 W "s2",! Q\nS3 W "s3" B\n W "s3b",! Q\nE N $ET S $ET="W ""T"",!" W 1/0 W "no" Q\nF N $ET S $ET="W ""trap"",! ZSHOW ""S"" S $EC="""" Q" W 1/0 Q\nG N $ZT S $ZT="W ""trap"",! ZSHOW ""S"" B  W ""c"",!" W 1/0 Q\nH N $ET S $ET="S $EC="""" B  W ""u"",!" W 1/0 W "no" Q\nK W $$KK W "k",! Q\nKK() B  Q 7\nL F I=1:1:3 W I B:I=2  W "x"\n W "L2",! Q\nM D  W "m",! Q\n . W 1 B  W 2\nN N $ET S $ET="W ""N"",! S $EC="""" Q" D S3 W "n",! Q\n
+T3	T ;\n S A=1\n D SUB\n W "back",!\n Q\nSUB ;\n W UNDEFD\n W "after",!\n Q\nS2 D S3 W "s2",! Q\nS3 W "s3" B\n W "s3b",! Q\nE N $ET S $ET="W ""T"",!" W 1/0 W "no" Q\nK W $$KK W "k",! Q\nKK() B  Q 7\nEB N $ET S $ET="B" W UNDEFD W "z",! Q\nI W "i",! B "S X=1/0" W "i2",! Q\nJ B "W 1" W "j2",! Q\nP TS ():SERIAL S X=$G(X)+1 W X,! B  W "p2",! TC  Q\nZ W "z" ZC  W "z2",! Q\n
+V3	V ;\n W "v",!\n W 1+\n S X=$FOO(1)\n W "w",! D NOLAB\n S $H=1 W "x",!\n Q\n
+V4	V ;\n W 1+\n Q\n
+V5	V ;\n W 1/0\n Q\n
+T6	T ;\nS2 D S3 W "s2",! Q\nS3 W "s3" B  W "c"\n W "s3b",! Q\nF F I=1:1:3 W I B:I=2  W "x"\n W "e",! Q\n

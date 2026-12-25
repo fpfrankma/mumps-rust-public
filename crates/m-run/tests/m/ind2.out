@@ -1,0 +1,13 @@
+
+ERR B^ind2,%YDB-E-INDEXTRACHARS  Indirection string contains extra trailing characters
+ERR C^ind2,%YDB-E-INDEXTRACHARS  Indirection string contains extra trailing characters
+ERR D^ind2,%YDB-E-LVUNDEF  Undefined local variable: UND
+ERR E^ind2,%YDB-E-LVUNDEF  Undefined local variable: UND
+ERR F^ind2,%YDB-E-EXPR  Expression expected but not found
+ERR G^ind2,%YDB-E-EXPR  Expression expected but not found
+ERR H^ind2,%YDB-E-STACKCRIT  Stack space critical
+ERR I^ind2,%YDB-E-RHMISSING  Right-hand side of expression expected
+ERR J^ind2,%YDB-E-INVCMD  Invalid command keyword encountered
+A=1
+A(1,2,3)=1
+ERR K^ind2,%YDB-E-EXPR  Expression expected but not found

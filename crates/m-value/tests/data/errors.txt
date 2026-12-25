@@ -1,0 +1,162 @@
+W X	LVUNDEF	,M6,Z150373850,	 Undefined local variable: X
+W X(1,"a")	LVUNDEF	,M6,Z150373850,	 Undefined local variable: X(1,"a")
+W ^X(1)	GVUNDEF	,M7,Z150372994,	 Global variable undefined: ^X(1)
+K ^X S X=^X(1,"a")	GVUNDEF	,M7,Z150372994,	 Global variable undefined: ^X(1,"a")
+S X="" W ^(1)	GVUNDEF	,M7,Z150372994,	 Global variable undefined: ^X(1,1)
+W 1/0	DIVZERO	,M9,Z150373210,	 Attempt to divide by zero
+W 1#0	DIVZERO	,M9,Z150373210,	 Attempt to divide by zero
+W 1\x5c0	DIVZERO	,M9,Z150373210,	 Attempt to divide by zero
+W 1E46*10	NUMOFLOW	,M92,Z150373506,	 Numeric overflow
+W +"1E99"	NUMOFLOW	,M92,Z150373506,	 Numeric overflow
+W (-1)**.5	NEGFRACPWR	,M95,Z150376226,	 Invalid operation: fractional power of negative number
+W 0**-1	DIVZERO	,M9,Z150373210,	 Attempt to divide by zero
+S X=$J("",1048577)	MAXSTRLEN	,M75,Z150373290,	 Maximum string length exceeded
+S $P(X,"a",2000000)=1	MAXSTRLEN	,M75,Z150373290,	 Maximum string length exceeded
+S $E(X,2000000)=1	MAXSTRLEN	,M75,Z150373290,	 Maximum string length exceeded
+S X=$J("",1048570),Y=X_X	MAXSTRLEN	,M75,Z150373290,	 Maximum string length exceeded
+S ^X($J("",2000))=1	GVSUBOFLOW	,Z150372986,	 Maximum combined length of subscripts exceeded,%YDB-I-GVIS, \x09\x09Global variable: ^X*
+S ^X("")=1	NULSUBSC	,Z150373498,	 Update failed because Null subscripts are not allowed for database file: /dev/shm/mq-040d62f42a/m.dat,%YDB-I-GVIS, \x09\x09Global variable: ^X("")
+S ^X=$J("",1048570)	REC2BIG	,M75,Z150373602,	 Record size (1048570) is greater than maximum (32767) for region: DEFAULT,%YDB-I-GVIS, \x09\x09Global variable: ^X
+D ^NOSUCH	ZLINKFILE	,Z150373978,	 Error while zlinking "NOSUCH",%YDB-E-FILENOTFND, File NOSUCH.m not found,%YDB-E-FILENOTFND, File NOSUCH.o not found
+D NOLAB	LABELMISSING	,M13,Z150373194,	 Label referenced but not defined: NOLAB
+D NOLAB^PROV	LABELMISSING	,M13,Z150373194,	 Label referenced but not defined: NOLAB
+D ONE+99^PROV	OFFSETINV	,M13,Z150375970,	 Entry point ONE+99 not valid
+G NOLAB	LABELMISSING	,M13,Z150373194,	 Label referenced but not defined: NOLAB
+G NOLAB^PROV	LABELMISSING	,M13,Z150373194,	 Label referenced but not defined: NOLAB
+G ^NOSUCH	ZLINKFILE	,Z150373978,	 Error while zlinking "NOSUCH",%YDB-E-FILENOTFND, File NOSUCH.m not found,%YDB-E-FILENOTFND, File NOSUCH.o not found
+D NOARG^PROV(1)	FMLLSTMISSING	,M20,Z150374466,	 The formal list is absent from a label called with an actual list: 
+D ARG1^PROV(1,2)	ACTLSTTOOLONG	,M58,Z150374474,	 More actual parameters than formal parameters: 
+W $$NOVAL^PROV()	QUITARGREQD	,M17,Z150374554,	 Quit from an extrinsic must have an argument
+D VAL^PROV	NOTEXTRINSIC	,M16,Z150374450,	 QUIT/ZHALT does not return to an extrinsic function: argument not allowed
+W $$NOSUCH^PROV()	LABELMISSING	,M13,Z150373194,	 Label referenced but not defined: NOSUCH
+W $S(0:1)	SELECTFALSE	,M4,Z150373698,	 No argument to $SELECT was true
+W $S(0:1,0:2)	SELECTFALSE	,M4,Z150373698,	 No argument to $SELECT was true
+W $R(0)	RANDARGNEG	,M3,Z150373586,	 Random number generator argument must be greater than or equal to one
+W $R(-1)	RANDARGNEG	,M3,Z150373586,	 Random number generator argument must be greater than or equal to one
+W $J(1,1,-1)	JUSTFRACT	,Z150373170,	 Fraction specifier to $JUSTIFY cannot be negative
+W $FN(1,"X")	FNUMARG	,Z150372842,	 $FNUMBER format specifier "X" contains an illegal character: "X"
+W $FN(1,"P+")	FNARGINC	,M2,Z150372818,	 Format specifiers to $FNUMBER are incompatible: "P+"
+W $FN(1,"",-1)	JUSTFRACT	,Z150373170,	 Fraction specifier to $JUSTIFY cannot be negative
+W $NA(X,-1)	FNNAMENEG	,Z150376002,	 Depth argument to $NAME cannot be negative
+W $QS("X(1)",-2)	NOSUBSCRIPT	,Z150379538,	 No such subscript found (-2)
+W $QL("X(")	NOCANONICNAME	,M90,Z150379530,	 Value is not a canonic name ("X(")
+W "a"?1Y	PATCLASS	,Z150373522,	 Illegal character class for pattern code
+W "a"?A	PATCODE	,M10,Z150373530,	 Illegal syntax for pattern
+W "a"?1	PATCLASS	,Z150373522,	 Illegal character class for pattern code
+W "a"?2.1A	PATUPPERLIM	,M10,Z150373562,	 Pattern code upper limit is less than lower limit
+W "a"?1"a	PATLIT	,Z150373538,	 Illegal character or unbalanced quotes for pattern literal
+W "a"?@"1Y"	PATCLASS	,Z150373522,	 Illegal character class for pattern code
+W @"X Y"	INDEXTRACHARS	,Z150373010,	 Indirection string contains extra trailing characters
+S @"1"=1	VAREXPECTED	,M39,Z150373866,	 Variable expected in this context
+S @"X("=1	EXPR	,Z150372778,	 Expression expected but not found
+S @"X"=1,@"X=2,"	VAREXPECTED	,M39,Z150373866,	 Variable expected in this context
+D @"1"	LABELMISSING	,M13,Z150373194,	 Label referenced but not defined: 1
+D @""	LABELEXPECTED	,Z150373186,	 Label expected in this context
+X "FOO"	INVCMD	,Z150373050,	 Invalid command keyword encountered
+X "S X"	EQUAL	,Z150372722,	 Equal sign expected but not found
+X "S X="	EXPR	,Z150372778,	 Expression expected but not found
+X "S X=1+"	RHMISSING	,Z150373610,	 Right-hand side of expression expected
+X "S X=(1"	RPARENMISSING	,Z150373642,	 Right parenthesis expected
+X "S X=1)"	SPOREOL	,Z150373706,	 Either a space or an end-of-line was expected but not found
+X "S 1=1"	VAREXPECTED	,M39,Z150373866,	 Variable expected in this context
+X "W $FOO(1)"	INVFCN	,Z150373058,	 Invalid function name
+X "W $FOO"	INVSVN	,M8,Z150373074,	 Invalid special variable name
+X "W $ZFOO"	INVSVN	,M8,Z150373074,	 Invalid special variable name
+X "W $ZFOO(1)"	INVFCN	,Z150373058,	 Invalid function name
+X "W $L()"	EXPR	,Z150372778,	 Expression expected but not found
+X "W $L(1,2,3)"	RPARENMISSING	,Z150373642,	 Right parenthesis expected
+X "W ""a"	SPOREOL	,Z150373706,	 Either a space or an end-of-line was expected but not found
+X "W 1  2"	CMD	,Z150372458,	 Command expected but not found
+X "K 1"	VAREXPECTED	,M39,Z150373866,	 Variable expected in this context
+X "N 1"	VAREXPECTED	,M39,Z150373866,	 Variable expected in this context
+X "F I"	EQUAL	,Z150372722,	 Equal sign expected but not found
+X "I =1"	EXPR	,Z150372778,	 Expression expected but not found
+X "S X=1 S"	SPOREOL	,Z150373706,	 Either a space or an end-of-line was expected but not found
+X "W:"	EXPR	,Z150372778,	 Expression expected but not found
+X "W:1"	SPOREOL	,Z150373706,	 Either a space or an end-of-line was expected but not found
+X "Q 1 2"	CMD	,Z150372458,	 Command expected but not found
+X "S:1=1 X=1:2"	SPOREOL	,Z150373706,	 Either a space or an end-of-line was expected but not found
+X "L +"	LKNAMEXPECTED	,Z150373218,	 An identifier is expected after a ^ in this context
+X "L 1"	LKNAMEXPECTED	,Z150373218,	 An identifier is expected after a ^ in this context
+X "D X("	EXPR	,Z150372778,	 Expression expected but not found
+X "D X(1"	COMMAORRPAREXP	,Z150372482,	 Comma or right parenthesis expected but not found
+X "W ^"	GBLNAME	,M29,Z150372874,	 Either an identifier or a left parenthesis is expected after a ^ in this context
+X "W ^1"	GBLNAME	,M29,Z150372874,	 Either an identifier or a left parenthesis is expected after a ^ in this context
+X "W $$"	LABELEXPECTED	,Z150373186,	 Label expected in this context
+X "W @"	EXPR	,Z150372778,	 Expression expected but not found
+X "W *"	EXPR	,Z150372778,	 Expression expected but not found
+X "S X=1,"	EXPR	,Z150372778,	 Expression expected but not found
+X "S (X,Y"	RPARENMISSING	,Z150373642,	 Right parenthesis expected
+X "S (X,Y)"	EQUAL	,Z150372722,	 Equal sign expected but not found
+X "W ""a""?1"	PATCLASS	,Z150373522,	 Illegal character class for pattern code
+X "S $X"	EQUAL	,Z150372722,	 Equal sign expected but not found
+X "S $ZV=1"	SVNOSET	,Z150373770,	 Cannot SET this special variable
+X "S $T=1"	SVNOSET	,Z150373770,	 Cannot SET this special variable
+X "S $FOO=1"	INVSVN	,M8,Z150373074,	 Invalid special variable name
+X "N $X"	SVNONEW	,Z150381178,	 Cannot NEW this special variable
+X "W X="	RHMISSING	,Z150373610,	 Right-hand side of expression expected
+X "W 1=="	RHMISSING	,Z150373610,	 Right-hand side of expression expected
+X "W 'X'"	SPOREOL	,Z150373706,	 Either a space or an end-of-line was expected but not found
+X "W #X"	SPOREOL	,Z150373706,	 Either a space or an end-of-line was expected but not found
+X "S X=1 ;c" X "W ~"	EXPR	,Z150372778,	 Expression expected but not found
+X "W 1E99"	NUMOFLOW	,M92,Z150373506,	 Numeric overflow
+X "U ""x"":FOO"	DEVPARUNK	,Z150372642,	 Deviceparameter unknown
+X "O ""x"":(FOO)"	DEVPARUNK	,Z150372642,	 Deviceparameter unknown
+X "J"	SPOREOL	,Z150373706,	 Either a space or an end-of-line was expected but not found
+X "H 1,"	EXPR	,Z150372778,	 Expression expected but not found
+X "M X"	EQUAL	,Z150372722,	 Equal sign expected but not found
+X "ZFOO"	INVCMD	,Z150373050,	 Invalid command keyword encountered
+X "TS X"	TPQUIT	,M42,Z150376082,	 Cannot QUIT out of a routine with an active transaction
+X "W $ZD(1,2,3,4,5,6)"	RPARENMISSING	,Z150373642,	 Right parenthesis expected
+U "nofile"	IONOTOPEN	,Z150373090,	 Attempt to USE an I/O device which has not been opened
+O "/nonexistent/x":READONLY	DEVOPENFAIL	,Z150379354,	 Error opening /nonexistent/x,%SYSTEM-E-ENO2, No such file or directory
+O "/nonexistent/x":(NEWVERSION)	DEVOPENFAIL	,Z150379354,	 Error opening /nonexistent/x,%SYSTEM-E-ENO2, No such file or directory
+O "/proc/version":READONLY U "/proc/version" F  R X	IOEOF	,Z150373082,	 Attempt to read past an end-of-file
+O "/proc/version":READONLY U "/proc/version" W 1	DEVICEREADONLY	,M62,Z150373618,	 Cannot write to read-only device
+U $P:WIDTH=-1	RMWIDTHPOS	,M72,Z150375962,	 File record size or width must be greater than zero
+U $P:FOO=1	DEVPARUNK	,Z150372642,	 Deviceparameter unknown
+R X#0	RDFLTOOSHORT	,M18,Z150375298,	 Length specified for fixed length read less than or equal to zero
+R X#-1:0	RDFLTOOSHORT	,M18,Z150375298,	 Length specified for fixed length read less than or equal to zero
+TC	TLVLZERO	,M44,Z150376058,	 Transaction is not in progress
+TRO	TLVLZERO	,M44,Z150376058,	 Transaction is not in progress
+TRO 1	TLVLZERO	,M44,Z150376058,	 Transaction is not in progress
+TRO -1	TLVLZERO	,M44,Z150376058,	 Transaction is not in progress
+TRE	TLVLZERO	,M44,Z150376058,	 Transaction is not in progress
+TS  L +^X TC  TC	TLVLZERO	,M44,Z150376058,	 Transaction is not in progress
+L +^X TS  L -^X	TPLOCK	,M41,Z150376074,	 Cannot release LOCK(s) held prior to current TSTART
+S $EC="foo"	INVECODEVAL	,M101,Z150379498,	 Invalid value for $ECODE (foo)
+S $EC=","	INVECODEVAL	,M101,Z150379498,	 Invalid value for $ECODE (,)
+S $EC=",U1,"	SETECODE	,U1,	 Non-empty value assigned to $ECODE (user-defined error trap)
+S $EC=",M6,"	SETECODE	,M6,	 Non-empty value assigned to $ECODE (user-defined error trap)
+S $EC=",Z1,"	SETECODE	,Z1,	 Non-empty value assigned to $ECODE (user-defined error trap)
+S $ZT="W ""a"" X" W 1/0	SPOREOL	,Z150373706,	 Either a space or an end-of-line was expected but not found
+S $ZTRAP="+" W 1/0	CMD	,Z150372458,	 Command expected but not found
+S $ET="W 1/" W 1/0	RHMISSING	,Z150373610,	 Right-hand side of expression expected
+W $ST(0,"FOO")	INVSTACODE	,Z150379514,	 Invalid value for second parameter of $STACK (FOO)
+D STACK^PROV	STACKCRIT	,Z150373738,	 Stack space critical
+ZGOTO 99	ZGOTOTOOBIG	,Z150373970,	 Cannot ZGOTO a level greater than present level
+W $ZD("a","FOO")	ZDATEFMT	,Z150373922,	 $ZDATE format string contains invalid character
+W $ZBITSTR(-1)	INVBITLEN	,Z150376154,	 Invalid size of the bit string
+W $ZBITGET("a",1)	INVBITSTR	,Z150376162,	 Invalid bit string
+W $ZBITGET($ZBITSTR(8,1),9)	INVBITPOS	,Z150376170,	 Invalid position in the bit string
+W $O(X,2)	ORDER2	,Z150376010,	 Invalid second argument to $ORDER.  Must be -1 or 1.
+W $D(1)	VAREXPECTED	,M39,Z150373866,	 Variable expected in this context
+W $ZPARSE("a","FOO")	ZPARSFLDBAD	,Z150373994,	 Illegal $ZPARSE() field parameter: FOO
+W $ZGETJPI(1,"FOO")	BADJPIPARAM	,Z150372386,	 FOO is not a legal parameter for $ZGETJPI()
+W $ZCONVERT("a","Q")	BADCASECODE	,Z150381058,	 Q is not a valid case conversion code
+W $VIEW("FOO")	VIEWNOTFOUND	,Z150374042,	 View parameter FOO not valid
+V "FOO"	VIEWNOTFOUND	,Z150374042,	 View parameter FOO not valid
+S X=$ZM(1) ZMESSAGE 150373850	LVUNDEF	,M6,Z150373850,	 Undefined local variable: 
+ZMESSAGE 150373850:"ZZ"	LVUNDEF	,M6,Z150373850,	 Undefined local variable: ZZ
+S X=$INCR(^X(""))	NULSUBSC	,Z150373498,	 $INCREMENT() failed because Null subscripts are not allowed for database file: /dev/shm/mq-040d62f42a/m.dat,%YDB-I-GVIS, \x09\x09Global variable: ^X("")
+K ^X S ^X("a")=$C(0) S X=^X("b")	GVUNDEF	,M7,Z150372994,	 Global variable undefined: ^X("b")
+S X=1 X X	CMD	,Z150372458,	 Command expected but not found
+S X="a" X X	INVCMD	,Z150373050,	 Invalid command keyword encountered
+D LAB^PROV(1,,3)	ACTLSTTOOLONG	,M58,Z150374474,	 More actual parameters than formal parameters: 
+S X(1)=1 D REF^PROV(.X(1))	COMMAORRPAREXP	,Z150372482,	 Comma or right parenthesis expected but not found
+H "a" H -1 W 1/0	DIVZERO	,M9,Z150373210,	 Attempt to divide by zero
+J ^NOSUCH:FOO	JOBPARUNK	,Z150373154,	 Job parameter unknown
+W $NEXT(X)	LVORDERARG	,Z150373258,	 Argument to local variable $NEXT must be subscripted
+W $TEXT(+1^NOSUCH),1/0	DIVZERO	,M9,Z150373210,	 Attempt to divide by zero
+W $C(1,2,3)#0	DIVZERO	,M9,Z150373210,	 Attempt to divide by zero
+S X=$ZSEARCH("a",999)	ZSRCHSTRMCT	,Z150374074,	 Search stream identifier out of range

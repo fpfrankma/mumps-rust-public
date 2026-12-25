@@ -1,0 +1,10 @@
+-run stack6:stack6+1^stack6: D A(1) W $$B(2),! X "D C" W !
+DO:A^stack6:A(X) F I=0:1:$ST W $ST(I),":",$ST(I,"PLACE"),":",$ST(I,"MCODE"),!
+-run stack6:stack6+1^stack6
+$$:B^stack6
+1
+-run stack6:stack6+1^stack6/XECUTE:@/DO:C^stack6/
+1 DO stack6+3^stack6  . W $ST," ",$ST($ST)," ",$ST($ST,"PLACE")," ",$ST($ST,"MCODE"),!
+0
+012310
+-run stack6 stack6+6^stack6 |||

@@ -1,0 +1,25 @@
+a2 3 150373850,A1^trap3,%YDB-E-LVUNDEF, Undefined local variable: UND
+no
+rest /W "outer ",$ST," ",$ZS,! S $EC=""
+A done /W !,"ERR ",$ZSTATUS,! H
+5
+b rest
+rest /W "outer ",$ST," ",$ZS,! S $EC=""
+B done /W !,"ERR ",$ZSTATUS,! H
+c2 2 3
+rest /W "outer ",$ST," ",$ZS,! S $EC=""
+C done /W !,"ERR ",$ZSTATUS,! H
+d 3
+d rest
+rest /W "outer ",$ST," ",$ZS,! S $EC=""
+D done /W !,"ERR ",$ZSTATUS,! H
+outer 1 150373850,E^trap3,%YDB-E-LVUNDEF, Undefined local variable: UND
+E done /W !,"ERR ",$ZSTATUS,! H
+/W 1
+W 2/
+rest /W "outer ",$ST," ",$ZS,! S $EC=""
+F done /W !,"ERR ",$ZSTATUS,! H
+g1 3
+g1 3
+g1 3
+G done /W !,"ERR ",$ZSTATUS,! H

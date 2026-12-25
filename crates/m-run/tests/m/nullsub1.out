@@ -1,0 +1,9 @@
+A("")=1
+A("",2)=3
+A(1)=4
+111|1||A("") A("",2)
+1,
+A^nullsub1,%YDB-E-NULSUBSC, Update failed because Null subscripts are not allowed for : ^G("") ,Z150373498,
+B^nullsub1,%YDB-E-NULSUBSC, Access or update failed because Null subscripts are not allowed for : ^G(1,"",2) ,Z150373498,
+C^nullsub1,%YDB-E-NULSUBSC, MERGE failed because Null subscripts are not allowed for : ^G("") ,Z150373498,
+nullsub1+3^nullsub1,%YDB-E-NULSUBSC, $DATA() failed because Null subscripts are not allowed for : ^G("") ,Z150373498,

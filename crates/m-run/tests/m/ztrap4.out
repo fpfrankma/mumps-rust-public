@@ -1,0 +1,6 @@
+zt 1 ztrap4+1^ztrap4,%YDB-E-DIVZERO, Attempt to divide by zero
+e2 3 ,M9,Z150373210,M6,Z150373850,
+e3 3
+noafter
+[][]
+nono

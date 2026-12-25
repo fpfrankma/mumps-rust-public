@@ -1,0 +1,19 @@
+
++0^FF 00 Z^ofs1,%YDB-E-LABELMISSING, Label referenced but not defined: +0^FF J^ofs1,%YDB-E-LABELEXPECTED, Label expected in this context
++1^FF 00 Z^ofs1,%YDB-E-LABELMISSING, Label referenced but not defined: +1^FF J^ofs1,%YDB-E-LABELEXPECTED, Label expected in this context
++2^FF 11 Z^ofs1,%YDB-E-LABELMISSING, Label referenced but not defined: +2^FF J^ofs1,%YDB-E-LABELEXPECTED, Label expected in this context
++-1^FF  D^ofs1,%YDB-E-OFFSETINV, Entry point +-1 not valid G^ofs1,%YDB-E-OFFSETINV, Entry point +-1 not valid Z^ofs1,%YDB-E-LABELMISSING, Label referenced but not defined: +-1^FF J^ofs1,%YDB-E-LABELEXPECTED, Label expected in this context
++5^FF 44 Z^ofs1,%YDB-E-LABELMISSING, Label referenced but not defined: +5^FF J^ofs1,%YDB-E-LABELEXPECTED, Label expected in this context
++6^FF  D^ofs1,%YDB-E-OFFSETINV, Entry point +6 not valid G^ofs1,%YDB-E-OFFSETINV, Entry point +6 not valid Z^ofs1,%YDB-E-LABELMISSING, Label referenced but not defined: +6^FF J^ofs1,%YDB-E-LABELEXPECTED, Label expected in this context
++7^FF  D^ofs1,%YDB-E-OFFSETINV, Entry point +7 not valid G^ofs1,%YDB-E-OFFSETINV, Entry point +7 not valid Z^ofs1,%YDB-E-LABELMISSING, Label referenced but not defined: +7^FF J^ofs1,%YDB-E-LABELEXPECTED, Label expected in this context
+FF+0^FF 00 Z^ofs1,%YDB-E-LABELMISSING, Label referenced but not defined: FF+0^FF
+FF+4^FF 44 Z^ofs1,%YDB-E-LABELMISSING, Label referenced but not defined: FF+4^FF
+FF+5^FF  D^ofs1,%YDB-E-OFFSETINV, Entry point FF+5 not valid G^ofs1,%YDB-E-OFFSETINV, Entry point FF+5 not valid Z^ofs1,%YDB-E-LABELMISSING, Label referenced but not defined: FF+5^FF J^ofs1,%YDB-E-JOBFAIL, JOB command failure,%YDB-I-TEXT, Job error in routine or label or offset specification.
+L+1^FF 44 Z^ofs1,%YDB-E-LABELMISSING, Label referenced but not defined: L+1^FF
+L+2^FF  D^ofs1,%YDB-E-OFFSETINV, Entry point L+2 not valid G^ofs1,%YDB-E-OFFSETINV, Entry point L+2 not valid Z^ofs1,%YDB-E-LABELMISSING, Label referenced but not defined: L+2^FF J^ofs1,%YDB-E-JOBFAIL, JOB command failure,%YDB-I-TEXT, Job error in routine or label or offset specification.
+L-1^FF  D^ofs1,%YDB-E-INDEXTRACHARS, Indirection string contains extra trailing characters G^ofs1,%YDB-E-INDEXTRACHARS, Indirection string contains extra trailing characters Z^ofs1,%YDB-E-LABELMISSING, Label referenced but not defined: L-1^FF J^ofs1,%YDB-E-INDEXTRACHARS, Indirection string contains extra trailing characters
+L+-1^FF 22 Z^ofs1,%YDB-E-LABELMISSING, Label referenced but not defined: L+-1^FF
+FF+-1^FF 00 Z^ofs1,%YDB-E-LABELMISSING, Label referenced but not defined: FF+-1^FF
++1.5^FF 00 Z^ofs1,%YDB-E-LABELMISSING, Label referenced but not defined: +1.5^FF J^ofs1,%YDB-E-LABELEXPECTED, Label expected in this context
+OFS+99  D^ofs1,%YDB-E-LABELMISSING, Label referenced but not defined: OFS G^ofs1,%YDB-E-LABELMISSING, Label referenced but not defined: OFS Z^ofs1,%YDB-E-LABELMISSING, Label referenced but not defined: OFS+99 J^ofs1,%YDB-E-JOBFAIL, JOB command failure,%YDB-I-TEXT, Job error in routine or label or offset specification.
+0014  W "1" Q|FF| W "2" Q12

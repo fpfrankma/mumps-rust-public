@@ -1,0 +1,136 @@
+	 D CL D PAIR(18) U "s":ZNOD
+	                       ^-----
+		At column 24, line 84, source module <D>/A.m
+%YDB-E-DEVPARUNK, Deviceparameter unknown
+0> 
+  X="undef" x2 y2 t1 k"ESTABLISHED|cli1|127.0.0.1" b"" a0 e0 d0 i"c"
+  X="abcdefghijkl" x12 y0 t1 k"" b"" a0 e0 d0 i"s"
+  X="undef" x14 y2 t1 k"ESTABLISHED|cli1|127.0.0.1" b"" a0 e0 d0 i"c"
+  X="abcdefghijkl" x24 y0 t1 k"" b"" a0 e0 d0 i"s"
+  X="undef" x1 y2 t1 k"ESTABLISHED|cli1|127.0.0.1" b"" a0 e0 d0 i"c"
+  X="undef" x12 y2 t1 k"ESTABLISHED|cli1|127.0.0.1" b"" a0 e0 d0 i"c"
+    c OPEN SOCKET TOTAL=1 CURRENT=0 
+            SOCKET[0]=cli1 DESC=<n> CONNECTED ACTIVE  NOTRAP  REMOTE=127.0.0.1@<port> LOCAL=127.0.0.1@<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+    s OPEN SOCKET TOTAL=2 CURRENT=1 
+            SOCKET[0]=srv1 DESC=<n> LISTENING PASSIVE  NOTRAP  PORT=<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+            SOCKET[1]=h<n> DESC=<n> CONNECTED ACTIVE  NOTRAP  REMOTE=::ffff:127.0.0.1@<port> LOCAL=::ffff:127.0.0.1@<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+  X="abcdefABCDEFGHIJK" x41 y0 t1 k"" b"" a0 e0 d0 i"s"
+1> 
+  X="undef" x0 y1 t1 k"ESTABLISHED|cli2|127.0.0.1" b"" a0 e0 d0 i"c"
+  X="ab<FF>cd|" x9 y0 t1 k"" b"" a0 e0 d0 i"s"
+  X="undef" x21 y0 t1 k"ESTABLISHED|cli2|127.0.0.1" b"" a0 e0 d0 i"c"
+    c OPEN SOCKET TOTAL=1 CURRENT=0 
+            SOCKET[0]=cli2 DESC=<n> CONNECTED ACTIVE  NOTRAP  REMOTE=127.0.0.1@<port> LOCAL=127.0.0.1@<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 
+                    DELIMITER "|" 
+    s OPEN SOCKET TOTAL=2 CURRENT=1 
+            SOCKET[0]=srv2 DESC=<n> LISTENING PASSIVE  NOTRAP  PORT=<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+            SOCKET[1]=h<n> DESC=<n> CONNECTED ACTIVE  NOTRAP  REMOTE=::ffff:127.0.0.1@<port> LOCAL=::ffff:127.0.0.1@<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+  X="x||y"_$C(13,10)_"z                q" x33 y0 t1 k"" b"" a0 e0 d0 i"s"
+    c OPEN SOCKET TOTAL=1 CURRENT=0 
+            SOCKET[0]=cli2 DESC=<n> CONNECTED ACTIVE  NOTRAP  REMOTE=127.0.0.1@<port> LOCAL=127.0.0.1@<port> 
+                    ZNODELAY  ZBFSIZE=4000 ZIBFSIZE=4000 NODELIMITER 
+    s OPEN SOCKET TOTAL=2 CURRENT=1 
+            SOCKET[0]=srv2 DESC=<n> LISTENING PASSIVE  NOTRAP  PORT=<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+            SOCKET[1]=h<n> DESC=<n> CONNECTED ACTIVE  NOTRAP  REMOTE=::ffff:127.0.0.1@<port> LOCAL=::ffff:127.0.0.1@<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+  X="ab" x35 y0 t1 k"" b"" a0 e0 d0 i"s"
+2> 
+  X="left" x4 y0 t1 k"" b"" a9 e1 d"1,Connection reset by peer" i"s"
+  X="left" x4 y0 t1 k"" b"" a9 e1 d"1,Connection reset by peer" i"s"
+  X="left" x4 y0 t1 k"" b"" a0 e0 d0 i"s"
+  X="left"_$C(10)_"x" x6 y0 t1 k"" b"" a9 e1 d"1,Connection reset by peer" i"s"
+3> 
+  X="undef" x3 y1 t1 k"ESTABLISHED|cli7|127.0.0.1" b"" a0 e0 d0 i"c"
+  X="abcde|fghij|kl|xy   |     |  z" x30 y0 t1 k"" b"" a0 e0 d0 i"s"
+  X="undef" x49 y2 t1 k"ESTABLISHED|cli7|127.0.0.1" b"" a0 e0 d0 i"c"
+  X="302/254/303" x77 y1 t1 k"" b"" a0 e0 d0 i"s"
+4> 
+    c OPEN SOCKET TOTAL=1 CURRENT=0 
+            SOCKET[0]=cli8 DESC=<n> CONNECTED ACTIVE  NOTRAP  REMOTE=127.0.0.1@<port> LOCAL=127.0.0.1@<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+    s OPEN SOCKET TOTAL=2 CURRENT=0 
+            SOCKET[0]=srv8 DESC=<n> LISTENING PASSIVE  NOTRAP  PORT=<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 
+                    DELIMITER "q" 
+            SOCKET[1]=h<n> DESC=<n> CONNECTED ACTIVE  NOTRAP  REMOTE=::ffff:127.0.0.1@<port> LOCAL=::ffff:127.0.0.1@<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+    c OPEN SOCKET TOTAL=1 CURRENT=0 
+            SOCKET[0]=cli8 DESC=<n> CONNECTED ACTIVE  NOTRAP  REMOTE=127.0.0.1@<port> LOCAL=127.0.0.1@<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+    s OPEN SOCKET TOTAL=1 CURRENT=0 
+            SOCKET[0]=srv8 DESC=<n> LISTENING PASSIVE  NOTRAP  PORT=<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 
+                    DELIMITER "q" 
+5> 
+    c OPEN SOCKET TOTAL=1 CURRENT=0 
+            SOCKET[0]=cli9 DESC=<n> CONNECTED ACTIVE  NOTRAP  REMOTE=127.0.0.1@<port> LOCAL=127.0.0.1@<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+    s OPEN SOCKET TOTAL=2 CURRENT=1 
+            SOCKET[0]=srv9 DESC=<n> LISTENING PASSIVE  NOTRAP  PORT=<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+            SOCKET[1]=h<n> DESC=<n> CONNECTED ACTIVE  NOTRAP  REMOTE=::ffff:127.0.0.1@<port> LOCAL=::ffff:127.0.0.1@<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 
+                    DELIMITER "z" 
+    EXCE="S B=1"
+6> 
+  X="undef" x3 y4 t1 k"CONNECT|h<n>|::ffff:127.0.0.1" b"" a0 e0 d"" i"s"
+  X="undef" x0 y0 t1 k"ESTABLISHED|cli10|127.0.0.1" b"" a0 e0 d0 i"c"
+7> 
+  X="" x0 y0 t1 k"" b"" a9 e1 d"1,Connection reset by peer" i"s"
+  ERR 150373082,A7+1^A,%YDB-E-IOEOF, Attempt to read past an end-of-file,%YDB-I-TEXT, Connection reset by peer I=s EC=,Z150373082, eof1 a9 d1,Connection reset by peer
+8> 
+  X=0 x0 y0 t1 k"" b"" a9 e1 d"1,Connection reset by peer" i"s"
+  ERR 150373082,A8+1^A,%YDB-E-IOEOF, Attempt to read past an end-of-file,%YDB-I-TEXT, Connection reset by peer I=s EC=,Z150373082, eof1 a9 d1,Connection reset by peer
+9> 
+  X="undef" x0 y1 t1 k"CONNECT|h<n>|::ffff:127.0.0.1" b"" a0 e0 d0 i"s"
+  X="undef" x0 y2 t1 k"CONNECT|h<n>|::ffff:127.0.0.1" b"" a9 e0 d"1,Broken pipe" i"s"
+  X="undef" x0 y3 t1 k"CONNECT|h<n>|::ffff:127.0.0.1" b"" a9 e0 d"1,Broken pipe" i"s"
+  X="" x0 y3 t1 k"" b"" a9 e1 d"1,Connection reset by peer" i"s"
+10> 
+  X="undef" x0 y1 t1 k"CONNECT|h<n>|::ffff:127.0.0.1" b"" a0 e0 d0 i"s"
+  ERR 150376602,A10+1^A,%YDB-E-SOCKWRITE, Write to a socket failed,%YDB-I-TEXT, Broken pipe I=s EC=,Z150376602, eof0 a9 d1,Broken pipe
+11> 
+NUMBER=2
+CURRENTINDEX=1
+DELIMITER=0|0||0
+HOWCREATED=LISTEN|ACCEPTED||CONNECT
+INDEX=|||
+IOERROR=0|0||0
+LOCALADDRESS=|::ffff:127.0.0.1||127.0.0.1
+MOREREADTIME=|||
+PARENT=|srv15||
+PROTOCOL=TCP6|TCP6||TCP
+REMOTEADDRESS=|::ffff:127.0.0.1||127.0.0.1
+SOCKETHANDLE=srv15|h<n>||cli15
+STATE=LISTENING|CONNECTED||CONNECTED
+TLS=|||
+ZBFSIZE=1024|1024||1024
+ZDELAY=1|1||1
+ZFF=|||
+ZIBFSIZE=131072|131072||131072
+1111
+12> 
+DELIMITER=1
+ZFF=f
+IOERROR=1
+MOREREADTIME=50
+ZDELAY=0
+13> 
+  ERR 150383386,A13+1^A,%YDB-E-ZSOCKETATTR, Attribute "FOO" invalid for $ZSOCKET function I=0 EC=,Z150383386, eof0 a0 d
+14> 
+|
+15> 
+  ERR 150373090,A15+1^A,%YDB-E-IONOTOPEN, Attempt to USE an I/O device which has not been opened I=0 EC=,Z150373090, eof0 a0 d
+16> 
+  ERR 150383394,A16+1^A,%YDB-E-ZSOCKETNOTSOCK, $ZSOCKET function called but device is not a socket I=0 EC=,Z150383394, eof0 a0 d
+17> 
+2|cd|ab||
+18> 
+  ERR 150372642,A18+1^A,%YDB-E-DEVPARUNK, Deviceparameter unknown I=s EC=,Z150372642, eof0 a0 d

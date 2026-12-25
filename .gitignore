@@ -1,0 +1,11 @@
+reference/
+target/
+work/
+
+# holds text from the unlicensed MVTS suite
+results/
+
+# written by running things
+__pycache__/
+*.mjo
+*.mje

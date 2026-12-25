@@ -1,0 +1,54 @@
+size 66 300
+file T T ;\x0a S A=1\x0a D SUB\x0a W "back",!\x0a Q\x0aSUB ;\x0a W UNDEFD\x0a W "after",!\x0a Q\x0aBR W "x" B  W "y",! Q\x0aQ() Q 5\x0a
+< @>
+= 100
+> D ^T\x0d
+= 60
+> W $ZLEVEL," ",A\x0d
+= 60
+> ZSHOW "S"\x0d
+= 60
+> ZC\x0d
+= 60
+> W "a"\x0d
+= 60
+> W "a",!\x0d
+= 60
+> \x0d
+= 60
+>   \x0d
+= 60
+> ; c\x0d
+= 60
+> S X=\x0d
+= 60
+> S X=1 W X,!\x0d
+= 60
+> Q\x0d
+= 60
+> D BR^T\x0d
+= 60
+> ZSHOW "S"\x0d
+= 60
+> Q\x0d
+= 60
+> W $ST,!\x0d
+= 60
+> D NO^T\x0d
+= 60
+> D ^NOSUCH\x0d
+= 60
+> W $$Q^T,!\x0d
+= 60
+> D Q^T\x0d
+= 60
+> G ^T\x0d
+= 60
+> ZG\x0d
+= 60
+> W $ZLEVEL\x0d
+= 60
+> F I=1:1:3 W I,!\x0d
+= 60
+> \x15H\x0d
+= 200

@@ -1,0 +1,5 @@
+0001y
+1001
+C^newsv1,%YDB-E-SVNONEW, Cannot NEW this special variable
+D^newsv1,%YDB-E-SVNONEW, Cannot NEW this special variable
+E^newsv1,%YDB-E-SVNOSET, Cannot SET this special variable

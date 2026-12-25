@@ -1,0 +1,28 @@
+size 66 300
+run A
+file A A ;\x0a S $ET="S EE=$ZS W ""ERR "",EE,! S $EC="""" Q"\x0a W "<1>" R X D Z(1)\x0a W "<2>" R X D Z(2)\x0a W "<3>" R X D Z(3)\x0a W "<4>" R X D Z(4)\x0a W "<5>" R X D Z(5)\x0a W "<6>" R X D Z(6)\x0a W "<7>" R X D Z(7)\x0a U $P:NOECHO W "<8>" R X D Z(8)\x0a Q\x0aZ(L) W "|",L,": ",$ZWRITE($G(X,"undef"))," x",$X," y",$Y," t",$T," k",$ZWRITE($KEY)," b",$ZWRITE($ZB)," a",$ZA," d",$DEVICE,! Q\x0aP(L) N A,B S A=$X,B=$Y U $P:WIDTH=300 W !,A," ",B D Z(L) U $P:WIDTH=10 Q\x0aDR N Y F  R *Y:0 Q:'$T\x0a Q\x0a
+< <1>
+= 40
+> abcd\x15e\x0d
+< <2>
+= 40
+> \x15e\x0d
+< <3>
+= 40
+> \x7f\x7fe\x0d
+< <4>
+= 40
+> ab\x7f\x7f\x7fe\x0d
+< <5>
+= 40
+> a\x09b\x7f\x7fe\x0d
+< <6>
+= 40
+> abc\x1b
+< <7>
+= 40
+> \x0d
+< <8>
+= 40
+> abc\x7f\x7fd\x0d
+= 1200

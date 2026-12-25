@@ -1,0 +1,22 @@
+zl=1 st=0 es=0 q=0
+do 2 1 DO 0
+x 1 0 -run stack4 stack4+2^stack4/ D A1 X "W ""x "",$ZL,"" "",$ST,"" "",$ST($ST),"" "",$ST($ST,""PLACE""),""/"",$ST($ST,""MCODE""),!"
+ex 2 1 $$ 1 t=1
+5
+blk 2 1 DO stack4+5^stack4
+0 -run stack4 stack4+6^stack4  F I=0:1:$ST W I," ",$ST(I)," ",$ST(I,"PLACE")," ",$ST(I,"MCODE"),!
+ztrap resume
+before 0
+trap 2 1 ,M6,Z150373850, 150373850,ZT+1^stack4,%YDB-E-LVUNDEF, Undefined local variable: Q
+before 1
+trap 2 1 ,M6,Z150373850,M6,Z150373850, 150373850,ZT+1^stack4,%YDB-E-LVUNDEF, Undefined local variable: Q
+before 2
+trap 2 1 ,M6,Z150373850,M6,Z150373850,M6,Z150373850, 150373850,ZT+1^stack4,%YDB-E-LVUNDEF, Undefined local variable: Q
+before 3
+1
+rest of line
+next line
+after ZT
+et 2 1 ,M6,Z150373850,M6,Z150373850,M6,Z150373850,M6,Z150373850, 150373850,ET+1^stack4,%YDB-E-LVUNDEF, Undefined local variable: UND 1
+
+ERR 150373850,ET+1^stack4,%YDB-E-LVUNDEF, Undefined local variable: UND

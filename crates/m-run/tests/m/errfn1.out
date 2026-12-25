@@ -1,0 +1,28 @@
+
+ERR 150373850,S0^errfn1,%YDB-E-LVUNDEF, Undefined local variable: Y T=0
+
+ERR 150373850,T1^errfn1,%YDB-E-LVUNDEF, Undefined local variable: Y T=0
+
+ERR 150373850,S0^errfn1,%YDB-E-LVUNDEF, Undefined local variable: Y T=0
+
+ERR 150373850,T1^errfn1,%YDB-E-LVUNDEF, Undefined local variable: Y T=0
+
+ERR 150373850,S0^errfn1,%YDB-E-LVUNDEF, Undefined local variable: Y T=0
+
+ERR 150373850,T1^errfn1,%YDB-E-LVUNDEF, Undefined local variable: Y T=0
+
+ERR 150373850,S0^errfn1,%YDB-E-LVUNDEF, Undefined local variable: Y T=0
+
+2
+ERR 150373850,S0^errfn1,%YDB-E-LVUNDEF, Undefined local variable: Y T=0
+
+2s1
+ERR 150373850,S1^errfn1,%YDB-E-LVUNDEF, Undefined local variable: UND T=0
+s23s1
+ERR 150373850,S1^errfn1,%YDB-E-LVUNDEF, Undefined local variable: UND T=0
+
+ERR 150373850,T4^errfn1,%YDB-E-LVUNDEF, Undefined local variable: Y T=0
+s2
+ERR 150373850,T5^errfn1,%YDB-E-LVUNDEF, Undefined local variable: Y T=0
+s2
+ERR 150373850,T6^errfn1,%YDB-E-LVUNDEF, Undefined local variable: Y T=0

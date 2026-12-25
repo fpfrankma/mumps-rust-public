@@ -1,0 +1,4 @@
+A^text2,%YDB-E-TEXTARG, Invalid argument to $TEXT function
+[]
+C^text2,%YDB-E-INDEXTRACHARS, Indirection string contains extra trailing characters
+a|b|d|

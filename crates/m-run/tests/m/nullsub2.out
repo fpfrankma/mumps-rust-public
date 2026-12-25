@@ -1,0 +1,66 @@
+W $G(^G(E)) => NULSUBSC, $GET() failed R= R=
+W $D(^G(E)) => NULSUBSC, $DATA() failed R= R=
+W $O(^G(E,1)) => NULSUBSC, Access or update failed R= R=
+S ^G(E)=1 => NULSUBSC, Update failed R= R=
+K ^G(E) => NULSUBSC, KILL failed R= R=
+W $G(^NO(E)) => NULSUBSC, $GET() failed R= R=
+W $D(^NO(E)) => NULSUBSC, $DATA() failed R= R=
+W ^NO(E) => NULSUBSC, $GET() failed R= R=
+K ^NO(E) => NULSUBSC, KILL failed R= R=
+ZK ^NO(E) => NULSUBSC, ZKILL/ZWITHDRAW failed R= R=
+M ^G(5)=^NO(E) =>  R=^G(5)
+M X=^NO(E) => NULSUBSC, $DATA() failed R= R=
+M ^NO(E)=^G(1) => NULSUBSC, $DATA() failed R= R=
+M ^NO(E)=^NO2(1) => NULSUBSC, $DATA() failed R= R=
+M ^G(5)=^G(E) =>  R=^G(5)
+M ^G=^G(1) => MERGEDESC, MERGE operation not possible. ^G(1) is a descendant of ^G. R=^G(1) R=^G(1)
+M ^G=^G(77) =>  R=^G
+M ^NO=^NO(1) =>  R=^NO
+M ^G(1)=^G => MERGEDESC, MERGE operation not possible. ^G(1) is a descendant of ^G. R=^G R=^G
+M ^G(2)=^G(2,9) =>  R=^G(2)
+M X=X(1) =>  R=^G(1,1)
+S X=1 M X=X(1) =>  R=^G(1,1)
+S X(1)=1 M X=X(1) => MERGEDESC, MERGE operation not possible. X(1) is a descendant of X. R=^G(1,1) R=^G(1,1)
+S X(1)=1 M X(5)=X => MERGEDESC, MERGE operation not possible. X(5) is a descendant of X. R=^G(1,1) R=^G(1,1)
+W $O(^NO(E,1)) => NULSUBSC, Access or update failed R= R=
+W $Q(^NO(E,1)) => NULSUBSC, Access or update failed R= R=
+S $P(^G(2,3),",",0)=9 =>  R=^G(1,1)
+S $P(^G(2,3),",",3,2)=9 =>  R=^G(1,1)
+S $E(^G(2,3),0)=9 =>  R=^G(1,1)
+S $P(^G(2,E),",",0)=9 =>  R=^G(1,1)
+S $P(^G(2,1/0),",",0)=9 => DIVZERO, Attempt to divide by zero R=^G(1,1) R=^G(1,1)
+S $P(^G(2,3),",",0)=1/0 => DIVZERO, Attempt to divide by zero R=^G(1,1) R=^G(1,1)
+S $P(^G(2,3),",",0)=$$F W A => 2 R=^G(1,1)
+S $P(X(3),",",0)=9 W $D(X) => 0 R=^G(1,1)
+W 0&$G(^G(2,E)) => 0 R=^G(2,"")
+W 0'&$G(^G(2,E)) => 1 R=^G(2,"")
+W 0'&$G(^G(2,3)) => 1 R=^G(2,3)
+W 0'&^G(2,E) => 1 R=^G(2,"")
+W 0'&^G(2,77) => 1 R=^G(2,77)
+W 0'&^NO(2,77) => 1 R=^NO(2,77)
+W 0'&$D(^G(2,E)) => 1 R=^G(2,"")
+W 1'!$G(^G(2,E)) => 0 R=^G(2,"")
+W 1'!(1/0) => 0 R=^G(1,1)
+W 1'!$$F W A => 01 R=^G(1,1)
+W 0'&(UND+^G(2,3)) => 1 R=^G(2,3)
+W 0'&($G(^G(2,3))+(1/0)) => 1 R=^G(2,3)
+W 0'&$O(^G(2,E)) => 1 R=^G(2,"")
+W 0'&($G(^G(2,3))]$$F) W A => 11 R=^G(2,3)
+W 0'&($$F+$G(^G(2,3))) W A => 11 R=^G(2,3)
+W 0'&$G(^G(2,$$F)) W A => 12 R=^G(2,1)
+I 0'&$G(^G(2,E)) =>  R=^G(2,"")
+S X=0'&$G(^G(2,E)) =>  R=^G(2,"")
+W 0'&^(5) => 1 R=^G(1,5)
+W '(0&^G(2,3)) => 1 R=^G(2,3)
+W '(0&^G(2,E)) => 1 R=^G(2,"")
+W '(0&$G(^G(2,E))) => 1 R=^G(2,"")
+W '(1!^G(2,E)) => 0 R=^G(2,"")
+W 0&^G(2,3) => 0 R=^G(2,3)
+W 0'&^G(E,3) => NULSUBSC, Access or update failed R= R=
+L ^G(E) W 1 => 1 R=^G(1,1)
+W $NA(^G(E)) => ^G("") R=^G(1,1)
+W $I(^G(E)) => NULSUBSC, $INCREMENT() failed R= R=
+S (^G(7),^G(E))=1 => NULSUBSC, Update failed R= R=
+W $D(^G) => 10 R=^G
+W ^("nope") => GVUNDEF, Global variable undefined: ^G(1 R=^G(1,"nope") R=^G(1,"nope")
+W ^G(1/0) => DIVZERO, Attempt to divide by zero R=^G(1,1) R=^G(1,1)

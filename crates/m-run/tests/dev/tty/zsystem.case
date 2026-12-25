@@ -1,0 +1,4 @@
+size 66 300
+run A
+file A A ;\x0a S $ET="S EE=$ZS W ""ERR "",EE,! S $EC="""" Q"\x0a ZSY "echo a; echo b 1>&2; exit 3" W $ZSY,!\x0a W "abc" ZSY "echo c" W $X,!\x0a Q\x0aZ(L) W "|",L,": ",$ZWRITE($G(X,"undef"))," x",$X," y",$Y," t",$T," k",$ZWRITE($KEY)," b",$ZWRITE($ZB)," a",$ZA," d",$DEVICE,! Q\x0aP(L) N A,B S A=$X,B=$Y U $P:WIDTH=300 W !,A," ",B D Z(L) U $P:WIDTH=10 Q\x0aDR N Y F  R *Y:0 Q:'$T\x0a Q\x0a
+= 1200

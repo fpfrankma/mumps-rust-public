@@ -1,0 +1,8 @@
+C^sv1,%YDB-E-SVNONEW, Cannot NEW this special variable 2
+c
+D^sv1,%YDB-E-SVNONEW, Cannot NEW this special variable 2
+d
+E^sv1,%YDB-E-SVNOSET, Cannot SET this special variable 2
+e
+F^sv1,%YDB-E-SVNOSET, Cannot SET this special variable 1
+end

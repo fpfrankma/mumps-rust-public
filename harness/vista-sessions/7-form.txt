@@ -1,0 +1,45 @@
+# A ScreenMan form with several pages, wrong and right values, SAVE and EXIT
+< ?1h\e=
+> S DUZ=1,DUZ(0)="@",DTIME=60,U="^" D DT^DICRW,HOME^%ZIS S DA=1,DR="[XUEXISTING USER]",DDSFILE=200 D ^DDS
+< R,ONE                           \e[4;12H
+>> \e[B
+< 45m                              \e[5;12H
+> ^
+< 45m                              \e[24;10H
+> ^INITIAL
+< DBA  \e[4;65H
+> TOOLONGX
+< DBA  \e[4;65H
+> ?
+< DBA  \e[4;65H
+> ONE
+< 45m                              \e[5;12H
+> UNO
+< No// \e[K
+> NO
+< 45m                              \e[5;12H
+> 
+< 45m          \e[5;65H
+> ^
+< 45m                              \e[24;10H
+> ^DOB
+< 45m           \e[6;65H
+> 13 FOO 1970
+< exit: 
+> 13 MAR 1970
+< 45m           \e[6;65H
+>> \eOP\e[B
+< 45m               \e[5;22H
+>> \e[B
+< 600  \e[6;31H
+>> \eOP\e[A
+< R,ONE                           \e[4;12H
+> ^
+< 45m                              \e[24;10H
+> SAVE
+< 45m                              \e[24;10H
+> EXIT
+< ?1h\e=
+> W $P(^VA(200,1,0),"^",2)," ",$P(^(1),"^",3),!
+< ?1h\e=
+> HALT

@@ -1,0 +1,51 @@
+size 66 300
+< @>
+= 100
+> RECALL\x0d
+= 60
+> RECALL 1\x0d
+= 60
+> \x0d
+= 60
+> rec W\x0d
+= 60
+> recall ZZ\x0d
+= 60
+> W 1\x0d
+= 60
+> W 2\x0d
+= 60
+> S A=1\x0d
+= 60
+> W 2\x0d
+= 60
+> RECALL\x0d
+= 60
+> RECALL 2\x0d
+= 60
+> \x0d
+= 60
+> RECALL S\x0d
+= 60
+> \x15
+= 60
+> RECALL W\x0d
+= 60
+> \x05,!\x0d
+= 60
+> REC\x0d
+= 60
+> RECALLX\x0d
+= 60
+> recall  2 \x0d
+= 60
+> \x15
+= 60
+> RECALL 0\x0d
+= 60
+> RECALL -1\x0d
+= 60
+> recall 33\x0d
+= 60
+> \x15H\x0d
+= 200

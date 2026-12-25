@@ -1,0 +1,19 @@
+121 DO L1^stack1 L1 W $ST,$ZL,$ES," ",$ST(1)," ",$ST(1,"PLACE")," ",$ST(1,"MCODE")," ",$ST(0,"PLACE")," ",$ST(-1),! Q stack1+1^stack1 1
+121 $$ L2^stack1
+DO L2+1^stack1 L2^stack1 L2() W $ST,$ZL,$ES," ",$ST(1)," ",$ST(1,"PLACE"),! D  Q 1
+1 DO L3^stack1 L3 W $ST," ",$ST(1)," ",$ST(1,"PLACE")," ",$ST(1,"MCODE")," ",$ST(2)," ",$ST(2,"PLACE"),! Q  
+S:3 3 ,M9,Z150373210,
+0:-run stack1|stack1+4^stack1| D E1 W "after",!|
+1:DO|E1^stack1|E1 D E1A Q|
+2:DO|E1A^stack1|E1A W 1/0 Q|,M9,Z150373210,
+3:DO|SHOW^stack1|SHOW N I W "S:",$ST," ",$ST(-1)," ",$EC,! F I=0:1:$ST(-1) W I,":",$ST(I),"|",$ST(I,"PLACE"),"|",$ST(I,"MCODE"),"|",$ST(I,"ECODE"),!|
+after
+S:5 5 ,M6,Z150373850,
+0:-run stack1|stack1+5^stack1| S Z="D E2" X Z W "after2",!|
+1:XECUTE|@|D E2|
+2:DO|E2^stack1|E2 D  Q|
+3:DO|E2+1^stack1| . S X=$$E3()|
+4:$$|E3^stack1|E3() W UND Q 1|,M6,Z150373850,
+5:DO|SHOW^stack1|SHOW N I W "S:",$ST," ",$ST(-1)," ",$EC,! F I=0:1:$ST(-1) W I,":",$ST(I),"|",$ST(I,"PLACE"),"|",$ST(I,"MCODE"),"|",$ST(I,"ECODE"),!|
+after2
+0/-run stack1///stack1+6^stack1/ W $ST(-1),"/",$ST(0),"/",$ST(1),"/",$ST(5),"/",$ST(0,"PLACE"),"/",$ST(0,"MCODE"),"/",$ST(0,"ECODE"),!/

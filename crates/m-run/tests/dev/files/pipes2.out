@@ -1,0 +1,79 @@
+0> 
+a
+b
+1> 
+  X=1 x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"p"
+2> 
+abc
+  X="undef" x0 y1 t1 k<pid> b"" a0 e0 d0 i"p"
+  ERR 150382042,A2+1^A,%YDB-E-DEVICEWRITEONLY, Cannot read from a write-only device I=p EC=,Z150382042, eof0 a0 d0
+3> 
+  ERR 150373618,A3+1^A,%YDB-E-DEVICEREADONLY, Cannot write to read-only device I=p EC=,M62,Z150373618, eof0 a0 d0
+4> 
+  X="" x0 y0 t0 k"" b"" a0 e0 d0 i"p"
+  X="late" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"p"
+  X="" x0 y2 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"p"
+5> 
+  X="abc" x3 y0 t1 k"" b"" a0 e0 d0 i"p"
+  X="def" x6 y0 t0 k"" b"" a0 e0 d0 i"p"
+  X="gh" x8 y0 t1 k"" b"" a0 e0 d0 i"p"
+  X="i" x9 y0 t1 k"" b"" a0 e0 d0 i"p"
+6> 
+  X=97 x1 y0 t1 k"" b"" a0 e0 d0 i"p"
+  X=98 x2 y0 t1 k"" b"" a0 e0 d0 i"p"
+  X=-1 x2 y0 t0 k"" b"" a0 e0 d0 i"p"
+  X=99 x3 y0 t1 k"" b"" a0 e0 d0 i"p"
+7> 
+  X="undef" x1 y2 t1 k<pid> b"" a0 e0 d0 i"p"
+0
+  file o1.txt="abc"_$C(10,12)_"def"_$C(10,10)_"x"_$C(10)
+8> 
+  X="undef" x3 y0 t1 k<pid> b"" a0 e0 d0 i"p"
+  X="undef" x3 y2 t1 k<pid> b"" a0 e0 d0 i"p"
+0
+  file o2.txt="abc  abcdefgh  "
+9> 
+  X="undef" x3 y1 t1 k<pid> b"" a0 e0 d0 i"p"
+0
+  file o3.txt="abcde"_$C(10)_"fgh"_$C(10)
+10> 
+  X=1 x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"p"
+11> 
+?
+12> 
+13> 
+14> 
+15> 
+  X="" x0 y1 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"p"
+0
+16> 
+  ERR 150373618,A16+1^A,%YDB-E-DEVICEREADONLY, Cannot write to read-only device I=p EC=,M62,Z150373618, eof0 a0 d0
+17> 
+0 1
+18> 
+  ERR 32,A18+1^A,%SYSTEM-E-ENO32, Broken pipe I=p EC=,Z32, eof0 a9 d1,Broken pipe
+19> 
+  X="undef" x0 y0 t1 k<pid> b"" a0 e0 d0 i"p"
+EXC 150373082,A19+1^A,%YDB-E-IOEOF, Attempt to read past an end-of-file
+20> 
+  ERR 9,A20+1^A,%SYSTEM-E-ENO9, Bad file descriptor I=p EC=,Z150373082,Z9, eof0 a9 d1,Bad file descriptor
+21> 
+  X="a"_$C(13) x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"p"
+  X="b"_$C(9)_"c" x0 y2 t1 k$C(10) b$C(10) a0 e0 d0 i"p"
+22> 
+  X="undef" x0 y1 t1 k"" b"" a0 e0 d"" i"/dev/null"
+  X="" x0 y2 t1 k"" b"" a0 e1 d"" i"/dev/null"
+  ERR 150373082,A22+1^A,%YDB-E-IOEOF, Attempt to read past an end-of-file I=/dev/null EC=,Z150373082, eof1 a9 d
+23> 
+3
+hi
+0
+9
+24> 
+-9
+15
+130
+25> 
+abc
+  X="undef" x0 y1 t1 k<pid> b"" a0 e0 d0 i"p"
+  ERR 150382042,A25+1^A,%YDB-E-DEVICEWRITEONLY, Cannot read from a write-only device I=e EC=,Z150382042, eof0 a0 d

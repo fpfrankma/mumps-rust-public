@@ -1,0 +1,44 @@
+S (^(1),A)=1/Z => DIVZERO, Attempt to divide by zero R=^G R=^G
+S (A,^(1))=1/Z => DIVZERO, Attempt to divide by zero R=^G R=^G
+S (A,^(1))=$$F("f") => fGVNAKED, Illegal naked global reference R=^G R=^G
+S (^(1),A)=$$F("f") => fGVNAKED, Illegal naked global reference R=^G R=^G
+S ^(1)=1/Z => DIVZERO, Attempt to divide by zero R=^G R=^G
+S (^(1),A)=$D(^G(1,2)) =>  R=^G(1,1)
+S (A,^(1))=$D(^G(1,2)) =>  R=^G(1,1)
+S (^G(1),^(2,3))=5 ZWR ^G => ^G=0
+^G(1)=5
+^G(2,3)=5
+ R=^G(2,3)
+S (^G(1),^(2,3))=$D(^G(7,8)) ZWR ^G => ^G=0
+^G(1)=0
+^G(2,3)=0
+ R=^G(2,3)
+S (^G(1),^(2,3),^(4))=$D(^G(7,8)) ZWR ^G => ^G=0
+^G(1)=0
+^G(2,3)=0
+^G(2,4)=0
+ R=^G(2,4)
+S (A,^(1))=UND => LVUNDEF, Undefined local variable: UND R=^G R=^G
+S (^(1))=1/Z => DIVZERO, Attempt to divide by zero R=^G R=^G
+S ($P(A,","),^(1))=1/Z => DIVZERO, Attempt to divide by zero R=^G R=^G
+S (A,$P(^(1),",",2))=1/Z => DIVZERO, Attempt to divide by zero R=^G R=^G
+S (A(UND),^(1))=1/Z => LVUNDEF, Undefined local variable: UND R=^G R=^G
+S (^G(UND),A)=1/Z => LVUNDEF, Undefined local variable: UND R=^G R=^G
+S (^G(1/Z),A)=$$F("f") => DIVZERO, Attempt to divide by zero R=^G R=^G
+W 1_(1/Z) => 1DIVZERO, Attempt to divide by zero R=^G R=^G
+W X_(1/Z) => abcDIVZERO, Attempt to divide by zero R=^G R=^G
+W $L(X)_(1/Z) => 3DIVZERO, Attempt to divide by zero R=^G R=^G
+W $L(X)+1_(1/Z) => 4DIVZERO, Attempt to divide by zero R=^G R=^G
+W -X_(1/Z) => 0DIVZERO, Attempt to divide by zero R=^G R=^G
+W "a"_"b"_(1/Z) => abDIVZERO, Attempt to divide by zero R=^G R=^G
+W "a"_(X_(1/Z)) => aabcDIVZERO, Attempt to divide by zero R=^G R=^G
+W 'X_(1/Z) => 1DIVZERO, Attempt to divide by zero R=^G R=^G
+W X_(X=1)_(1/Z) => abc0DIVZERO, Attempt to divide by zero R=^G R=^G
+W X=1_(1/Z) => 0DIVZERO, Attempt to divide by zero R=^G R=^G
+W $D(A)_(1/Z) => 0DIVZERO, Attempt to divide by zero R=^G R=^G
+W $T_(1/Z) => 1DIVZERO, Attempt to divide by zero R=^G R=^G
+W $S(1:X)_(1/Z) => abcDIVZERO, Attempt to divide by zero R=^G R=^G
+W $$F("f")_(1/Z) => f1DIVZERO, Attempt to divide by zero R=^G R=^G
+W ^G_(1/Z) => 0DIVZERO, Attempt to divide by zero R=^G R=^G
+W $G(^G)_(1/Z) => 0DIVZERO, Attempt to divide by zero R=^G R=^G
+W X_(X!1)_X_(1/Z) => abc1abcDIVZERO, Attempt to divide by zero R=^G R=^G

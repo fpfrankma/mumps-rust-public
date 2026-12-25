@@ -1,0 +1,48 @@
+S ^G("")=1: %YDB-E-NULSUBSC, Update failed because Null subscripts are not allowed for database -GVIS, 		Global variable: ^G("")
+
+S ^G(1,"",2)=1: %YDB-E-NULSUBSC, Access or update failed because Null subscripts are not allowed for database -GVIS, 		Global variable: ^G(1,"",2)
+
+W $D(^G("")): %YDB-E-NULSUBSC, $DATA() failed because Null subscripts are not allowed for database -GVIS, 		Global variable: ^G("")
+
+W $D(^G("",1)): %YDB-E-NULSUBSC, Access or update failed because Null subscripts are not allowed for database -GVIS, 		Global variable: ^G("",1)
+
+W $G(^G(""),4): %YDB-E-NULSUBSC, $GET() failed because Null subscripts are not allowed for database -GVIS, 		Global variable: ^G("")
+
+W ^G(""): %YDB-E-NULSUBSC, $GET() failed because Null subscripts are not allowed for database -GVIS, 		Global variable: ^G("")
+
+W $O(^G("")): 1
+W $O(^G("",1)): %YDB-E-NULSUBSC, Access or update failed because Null subscripts are not allowed for database -GVIS, 		Global variable: ^G("",1)
+
+W $O(^G("","")): %YDB-E-NULSUBSC, Access or update failed because Null subscripts are not allowed for database -GVIS, 		Global variable: ^G("","")
+
+W $Q(^G("")): ^G(1)
+W $Q(^G("",1)): %YDB-E-NULSUBSC, Access or update failed because Null subscripts are not allowed for database -GVIS, 		Global variable: ^G("",1)
+
+K ^G(""): %YDB-E-NULSUBSC, KILL failed because Null subscripts are not allowed for database -GVIS, 		Global variable: ^G("")
+
+K ^G("",1): %YDB-E-NULSUBSC, Access or update failed because Null subscripts are not allowed for database -GVIS, 		Global variable: ^G("",1)
+
+ZK ^G(""): %YDB-E-NULSUBSC, ZKILL/ZWITHDRAW failed because Null subscripts are not allowed for database -GVIS, 		Global variable: ^G("")
+
+W $I(^G("")): %YDB-E-NULSUBSC, $INCREMENT() failed because Null subscripts are not allowed for database -GVIS, 		Global variable: ^G("")
+
+M ^G=A: %YDB-E-NULSUBSC, MERGE failed because Null subscripts are not allowed for database -GVIS, 		Global variable: ^G("")
+
+M ^G("")=A(1): %YDB-E-NULSUBSC, Update failed because Null subscripts are not allowed for database -GVIS, 		Global variable: ^G("")
+
+M B=^G(""): %YDB-E-NULSUBSC, $DATA() failed because Null subscripts are not allowed for database -GVIS, 		Global variable: ^G("")
+
+M B=^G("",1): %YDB-E-NULSUBSC, Access or update failed because Null subscripts are not allowed for database -GVIS, 		Global variable: ^G("",1)
+
+L ^G(""): 
+W $NA(^G("")): ^G("")
+S $P(^G(""),1)=1: %YDB-E-NULSUBSC, $GET() failed because Null subscripts are not allowed for database -GVIS, 		Global variable: ^G("")
+
+W $Q(^G(1,""),-1): ^G(1)
+W $O(^G(1,"",3),-1): %YDB-E-NULSUBSC, Access or update failed because Null subscripts are not allowed for database -GVIS, 		Global variable: ^G(1,"",3)
+
+ZWR ^G(""): %YDB-E-GVUNDEF, Global variable undefined: ^G("")
+
+W $ZP(^G("")): 1
+S ^G=$G(^G("")): %YDB-E-NULSUBSC, $GET() failed because Null subscripts are not allowed for database -GVIS, 		Global variable: ^G("")
+

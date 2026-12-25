@@ -1,0 +1,79 @@
+^G(1)=2
+^G(1,"b")=3
+^G(1,"b")
+A=1 ;*
+A(1,2)=$C(9)_"ab"_$C(0,1)_"z"
+A(1,2,3)=4
+A(9)=1
+A("x")="q""r"
+B=.5
+*P=A
+$ZTRAP=""
+A(1,2)=$C(9)_"ab"_$C(0,1)_"z"
+A=1
+A(1,2)=$C(9)_"ab"_$C(0,1)_"z"
+A(1,2,3)=4
+A(9)=1
+A("x")="q""r"
+A(1,2)=$C(9)_"ab"_$C(0,1)_"z"
+A(1,2,3)=4
+A=1
+A(1,2)=$C(9)_"ab"_$C(0,1)_"z"
+A(1,2,3)=4
+A(9)=1
+A("x")="q""r"
+B=.5
+X="A(1:2)"
+--
+Q("V",1)="A=1"
+Q("V",2)="A(1,2)=$C(9)_""ab""_$C(0,1)_""z"""
+Q("V",3)="A(1,2,3)=4"
+Q("V",4)="A(9)=1"
+Q("V",5)="A(""x"")=""q""""r"""
+Q("V",6)="B=.5"
+Q("V",7)="X=""A(1:2)"""
+--
+zwr6+7^zwr6
+^S("S",1)="Y^zwr6"
+^S("S",2)="zwr6+7^zwr6"
+        Indirection
+Y^zwr6
+zwr6+7^zwr6
+Y1^zwr6
+Y^zwr6
+zwr6+7^zwr6
+Z("S",1)="zwr6+7^zwr6"
+Z("V",1)="A=1"
+Z("V",2)="A(1,2)=$C(9)_""ab""_$C(0,1)_""z"""
+Z("V",3)="A(1,2,3)=4"
+Z("V",4)="A(9)=1"
+Z("V",5)="A(""x"")=""q""""r"""
+Z("V",6)="B=.5"
+Z("V",7)="X=""A(1:2)"""
+Z("V",8)="Y=1"
+Z("V",9)="Z(""S"",1)=""zwr6+7^zwr6"""
+ZWR ZZ: ERR E^zwr6,%YDB-E-LVUNDEF, Undefined local variable: ZZ
+
+ZWR ZZ(1): ERR E^zwr6,%YDB-E-LVUNDEF, Undefined local variable: ZZ
+
+ZWR A(77): ERR E^zwr6,%YDB-E-LVUNDEF, Undefined local variable: A(77)
+
+ZWR A(77,*): 
+ZWR ^ZZ: ERR E^zwr6,%YDB-E-GVUNDEF, Global variable undefined: ^ZZ
+
+ZWR ^G(9): ERR E^zwr6,%YDB-E-GVUNDEF, Global variable undefined: ^G(9)
+
+ZWR 1: ERR E^zwr6,%YDB-E-VAREXPECTED, Variable expected in this context
+ZSHOW "Q": ERR E^zwr6,%YDB-E-ZSHOWBADFUNC, An invalid information code was specified with ZSHOW or $ZJOBEXAM()
+
+ZSHOW 1: ERR E^zwr6,%YDB-E-ZSHOWBADFUNC, An invalid information code was specified with ZSHOW or $ZJOBEXAM()
+
+MLG:3,MLT:0
+ZAL ^A(1)
+LOCK ^A(1) LEVEL=1
+LOCK B LEVEL=1
+MLG:3,MLT:0
+ZAL ^A(1)
+--
+
+ERR 150381170,zwr6+10^zwr6,%YDB-E-SVNEXPECTED, Special variable expected in this context

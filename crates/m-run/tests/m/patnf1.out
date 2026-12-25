@@ -1,0 +1,56 @@
+""?1B 0
+""?1N1B 0
+""?.B %YDB-E-PATNOTFOUND, Current pattern table has no characters with pattern code B
+""?1AB 0
+""?1(1A,1B) 0
+""?1BQ 0
+""?0B1A 0
+""?1b 0
+""?1V 0
+"1"?1B %YDB-E-PATNOTFOUND, Current pattern table has no characters with pattern code B
+"1"?1N1B 0
+"1"?.B %YDB-E-PATNOTFOUND, Current pattern table has no characters with pattern code B
+"1"?1AB 0
+"1"?1(1A,1B) %YDB-E-PATNOTFOUND, Current pattern table has no characters with pattern code B
+"1"?1BQ %YDB-E-PATNOTFOUND, Current pattern table has no characters with pattern code BQ
+"1"?0B1A %YDB-E-PATNOTFOUND, Current pattern table has no characters with pattern code B
+"1"?1b %YDB-E-PATNOTFOUND, Current pattern table has no characters with pattern code B
+"1"?1V %YDB-E-PATNOTFOUND, Current pattern table has no characters with pattern code V
+"a"?1B %YDB-E-PATNOTFOUND, Current pattern table has no characters with pattern code B
+"a"?1N1B 0
+"a"?.B %YDB-E-PATNOTFOUND, Current pattern table has no characters with pattern code B
+"a"?1AB 1
+"a"?1(1A,1B) 1
+"a"?1BQ %YDB-E-PATNOTFOUND, Current pattern table has no characters with pattern code BQ
+"a"?0B1A %YDB-E-PATNOTFOUND, Current pattern table has no characters with pattern code B
+"a"?1b %YDB-E-PATNOTFOUND, Current pattern table has no characters with pattern code B
+"a"?1V %YDB-E-PATNOTFOUND, Current pattern table has no characters with pattern code V
+"abc"?1B 0
+"abc"?1N1B 0
+"abc"?.B %YDB-E-PATNOTFOUND, Current pattern table has no characters with pattern code B
+"abc"?1AB 0
+"abc"?1(1A,1B) 0
+"abc"?1BQ 0
+"abc"?0B1A 0
+"abc"?1b 0
+"abc"?1V 0
+U?1B %YDB-E-LVUNDEF, Undefined local variable: U
+
+U?1N1B %YDB-E-LVUNDEF, Undefined local variable: U
+
+U?.B %YDB-E-LVUNDEF, Undefined local variable: U
+
+U?1AB %YDB-E-LVUNDEF, Undefined local variable: U
+
+U?1(1A,1B) %YDB-E-LVUNDEF, Undefined local variable: U
+
+U?1BQ %YDB-E-LVUNDEF, Undefined local variable: U
+
+U?0B1A %YDB-E-LVUNDEF, Undefined local variable: U
+
+U?1b %YDB-E-LVUNDEF, Undefined local variable: U
+
+U?1V %YDB-E-LVUNDEF, Undefined local variable: U
+
+01
+ERR 150379754,patnf1+3^patnf1,%YDB-E-PATNOTFOUND, Current pattern table has no characters with pattern code B

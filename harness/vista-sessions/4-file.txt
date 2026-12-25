@@ -1,0 +1,198 @@
+= \a
+= Select SUB-FILE: 
+= Start with field: FIRST// 
+= STORE PRINT LOGIC IN TEMPLATE: 
+= DEVICE: 
+= Within NAME, Sort by: 
+= Heading (S/C): 
+= Replace 
+= // 
+= XECUTABLE 'HELP': 
+= 1>
+= (OPTIONAL): 
+= 'HELP'-PROMPT: 
+= WHEN POINTED TO: 
+< YDB>
+> S DUZ=1,DUZ(0)="@",DTIME=60,U="^" D DT^DICRW,HOME^%ZIS D P^DI
+< Select OPTION: 
+> 4
+< screen-mode version? YES// 
+> NO
+< Modify what File: 
+> ZZPET
+< as a new FILE? No// 
+> Y
+< FILE NUMBER: 
+> 999001
+< GLOBAL REFERENCE: 
+> 
+< Select FIELD: 
+> WEIGHT
+< )? No// 
+> Y
+< DATA TYPE OF WEIGHT: 
+> NUMERIC
+< INCLUSIVE LOWER BOUND: 
+> 0
+< INCLUSIVE UPPER BOUND: 
+> 500
+< MAXIMUM NUMBER OF FRACTIONAL DIGITS: 
+> 2
+< Select FIELD: 
+> BORN
+< )? No// 
+> Y
+< DATA TYPE OF BORN: 
+> DATE/TIME
+< Select FIELD: 
+> KIND
+< )? No// 
+> Y
+< DATA TYPE OF KIND: 
+> SET OF CODES
+< INTERNALLY-STORED CODE: 
+> D
+< WILL STAND FOR: 
+> DOG
+< INTERNALLY-STORED CODE: 
+> C
+< WILL STAND FOR: 
+> CAT
+< INTERNALLY-STORED CODE: 
+> 
+< Select FIELD: 
+> OWNER
+< )? No// 
+> Y
+< DATA TYPE OF OWNER: 
+> POINTER TO A FILE
+< POINT TO WHICH FILE: 
+> NEW PERSON
+< Select FIELD: 
+> NOTES
+< )? No// 
+> Y
+< DATA TYPE OF NOTES: 
+> WORD-PROCESSING
+< Select FIELD: 
+> 
+< Select OPTION: 
+> 1
+< Input to what File: 
+> ZZPET
+< EDIT WHICH FIELD: ALL// 
+> 
+< NAME: 
+> REX
+< (the 1ST)? No// 
+> Y
+< WEIGHT: 
+> heavy
+< WEIGHT: 
+> 12.5
+< BORN: 
+> JAN 5,2020
+< KIND: 
+> ?
+< KIND: 
+> D
+< OWNER: 
+> USER,ONE
+< 1>
+> A friendly dog.
+< 2>
+> Barks at the mailman.
+< 3>
+> 
+< EDIT Option: 
+> 
+< NAME: 
+> TOM
+< (the 2ND)? No// 
+> Y
+< WEIGHT: 
+> 4.25
+< BORN: 
+> 6/1/2021
+< KIND: 
+> CAT
+< OWNER: 
+> USER,TWO
+< 1>
+> 
+< NAME: 
+> 
+< Select OPTION: 
+> 5
+< Output from what File: 
+> ZZPET
+< NAME: 
+> REX
+< Another one: 
+> TOM
+< Another one: 
+> 
+< Select ZZPET NAME: 
+> 
+< Select OPTION: 
+> 3
+< Output from what File: 
+> ZZPET
+< -A- SEARCH FOR ZZPET FIELD: 
+> WEIGHT
+< -A- CONDITION: 
+> GREATER THAN
+< -A- GREATER THAN: 
+> 10
+< -B- SEARCH FOR ZZPET FIELD: 
+> BORN
+< -B- CONDITION: 
+> LESS THAN
+< DATE: 
+> T
+< -C- SEARCH FOR ZZPET FIELD: 
+> 
+< IF: 
+> A&B
+< OR: 
+> 
+< STORE RESULTS OF SEARCH IN TEMPLATE: 
+> 
+< First Print FIELD: 
+> NAME
+< Then Print FIELD: 
+> OWNER:NAME;"KEEPER"
+< Then Print FIELD: 
+> !WEIGHT
+< Then Print FIELD: 
+> 
+< Select OPTION: 
+> 8
+< Select DATA DICTIONARY UTILITY OPTION: 
+> 1
+< START WITH What File: 
+> ZZPET
+< Select DATA DICTIONARY UTILITY OPTION: 
+> 
+< Select OPTION: 
+> 1
+< Input to what File: 
+> ZZPET
+< EDIT WHICH FIELD: ALL// 
+> .01
+< THEN EDIT FIELD: 
+> 
+< NAME: 
+> TOM
+< NAME: TOM// 
+> @
+< SURE YOU WANT TO DELETE THE ENTIRE 
+> Y
+< NAME: 
+> ??
+< NAME: 
+> 
+< Select OPTION: 
+> 
+< YDB>
+> HALT

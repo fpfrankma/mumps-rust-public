@@ -1,0 +1,65 @@
+
+@>[?1h=W[C [C1[C [CW[C [CU[CN[CD[C[?1l>
+1
+%YDB-E-LVUNDEF, Undefined local variable: UND
+
+@>[?1h=W[C [C1[C/[C0[C,[C![C[?1l>
+%YDB-E-DIVZERO, Attempt to divide by zero
+
+@>[?1h=W[C [C"[Cx[C"[C [CW[C [C1[C/[C0[C[?1l>
+x
+%YDB-E-DIVZERO, Attempt to divide by zero
+
+@>[?1h=W[C [C$[CD[C([CA[C[?1l>
+%YDB-E-RPARENMISSING, Right parenthesis expected
+	W $D(A
+	      ^-----
+
+@>[?1h=f[Co[Co[C[?1l>
+%YDB-E-INVCMD, Invalid command keyword encountered
+	foo
+	^-----
+
+@>[?1h=W[C [C^[CN[CO[CG[C[?1l>
+%YDB-E-GVUNDEF, Global variable undefined: ^NOG
+
+@>[?1h=W[C [C^[C[?1l>
+%YDB-E-GBLNAME, Either an identifier or a left parenthesis is expected after a ^ in this context
+	W ^
+	   ^-----
+
+@>[?1h=S[C [C^[CX[C=[C1[C [CW[C [C^[CX[C[?1l>
+1
+@>[?1h=X[C [C"[CW[C [C1[C/[C0[C"[C[?1l>
+%YDB-E-DIVZERO, Attempt to divide by zero
+		At M source location +1^GTM$DMOD
+
+@>[?1h=S[C [CB[C=[C"[Ca[C"[C_[C$[CC[C([C1[C)[C,[CB[C([C1[C)[C=[C2[C [CZ[CW[CR[C[?1l>
+B="a"_$C(1)
+B(1)=2
+
+@>[?1h=D[C[?1l>
+
+@>[?1h=E[C[?1l>
+
+@>[?1h=W[C [C$[CZ[CS[C[?1l>
+150373210,+1^GTM$DMOD,%YDB-E-DIVZERO, Attempt to divide by zero
+@>[?1h=W[C [C$[CE[CC[CO[CD[CE[C[?1l>
+,M9,Z150373210,
+@>[?1h=S[C [C$[CE[CC[C=[C"[C,[CU[C1[C,[C"[C[?1l>
+%YDB-E-SETECODE, Non-empty value assigned to $ECODE (user-defined error trap)
+
+@>[?1h=O[C [C"[Ca[C.[Ct[Cx[Ct[C"[C:[CN[CE[CW[CV[CE[CR[CS[CI[CO[CN[C [CU[C [C"[Ca[C.[Ct[Cx[Ct[C"[C [CW[C [C"[Cq[C"[C,[C![C [CW[C [C$[CI[C[?1l>
+
+@>[?1h=W[C [C$[CI[C,[C![C[?1l>
+
+@>[?1h=U[C [C$[CP[C [CW[C [C$[CI[C[?1l>
+/dev/pts/5
+@>[?1h=W[C [C"[Ca[C"[C [CB[C [C [CW[C [C"[Cb[C"[C[?1l>
+a
+%YDB-I-BREAK, Break instruction encountered
+		At M source location +1^GTM$DMOD
+
+@>[?1h=Z[CC[C[?1l>
+b
+@>[?1h=H[C[?1l>

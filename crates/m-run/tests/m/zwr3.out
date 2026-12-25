@@ -1,0 +1,30 @@
+A=2 ;*
+A(1,2)=3
+A(9)=1
+*P=A
+--
+$TLEVEL=0
+$ECODE=""
+$ZLEVEL=1
+$TEST=1
+ZWR ZZ: ERR E^zwr3,%YDB-E-LVUNDEF, Undefined local variable: ZZ
+
+ZWR ZZ(1): ERR E^zwr3,%YDB-E-LVUNDEF, Undefined local variable: ZZ
+
+ZWR A(1): ERR E^zwr3,%YDB-E-LVUNDEF, Undefined local variable: A(1)
+
+ZWR A(1,2),B: A(1,2)=3
+ERR E^zwr3,%YDB-E-LVUNDEF, Undefined local variable: B
+
+ZWR A(,3): 
+ZWR A(1,2,3): ERR E^zwr3,%YDB-E-LVUNDEF, Undefined local variable: A(1,2,3)
+
+ZWR ^NO: ERR E^zwr3,%YDB-E-GVUNDEF, Global variable undefined: ^NO
+
+ZWR ^NO(1,*): ERR E^zwr3,%YDB-E-GVUNDEF, Global variable undefined: ^NO
+
+ZWR ?1"Q": 
+ZWR A("a":1): 
+ZWR ^(1,*): ERR E^zwr3,%YDB-E-GVNAKED, Illegal naked global reference
+
+ZWR A(77,*): 

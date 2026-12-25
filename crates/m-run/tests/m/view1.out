@@ -1,0 +1,6 @@
+1 0 [][][][1]1
+DEFAULT DEFAULT |M 1
+A^view1,%YDB-E-VIEWNOTFOUND, View parameter NOPE not valid
+B^view1,%YDB-E-VIEWNOTFOUND, View parameter NOPE not valid
+C^view1,%YDB-E-NOTGBL, Expected a global variable name starting with an up-arrow (^): abc
+1

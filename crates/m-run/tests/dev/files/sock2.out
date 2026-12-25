@@ -1,0 +1,143 @@
+0> 
+  @1 key="CONNECT|h<n>|::ffff:127.0.0.1" dev="" t1 b""
+  @2 key="ESTABLISHED|c2|127.0.0.1" dev=0 t1 b""
+  @3 key="ESTABLISHED|c2|127.0.0.1" dev=0 t1 b""
+  @4 key="CONNECT|h<n>|::ffff:127.0.0.1" dev=0 t1 b""
+  @5 key="" dev=0 t1 b""
+    c OPEN SOCKET TOTAL=1 CURRENT=0 
+            SOCKET[0]=cli1 DESC=<n> CONNECTED ACTIVE  NOTRAP  REMOTE=127.0.0.1@<port> LOCAL=127.0.0.1@<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+    s OPEN SOCKET TOTAL=4 CURRENT=0 
+            SOCKET[0]=srv1 DESC=<n> LISTENING PASSIVE  NOTRAP  PORT=<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+            SOCKET[1]=h<n> DESC=<n> CONNECTED ACTIVE  NOTRAP  REMOTE=::ffff:127.0.0.1@<port> LOCAL=::ffff:127.0.0.1@<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+            SOCKET[2]=c2 DESC=<n> CONNECTED ACTIVE  NOTRAP  REMOTE=127.0.0.1@<port> LOCAL=127.0.0.1@<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+            SOCKET[3]=h<n> DESC=<n> CONNECTED ACTIVE  NOTRAP  REMOTE=::ffff:127.0.0.1@<port> LOCAL=::ffff:127.0.0.1@<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+1> 
+  @1 key="" dev=0 t0 b""
+  X="to c2" x10 y0 t1 k"" b"" a0 e0 d0 i"s"
+  ERR 150377418,A1+1^A,%YDB-E-SOCKNOTFND, Socket nosuch not found I=s EC=,Z150377418, eof0 a0 d0
+2> 
+  @1 key="" dev="" t1 b""
+  @2 key="" dev="" t0 b""
+  @3 key="" dev="" t1 b""
+  @4 key="CONNECT|h<n>|::ffff:127.0.0.1" dev="" t1 b""
+    c OPEN SOCKET TOTAL=1 CURRENT=0 
+            SOCKET[0]=cli2 DESC=<n> CONNECTED ACTIVE  NOTRAP  REMOTE=127.0.0.1@<port> LOCAL=127.0.0.1@<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+    d OPEN SOCKET TOTAL=1 CURRENT=0 
+            SOCKET[0]=d DESC=<n> CONNECTED ACTIVE  NOTRAP  REMOTE=127.0.0.1@<port> LOCAL=127.0.0.1@<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+    s OPEN SOCKET TOTAL=3 CURRENT=2 
+            SOCKET[0]=srv2 DESC=<n> LISTENING PASSIVE  NOTRAP  PORT=<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+            SOCKET[1]=h<n> DESC=<n> CONNECTED ACTIVE  NOTRAP  REMOTE=::ffff:127.0.0.1@<port> LOCAL=::ffff:127.0.0.1@<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+            SOCKET[2]=h<n> DESC=<n> CONNECTED ACTIVE  NOTRAP  REMOTE=::ffff:127.0.0.1@<port> LOCAL=::ffff:127.0.0.1@<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+  @5 key="READ|h<n>|::ffff:127.0.0.1" dev="" t1 b""
+  @6 key="READ|h<n>|::ffff:127.0.0.1" dev="" t1 b""
+  X="x" x1 y0 t1 k"" b"" a0 e0 d0 i"s"
+  @7 key="READ|h<n>|::ffff:127.0.0.1" dev=0 t1 b""
+  X="y" x2 y0 t1 k"" b"" a0 e0 d0 i"s"
+  @8 key="" dev=0 t0 b""
+3> 
+  @1 key="READ|h<n>|::ffff:127.0.0.1" dev=0 t1 b""
+  @2 key="READ|h<n>|::ffff:127.0.0.1" dev=0 t1 b""
+  X="x" x3 y0 t1 k"" b"" a0 e0 d0 i"s"
+  X="" x3 y0 t0 k"" b"" a0 e0 d0 i"s"
+  @3 key="READ|h<n>|::ffff:127.0.0.1" dev=0 t1 b""
+  X="" x0 y0 t1 k"" b"" a9 e1 d"1,Connection reset by peer" i"s"
+  @4 key="READ|h<n>|::ffff:127.0.0.1" dev="1,Connection reset by peer" t1 b""
+  @5 key="" dev="" t1 b""
+    c OPEN SOCKET TOTAL=1 CURRENT=0 
+            SOCKET[0]=cli2 DESC=<n> CONNECTED ACTIVE  NOTRAP  REMOTE=127.0.0.1@<port> LOCAL=127.0.0.1@<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+    d CLOSED 
+    s OPEN SOCKET TOTAL=2 CURRENT=1 
+            SOCKET[0]=srv2 DESC=<n> LISTENING PASSIVE  NOTRAP  PORT=<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+            SOCKET[1]=h<n> DESC=<n> CONNECTED ACTIVE  NOTRAP  REMOTE=::ffff:127.0.0.1@<port> LOCAL=::ffff:127.0.0.1@<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+4> 
+  ERR 150377418,A4+1^A,%YDB-E-SOCKNOTFND, Socket nosuch not found I=0 EC=,Z150377418, eof0 a0 d
+5> 
+  @1 key="" dev="" t1 b""
+    c OPEN SOCKET TOTAL=1 CURRENT=0 
+            SOCKET[0]=cli3 DESC=<n> CONNECTED ACTIVE  NOTRAP  REMOTE=127.0.0.1@<port> LOCAL=127.0.0.1@<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+    d CLOSED 
+    s OPEN SOCKET TOTAL=1 CURRENT=0 
+            SOCKET[0]=srv3 DESC=<n> LISTENING PASSIVE  NOTRAP  PORT=<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+    c OPEN SOCKET TOTAL=1 CURRENT=0 
+            SOCKET[0]=cli3 DESC=<n> CONNECTED ACTIVE  NOTRAP  REMOTE=127.0.0.1@<port> LOCAL=127.0.0.1@<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+    d CLOSED 
+    s OPEN SOCKET TOTAL=0 CURRENT=-1 
+  ERR 150379162,A5+2^A,%YDB-E-NOSOCKETINDEV, There is no socket in the current socket device I=s EC=,Z150379162, eof0 a0 d
+6> 
+  @1 key="" dev=0 t1 b""
+    c CLOSED 
+    d CLOSED 
+    s OPEN SOCKET TOTAL=0 CURRENT=-1 
+  ERR 150379162,A6+1^A,%YDB-E-NOSOCKETINDEV, There is no socket in the current socket device I=s EC=,Z150379162, eof0 a9 d0
+7> 
+  ERR 150373090,A7+1^A,%YDB-E-IONOTOPEN, Attempt to USE an I/O device which has not been opened I=0 EC=,Z150373090, eof0 a0 d
+8> 
+  ERR 150377434,A8+1^A,%YDB-E-SOCKETEXIST, Socket L already exists I=0 EC=,M79,Z150377434, eof0 a0 d
+9> 
+0
+    c CLOSED 
+    d CLOSED 
+    s OPEN SOCKET TOTAL=1 CURRENT=0 
+            SOCKET[0]=L DESC=<n> LISTENING PASSIVE  NOTRAP  PORT=<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+10> 
+0
+    c CLOSED 
+    d CLOSED 
+    s CLOSED 
+0
+11> 
+  ERR 150383114,A11+1^A,%YDB-E-GETADDRINFO, Error in getting address info,%YDB-I-TEXT, Name or service not known I=0 EC=,Z150383114, eof0 a0 d
+12> 
+  ERR 150376338,A12+1^A,%YDB-E-INVPORTSPEC, Invalid port specification I=0 EC=,Z150376338, eof0 a0 d
+13> 
+  ERR 150376970,A13+1^A,%YDB-E-PROTNOTSUP, Protocol UDP not supported I=0 EC=,Z150376970, eof0 a0 d
+14> 
+  ERR 150376338,A14+1^A,%YDB-E-INVPORTSPEC, Invalid port specification I=0 EC=,Z150376338, eof0 a0 d
+15> 
+  ERR 150376338,A15+1^A,%YDB-E-INVPORTSPEC, Invalid port specification I=0 EC=,Z150376338, eof0 a0 d
+16> 
+  @1 key="LISTENING|srv4|<port>" dev="" t1 b""
+  @2 key="LISTENING|srv4|<port>" dev="" t1 b""
+  ERR 150377442,A16+1^A,%YDB-E-LISTENPASSBND, Controlmnemonic LISTEN can be applied to PASSIVE socket in the state BOUND only I=s EC=,M76,Z150377442, eof0 a0 d
+17> 
+  ERR 150376986,A17+1^A,%YDB-E-INVCTLMNE, Invalid control mnemonics I=s EC=,Z150376986, eof0 a0 d
+18> 
+  @1 key="" dev="" t0 b""
+  @2 key="READ|h<n>|::ffff:127.0.0.1" dev="" t0 b""
+19> 
+  @1 key="LISTENING|h<n>|<port>" dev="" t1 b""
+  X="" x0 y0 t0 k"" b"" a0 e0 d0 i"s"
+  X="undef" x0 y0 t0 k"" b"" a9 e0 d"1,Broken pipe" i"s"
+20> 
+1
+  @1 key="CONNECT|h<n>|::ffff:127.0.0.1" dev="" t1 b""
+    c OPEN SOCKET TOTAL=1 CURRENT=0 
+            SOCKET[0]=h<n> DESC=<n> CONNECTED ACTIVE  NOTRAP  REMOTE=127.0.0.1@<port> LOCAL=127.0.0.1@<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 
+                    DELIMITER "|" 
+    d CLOSED 
+    s OPEN SOCKET TOTAL=2 CURRENT=1 
+            SOCKET[0]=L DESC=<n> LISTENING PASSIVE  TRAP  PORT=<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 
+                    DELIMITER "|" 
+            SOCKET[1]=h<n> DESC=<n> CONNECTED ACTIVE  TRAP  REMOTE=::ffff:127.0.0.1@<port> LOCAL=::ffff:127.0.0.1@<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 
+                    DELIMITER "|" 
+  @2 key="ESTABLISHED|h<n>|127.0.0.1" dev=0 t1 b""

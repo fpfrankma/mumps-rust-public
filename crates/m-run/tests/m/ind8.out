@@ -1,0 +1,26 @@
+11xyyxy
+A=5
+A(1)="x"
+A(1,2)="y"
+A(1,3)="new"
+A(4)=4
+78
+A=7
+A(1)="x"
+A(1,2)="y"
+A(1,3)="new"
+A(4)=4
+A(5)=5
+A(6)=6
+00
+%YDB-E-INDEXTRACHARS
+%YDB-E-VAREXPECTED
+%YDB-E-EXPR
+%YDB-E-VAREXPECTED
+%YDB-E-VAREXPECTED
+a
+b    A
+yes0
+L2L1
+1
+1

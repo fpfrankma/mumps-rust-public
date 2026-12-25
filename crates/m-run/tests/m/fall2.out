@@ -1,0 +1,9 @@
+ok
+1150374442,T2^fall2,%YDB-E-FALLINTOFLST, Fall-through to a label with formallist is not allowed
+2ok
+150374442,T4^fall2,%YDB-E-FALLINTOFLST, Fall-through to a label with formallist is not allowed
+150374442,T5^fall2,%YDB-E-FALLINTOFLST, Fall-through to a label with formallist is not allowed
+150374442,T6^fall2,%YDB-E-FALLINTOFLST, Fall-through to a label with formallist is not allowed
+ok
+150374442,T8^fall2,%YDB-E-FALLINTOFLST, Fall-through to a label with formallist is not allowed
+3150374442,T9+2^fall2,%YDB-E-FALLINTOFLST, Fall-through to a label with formallist is not allowed

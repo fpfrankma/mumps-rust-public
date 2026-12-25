@@ -1,0 +1,49 @@
+# The screen form of Modify File Attributes: an existing field and a new one
+< ?1h\e=
+> S DUZ=1,DUZ(0)="@",DTIME=60,U="^" D DT^DICRW,HOME^%ZIS D P^DI
+< ION: 
+> 4
+< YES// 
+> 
+< ET// 
+> ZZPET
+< LD: 
+> WEIGHT
+< GHT                        \e[2;14H
+>> \e[B
+< 45m                                                            \e[4;18H
+>> \e[B
+< 45m                \e[5;18H
+>> \eOPH
+< exit: 
+> ^
+< 45m                                                            \e[6;18H
+> ^
+< 45m                              \e[24;10H
+> E
+< LD: 
+> COLOUR
+< No// 
+> Y
+< 6// 
+> 
+< OUR                        \e[2;14H
+>> \e[B
+< 45m                                                            \e[4;18H
+> F
+< 45m                \e[5;18H
+> 1
+< 45m                \e[5;18H
+> 12
+< 45m                \e[5;18H
+> 
+< 45m                                                            \e[6;18H
+> ^
+< 45m                              \e[24;10H
+> E
+< exit: 
+> 
+< 45m                              \e[24;10H
+> 
+< 45m                                                            \e[6;18H
+> HALT

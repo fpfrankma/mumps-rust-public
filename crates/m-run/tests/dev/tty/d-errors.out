@@ -1,0 +1,83 @@
+
+@>[?1h=D[C [C^[CT[C[?1l>
+%YDB-E-LVUNDEF, Undefined local variable: UNDEFD
+		At M source location SUB+1^T
+
+@>[?1h=W[C [C$[CZ[CL[CE[CV[CE[CL[C,[C"[C [C"[C,[CA[C[?1l>
+3 1
+@>[?1h=Z[CS[CH[CO[CW[C [C"[CS[C"[C[?1l>
+SUB+1^T    ($ZTRAP)
+    (Direct mode) 
+T+2^T
++1^GTM$DMOD    (Direct mode) 
+
+@>[?1h=Z[CC[C[?1l>
+%YDB-E-LVUNDEF, Undefined local variable: UNDEFD
+		At M source location SUB+1^T
+
+@>[?1h=W[C [C"[Ca[C"[C[?1l>
+a
+@>[?1h=W[C [C"[Ca[C"[C,[C![C[?1l>
+a
+
+@>[?1h=[?1l>
+
+@>[?1h= [C [C[?1l>
+
+@>[?1h=;[C [Cc[C[?1l>
+
+@>[?1h=S[C [CX[C=[C[?1l>
+%YDB-E-EXPR, Expression expected but not found
+	S X=
+	    ^-----
+
+@>[?1h=S[C [CX[C=[C1[C [CW[C [CX[C,[C![C[?1l>
+1
+
+@>[?1h=Q[C[?1l>
+
+@>[?1h=D[C [CB[CR[C^[CT[C[?1l>
+x
+%YDB-I-BREAK, Break instruction encountered
+		At M source location BR^T
+
+@>[?1h=Z[CS[CH[CO[CW[C [C"[CS[C"[C[?1l>
+BR^T    (Direct mode) 
+T+4^T    (Direct mode) 
+T+2^T
++1^GTM$DMOD    (Direct mode) 
+
+@>[?1h=Q[C[?1l>
+
+@>[?1h=W[C [C$[CS[CT[C,[C![C[?1l>
+3
+
+@>[?1h=D[C [CN[CO[C^[CT[C[?1l>
+%YDB-E-LABELMISSING, Label referenced but not defined: NO
+
+@>[?1h=D[C [C^[CN[CO[CS[CU[CC[CH[C[?1l>
+%YDB-E-ZLINKFILE, Error while zlinking "NOSUCH"
+%YDB-E-FILENOTFND, File NOSUCH.m not found
+%YDB-E-FILENOTFND, File NOSUCH.o not found
+
+@>[?1h=W[C [C$[C$[CQ[C^[CT[C,[C![C[?1l>
+5
+
+@>[?1h=D[C [CQ[C^[CT[C[?1l>
+%YDB-E-NOTEXTRINSIC, QUIT/ZHALT does not return to an extrinsic function: argument not allowed
+		At M source location Q^T
+
+@>[?1h=G[C [C^[CT[C[?1l>
+%YDB-E-LVUNDEF, Undefined local variable: UNDEFD
+		At M source location SUB+1^T
+
+@>[?1h=Z[CG[C[?1l>
+
+@>[?1h=W[C [C$[CZ[CL[CE[CV[CE[CL[C[?1l>
+1
+@>[?1h=F[C [CI[C=[C1[C:[C1[C:[C3[C [CW[C [CI[C,[C![C[?1l>
+1
+2
+3
+
+@>[?1h=H[C[?1l>

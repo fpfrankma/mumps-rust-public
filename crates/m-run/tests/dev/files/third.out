@@ -1,0 +1,149 @@
+0> 
+  X="line1" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="undef" x3 y0 t1 k"" b"" a0 e0 d0 i"e.txt"
+  X="line2" x0 y2 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+0
+0
+  file e.txt="abcd"_$C(10)
+1> 
+  X="line1" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X=108 x1 y1 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="ine" x4 y1 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X=2 x0 y2 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="line3" x0 y3 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="" x0 y4 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"c.txt"
+  ERR 150373082,A1+2^A,%YDB-E-IOEOF, Attempt to read past an end-of-file I=c.txt EC=,Z150373082, eof1 a9 d1,Device detected EOF
+2> 
+  X="lin" x3 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="e1" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="lin" x3 y1 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="e2" x0 y2 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="lin" x3 y2 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="e3" x0 y3 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="" x0 y4 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"c.txt"
+3> 
+  X=108 x1 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X=105 x2 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X=110 x3 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X=101 x4 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X=49 x5 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X=10 x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X=108 x1 y1 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X=105 x2 y1 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X=110 x3 y1 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X=101 x4 y1 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X=50 x5 y1 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X=10 x0 y2 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X=108 x1 y2 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X=105 x2 y2 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X=110 x3 y2 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X=101 x4 y2 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X=51 x5 y2 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X=10 x0 y3 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X=-1 x0 y4 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"c.txt"
+4> 
+  X="undef" x0 y0 t1 k"" b"" a0 e0 d"" i"c.txt"
+  file c.txt="line1"_$C(10)_"line2"_$C(10)_"line3"_$C(10)
+5> 
+  X="undef" x5 y0 t1 k"" b"" a0 e0 d"" i"c.txt"
+  X="undef" x0 y7 t1 k"" b"" a0 e0 d0 i"c.txt"
+  file c.txt="   a"_$C(10,10)_"line2"_$C(10)_"line3"_$C(10)
+6> 
+/dev/null OPEN 
+0 OPEN RMS STREAM NOWRAP 
+0-out OPEN FIFO STREAM NOWRAP 
+c.txt OPEN RMS 
+e.txt OPEN RMS 
+/dev/null OPEN 
+0 OPEN RMS STREAM NOWRAP 
+0-out OPEN FIFO STREAM NOWRAP 
+/dev/null OPEN 
+0 OPEN RMS STREAM NOWRAP 
+0-out OPEN FIFO STREAM NOWRAP 
+c.txt OPEN RMS STREAM READ NOWRAP 
+e.txt OPEN RMS FIXED REC=10 EXCE="Q"
+/dev/null OPEN 
+0 OPEN RMS STREAM NOWRAP 
+0-out OPEN FIFO STREAM NOWRAP 
+7> 
+  ERR 150373090,A7+2^A,%YDB-E-IONOTOPEN, Attempt to USE an I/O device which has not been opened I=0 EC=,Z150373090, eof0 a0 d
+8> 
+ok
+9> 
+  ERR 150373618,A9+2^A,%YDB-E-DEVICEREADONLY, Cannot write to read-only device I=c.txt EC=,M62,Z150373618, eof0 a0 d0
+10> 
+  X="line1" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="line2" x0 y2 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="line3" x0 y3 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="" x0 y3 t0 k"" b"" a0 e0 d0 i"c.txt"
+11> 
+12> 
+EX150379354,A12+1^A,%YDB-E-DEVOPENFAIL, Error opening zz1,%SYSTEM-E-ENO2, No such file or directory
+13> 
+  X="" x0 y4 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"c.txt"
+14> 
+<D>/c.txt
+<D>/e.txt
+15> 
+<D>/c.txt,<D>/c.txt,,<D>/e.txt
+<D>/c.txt,<D>/c.txt
+  ERR 150374074,A15+3^A,%YDB-E-ZSRCHSTRMCT, Search stream identifier out of range I=0 EC=,Z150379354,Z150374074, eof0 a0 d
+16> 
+<D>/a.b|/nosuch/a.b||<D>/a.b
+17> 
+  ERR 150373994,A17+1^A,%YDB-E-ZPARSFLDBAD, Illegal $ZPARSE() field parameter: FOO I=0 EC=,Z150373994, eof0 a0 d
+18> 
+<D>/<D>/
+19> 
+  ERR 150373986,A19+1^A,%YDB-E-ZPARSETYPE, Illegal TYPE argument to $ZPARSE(): FOO I=0 EC=,Z150373986, eof0 a0 d
+20> 
+<D>/x y.txt
+21> 
+  X="undef" x2 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  file c.txt="abcd   "
+22> 
+  X="undef" x1 y1 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="undef" x2 y1 t1 k"" b"" a0 e0 d0 i"c.txt"
+  file c.txt="abABCD"_$C(10)_"   "
+23> 
+  X="undef" x0 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="undef" x0 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="undef" x0 y2 t1 k"" b"" a0 e0 d0 i"c.txt"
+  file c.txt=$C(12)_"    a    "_$C(12)_"              "
+24> 
+  X="undef" x5 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="undef" x5 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  file c.txt="abcde"_$C(10)
+25> 
+  X="undef" x2 y1 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="undef" x3 y7 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="undef" x0 y8 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="undef" x5 y8 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="undef" x0 y9 t1 k"" b"" a0 e0 d0 i"c.txt"
+  file c.txt="abcde"_$C(10)_"AB   "_$C(10)_"     "_$C(10)_"     "_$C(10)_"  x"_$C(10)_"abcde"_$C(10)
+26> 
+  file c.txt="abcde"_$C(10)
+27> 
+  X="undef" x70000 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  file c.txt=32768:"ab                                                          ".."                                                            "_$C(10)
+28> 
+  X="undef" x100000 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="undef" x0 y1 t1 k"" b"" a0 e0 d0 i"c.txt"
+  file c.txt=100001:"                                                            ".."                                                            "_$C(10)
+29> 
+  X=32767:"                              " x32767 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X=32767:"                              " x65534 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+30> 
+  X=512:"                              " x0 y1 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X=512:"                              " x0 y2 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X=512:"                              " x0 y3 t1 k"" b"" a0 e0 d0 i"c.txt"
+31> 
+  X="undef" x512 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="undef" x512 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  file c.txt=512:"                                                            ".."                                                             "
+32> 
+  X="undef" x5 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  file c.txt="abcde"
+33> 
+  X="undef" x0 y1 t1 k"" b"" a0 e0 d0 i"c.txt"
+  file c.txt="abcde"

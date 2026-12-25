@@ -1,0 +1,15 @@
+et2 2 ,M9,Z150373210, 2 DO/ET2+1^etrap6// D ET2B/DO/ET2B^etrap6/,M9,Z150373210,/ET2B W 1/0,!
+et2 1 ,M9,Z150373210, 2 DO/ET2+1^etrap6// D ET2B/DO/ET2B^etrap6/,M9,Z150373210,/ET2B W 1/0,!
+end ec=
+cleared 
+after block
+ET3 rest
+ET3 ec= zs=150373850,ET3+2^etrap6,%YDB-E-LVUNDEF, Undefined local variable: UND
+exet
+77<ex ec=
+ex4b 1 2
+EX4 ec=
+ex5 2
+ex5 1
+
+ERR 150379578,EX5+1^etrap6,%YDB-E-ERRWETRAP, Error while processing $ETRAP,-YDB-E-LVUNDEF, Undefined local variable: UND2

@@ -1,0 +1,33 @@
+A=1
+A(2)=2
+B=3
+-
+B=3
+-
+A(1)=1
+A(2)=2
+B=3
+-
+A(2)=2
+B=3
+-
+A=1
+C=3
+-
+-
+001A=7 ;*
+*X=A
+A=7
+-
+021010
+A(2)=2
+-
+1
+A=5
+-
+^G=0
+^G(2)=2
+^G(1)
+^G(2)=2
+
+ERR 150372946,kill2+7^kill2,%YDB-E-GVNAKED, Illegal naked global reference

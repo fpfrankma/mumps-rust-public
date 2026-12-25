@@ -1,0 +1,93 @@
+	 O "p0":(NEWVERSION:OWNER=$E("RWD",1,9)) C "p0"
+	                                       ^-----
+		At column 40, line 38, source module <D>/A.m
+%YDB-E-DEVPARPROT, The protection specification is invalid
+	 O "p3":(NEWVERSION:SYSTEM=$E("Q",1,9)) C "p3"
+	                                      ^-----
+		At column 39, line 47, source module <D>/A.m
+%YDB-E-DEVPARPROT, The protection specification is invalid
+	 O "p4":(NEWVERSION:GROUP=$E("R W",1,9)) C "p4"
+	                                       ^-----
+		At column 40, line 50, source module <D>/A.m
+%YDB-E-DEVPARPROT, The protection specification is invalid
+0> 
+a => |<D>/a.g|<D>/a|<D>/a.m|<D>/a|a|
+a. => |<D>/a.|<D>/a.|<D>/a.|<D>/a.|a|.
+a.b => |<D>/a.b|<D>/a.b|<D>/a.b|<D>/a.b|a|.b
+/x/y => ||||||
+. => <D>/f.g|<D>/f.g|<D>/.m|<D>/*.m|<D>/||
+ => |<D>/f.g|<D>/.m|<D>/*.m|<D>/||
+1> 
+<D>/a.d|<D>/a.s|<D>/a|<D>/c.s|<D>/x.s|<D>/a.|1
+2> 
+  ERR 150372610,A2+1^A,%YDB-E-DEVPARPROT, The protection specification is invalid I=0 EC=,Z150372610, eof0 a0 d
+3> 
+ok
+4> 
+ok
+5> 
+  ERR 150372610,A5+1^A,%YDB-E-DEVPARPROT, The protection specification is invalid I=0 EC=,Z150372610, eof0 a0 d
+6> 
+  ERR 150372610,A6+1^A,%YDB-E-DEVPARPROT, The protection specification is invalid I=0 EC=,Z150372610, eof0 a0 d
+7> 
+  X="" x0 y1 t1 k"" b"" a0 e1 d"" i"/dev/null"
+  ERR 150373082,A7+1^A,%YDB-E-IOEOF, Attempt to read past an end-of-file I=/dev/null EC=,Z150373082, eof1 a9 d
+8> 
+  ERR 150373082,A8+1^A,%YDB-E-IOEOF, Attempt to read past an end-of-file I=/dev/null EC=,Z150373082, eof1 a9 d
+9> 
+  X="" x0 y1 t1 k"" b"" a0 e1 d"" i"/dev/null"
+10> 
+  X="a" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"n"
+  X="" x0 y2 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"n"
+  ERR 150373082,A10+1^A,%YDB-E-IOEOF, Attempt to read past an end-of-file I=n EC=,Z150373082, eof1 a9 d1,Device detected EOF
+11> 
+  X="a" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"n"
+12> 
+  X="" x0 y2 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"n"
+13> 
+  X="undef" x0 y3 t1 k"" b"" a0 e0 d0 i"n"
+  X="undef" x0 y4 t1 k"" b"" a0 e0 d0 i"n"
+  X="" x0 y1 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"n"
+14> 
+0zz
+15> 
+/dev/null OPEN 
+0 OPEN RMS STREAM NOWRAP 
+0-out OPEN FIFO STREAM NOWRAP 
+n OPEN RMS 
+p OPEN PIPE COMMAND="echo "hi"" EXCE="S A="b""
+0hi
+16> 
+  X="undef" x0 y2 t1 k"" b"" a0 e0 d0 i"q.txt"
+  X="undef" x0 y0 t1 k"" b"" a0 e0 d0 i"q.txt"
+  X="a" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"q.txt"
+  X="" x0 y2 t1 k$C(10) b$C(10) a0 e0 d0 i"q.txt"
+  X=$C(12) x0 y3 t1 k$C(10) b$C(10) a0 e0 d0 i"q.txt"
+  X="" x0 y4 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"q.txt"
+  X="undef" x0 y5 t1 k"" b"" a0 e0 d"1,Device detected EOF" i"q.txt"
+17> 
+  ERR 150379354,A17+1^A,%YDB-E-DEVOPENFAIL, Error opening nosuch.txt,%SYSTEM-E-ENO2, No such file or directory I=0 EC=,Z150379354, eof0 a0 d
+18> 
+  X="x" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"ro.txt"
+19> 
+  X="" x0 y1 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"ro.txt"
+  file ro.txt=""
+20> 
+  ERR 150379354,A20+1^A,%YDB-E-DEVOPENFAIL, Error opening nn.txt,%SYSTEM-E-ENO2, No such file or directory I=0 EC=,Z150379354, eof0 a0 d
+21> 
+  ERR 150379354,A21+1^A,%YDB-E-DEVOPENFAIL, Error opening sub/a.txt,%SYSTEM-E-ENO2, No such file or directory I=0 EC=,Z150379354, eof0 a0 d
+22> 
+  ERR 150379354,A22+1^A,%YDB-E-DEVOPENFAIL, Error opening sub,%YDB-E-GTMEISDIR, sub : Is a directory I=0 EC=,Z150379354, eof0 a0 d
+23> 
+  file a.txt="1"_$C(10)
+  file sub/a.txt="1"_$C(10)
+24> 
+  X="a" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"f.txt"
+  X="" x0 y1 t0 k"" b"" a0 e0 d0 i"f.txt"
+  X="" x0 y1 t0 k"" b"" a0 e0 d0 i"f.txt"
+  X="" x0 y2 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"f.txt"
+25> 
+  ERR 150379354,A25+1^A,%YDB-E-DEVOPENFAIL, Error opening $XDIR/v.txt,%SYSTEM-E-ENO2, No such file or directory I=0 EC=,Z150379354, eof0 a0 d
+26> 
+  X="undef" x0 y0 t1 k"" b"" a0 e0 d"" i"t.txt"
+  file t.txt=""

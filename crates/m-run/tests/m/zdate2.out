@@ -1,0 +1,96 @@
+$ZD(1) = Y="01/01/41"
+$ZD(67928,"YYYY-MM-DD 24:60:SS AM") = Y="2026-12-24 00:00:00 AM"
+$ZD("67928,46535","DAY MON DD, YEAR 12:60:SS AM") = Y="THU DEC 24, 2026 12:55:35 PM"
+$ZD("0,3600","24:60") = Y="01:00"
+$ZD(67928,1) = Y="12/24/26"
+$ZD(67928,"YYYYYY.DD") = Y="002026.24"
+$ZD("") = Y="12/31/40"
+$ZD(67928,"MONTH") = ERR %YDB-E-ZDATEFMT, $ZDATE format string contains invalid character
+Y="12/31/40"
+$ZD(-1) = Y="12/30/40"
+$ZCO("abC","U") = Y="ABC"
+$ZCO("abC","L") = Y="abc"
+$ZCO("ab cD ef","T") = Y="Ab Cd Ef"
+$ZCO("ff","HEX","DEC") = Y=255
+$ZCO(255,"DEC","HEX") = Y="FF"
+$ZCO("abc","q") = ERR %YDB-E-BADCASECODE, q is not a valid case conversion code
+$ZCO("a","UTF-8","M") = ERR %YDB-E-INVZCONVERT, Translation supported only between DEC/HEX OR between UTF-8/UTF-16/UTF-16LE/UTF-16BE
+$ZCO(-1,"DEC","HEX") = Y="F"
+$ZPARSE("a.m","NAME") = Y="a"
+$ZPARSE("/x/y/a.m","NAME") = Y=""
+$ZPARSE("/x/y/a.m","TYPE") = Y=""
+$ZPARSE("/x/y/a.m","DIRECTORY") = Y=""
+$ZPARSE("nope/q.z") = Y=""
+$ZPARSE("/tmp/q","",".DAT") = Y="/tmp/q"
+$ZPARSE("/tmp/q","","/a/b.DAT") = Y="/tmp/q.DAT"
+$ZPARSE("/tmp/q.*") = Y="/tmp/q.*"
+$ZPARSE("") = Y="/dev/shm/mrun-245043d1/2/"
+$ZPARSE("/tmp/../dev/x.y") = Y="/dev/x.y"
+$ZPARSE("a.m","NODE") = Y="/dev/shm/mrun-245043d1/2/a.m"
+$ZM(150373850) = Y="%YDB-E-LVUNDEF, Undefined local variable: !AD"
+$ZM(1) = Y="%SYSTEM-E-ENO1, Operation not permitted"
+$ZM(150372778) = Y="%YDB-E-EXPR, Expression expected but not found"
+$ZM(150379666) = Y="%YDB-E-CINOENTRY, No entry specified for !AD in the call-in table !AZ"
+$ZTRNLNM("HOME") = Y="/root"
+$ZTRNLNM("NOPE") = Y=""
+$ZTRNLNM("NOPE","","","","","VALUE") = Y=""
+$ZTRNLNM("HOME","",0,"","FULL") = Y="/root"
+$ZGETJPI($J,"ISPROCALIVE") = Y=1
+$ZGETJPI(0,"ISPROCALIVE") = Y=1
+$ZGETJPI(99999999,"ISPROCALIVE") = Y=0
+$ZGETJPI(0,"CPUTIM")<9999 = Y=1
+$ZGETJPI(0,"BAD") = ERR %YDB-E-BADJPIPARAM, BAD is not a legal parameter for $ZGETJPI()
+Y=1
+$ZWRITE($C(1)_"a""b") = Y="$C(1)_""a""""b"""
+$ZWRITE(12) = Y=12
+$ZWRITE("12") = Y=12
+$ZWRITE("01") = Y="""01"""
+$ZWRITE("$C(1)_""a""",1) = Y=$C(1)_"a"
+$ZWRITE("") = Y=""""""
+$ZWRITE($C(200,127,31,32)) = Y="""È""_$C(127,31)_"" """
+$ZCOLLATE("A",0) = Y="A"_$C(0,0)
+$ZATRANSFORM("A",0) = Y=$C(255)_"A"_$C(0)
+$ZCOLLATE(1,0,1) = Y=$C(0)
+$ZBITSTR(10,1) = Y=$C(6,255)_"À"
+$ZBITLEN($ZBITSTR(10,1)) = Y=10
+$ZBITCOUNT($ZBITSTR(10,1)) = Y=10
+$ZBITGET($ZBITSET($ZBITSTR(10),3,1),3) = Y=1
+$ZBITFIND($ZBITSET($ZBITSTR(10),3,1),1) = Y=4
+$ZBITFIND($ZBITSET($ZBITSTR(10),3,1),1,4) = Y=0
+$ZBITFIND($ZBITSTR(10,1),0) = Y=0
+$ZBITNOT($ZBITSTR(10,1)) = Y=$C(6,0)_"?"
+$ZBITAND($ZBITSTR(10,1),$ZBITSTR(5,1)) = Y=$C(3)_"ø"
+$ZBITOR($ZBITSTR(10,1),$ZBITSTR(5,1)) = Y=$C(6,255)_"À"
+$ZBITXOR($ZBITSTR(10,1),$ZBITSTR(5,1)) = Y=$C(3,0)
+$ZBITGET("a",1) = ERR %YDB-E-INVBITSTR, Invalid bit string
+Y=$C(3,0)
+$ZBITGET($ZBITSTR(3),4) = ERR %YDB-E-INVBITPOS, Invalid position in the bit string
+Y=$C(3,0)
+$ZBITSTR(0) = ERR %YDB-E-INVBITLEN, Invalid size of the bit string
+Y=$C(3,0)
+$V("GVNEXT","DEFAULT") = Y=""
+$V("GVFIRST") = Y="DEFAULT"
+$V("RTNNEXT","")]"" = Y=1
+$V("UNDEF") = Y=1
+$V("LV_REF") = ERR %YDB-E-VIEWARGCNT, View parameter LV_REF has inappropriate number of subparameters
+Y=1
+$V("PID") = ERR %YDB-E-VIEWNOTFOUND, View parameter PID not valid
+Y=1
+$V("FULL_BOOLEAN") = Y="GT.M Boolean short-circuit"
+$V("ZDATE_FORM") = ERR %YDB-E-VIEWNOTFOUND, View parameter ZDATE_FORM not valid
+Y="GT.M Boolean short-circuit"
+$V("LVNULLSUBS") = Y=1
+$V("JOBPID") = Y=0
+$V("PATCODE") = Y="M"
+$V("YDIRTREE") = ERR %YDB-E-VIEWARGCNT, View parameter YDIRTREE has inappropriate number of subparameters
+Y="M"
+$V("NOISOLATION","^A") = Y=0
+$V("TRANSACTIONID") = Y=""
+$V("LABELS") = Y=1
+$V("TOTALBLOCKS","DEFAULT") = Y=200
+$V("BLOCK_SIZE","DEFAULT") = ERR %YDB-E-VIEWNOTFOUND, View parameter BLOCK_SIZE not valid
+Y=200
+$V("STATSHARE") = Y=0
+$V("SPSIZE")]"" = Y=1
+$V("ENV","HOME") = ERR %YDB-E-VIEWARGCNT, View parameter ENVIRONMENT has inappropriate number of subparameters
+Y=1

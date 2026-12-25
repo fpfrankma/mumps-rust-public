@@ -1,0 +1,21 @@
+ERR 2 150373210,A^xec2,%YDB-E-DIVZERO, Attempt to divide by zero
+noERR 2 150373210,B^xec2,%YDB-E-DIVZERO, Attempt to divide by zero
+noERR 1 150373210,C^xec2,%YDB-E-DIVZERO, Attempt to divide by zero
+ERR 3 150373850,SUB^xec2,%YDB-E-LVUNDEF, Undefined local variable: UND
+1/2 DO
+1 DO
+1
+2 XECUTE
+2 XECUTE @ W $ST," ",$ST($ST)," ",$ST($ST,"PLACE")," ",$ST($ST,"MCODE"),!
+1
+2
+2
+1
+1
+1
+2
+a1
+b1
+1
+2
+3

@@ -1,0 +1,10 @@
+-1 []
+0 [text3]
+1.5 [text3 N $ET S $ET="W $P($ZS,"","",3,9),! S $EC="""""]
+1.9 [text3 N $ET S $ET="W $P($ZS,"","",3,9),! S $EC="""""]
+abc [text3]
+2x [ F X=-1,0,1.5,1.9,"abc","2x",-0.5 W X," [" D E W "]",!]
+-.5 [text3]
+[text3 N $ET S $ET="W $P($ZS,"","",3,9),! S $EC="""""]
+%YDB-E-TEXTARG, Invalid argument to $TEXT function
+[text3 N $ET S $ET="W $P($ZS,"","",3,9),! S $EC="""""][F W $T(-1) Q][ W "[",$T(text3+0),"][",$T(E+1),"][",$T(E+-1),"]",! Q]

@@ -1,0 +1,19 @@
+W $P(U," ",0,0) => 
+W $P(U," ",-1,-1) => 
+W $P(U," ",-3,0) => 
+W $P(U,"ab",0) => 
+W $P(U,E,0) => 
+W $P(U,"",0) => 
+W $P(X,U,0,0) => 
+W $P(U," ",V,0) => LVUNDEF, Undefined local variable: V
+W $P(U," ",3,V) => LVUNDEF, Undefined local variable: V
+W $P(U," ",3,1/0) => DIVZERO, Attempt to divide by zero
+S $P(X,U,-1)=1 => 
+S $P(X,U,0,1)=1 => LVUNDEF, Undefined local variable: U
+S $P(X," ",V,0)=1 => LVUNDEF, Undefined local variable: V
+S $E(X,V,0)=1 => LVUNDEF, Undefined local variable: V
+S $E(X(U),0)=1 => 
+S $E(X(U),0)=1/0 => DIVZERO, Attempt to divide by zero
+S ($E(X(U),0),A)=1 => LVUNDEF, Undefined local variable: U
+S ($P(X,",",0),A)=V => LVUNDEF, Undefined local variable: V
+S ^G(1)=1,$P(^(1),U,0)=^G(1) => 

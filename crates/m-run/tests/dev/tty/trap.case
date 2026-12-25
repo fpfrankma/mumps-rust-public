@@ -1,0 +1,16 @@
+size 66 300
+run A
+file A A ;\x0a S $ET="S EE=$ZS W ""ERR "",EE,! S $EC="""" Q"\x0a U $P:CTRAP=$C(1,5)\x0a D T1,T2\x0a U $P:(CTRAP="":CENABLE) W "<3>" R X D Z(3)\x0a U $P:CTRAP=$C(3) D T4\x0a Q\x0aT1 W "<1>" R X Q\x0aT2 W "<2>" R *X Q\x0aT4 W "<4>" R X Q\x0aZ(L) W "|",L,": ",$ZWRITE($G(X,"undef"))," x",$X," y",$Y," t",$T," k",$ZWRITE($KEY)," b",$ZWRITE($ZB)," a",$ZA," d",$DEVICE,! Q\x0aP(L) N A,B S A=$X,B=$Y U $P:WIDTH=300 W !,A," ",B D Z(L) U $P:WIDTH=10 Q\x0aDR N Y F  R *Y:0 Q:'$T\x0a Q\x0a
+< <1>
+= 40
+> ab\x01
+< <2>
+= 40
+> \x05
+< <3>
+= 40
+> ab\x01\x0d
+< <4>
+= 40
+> ab\x03
+= 1200

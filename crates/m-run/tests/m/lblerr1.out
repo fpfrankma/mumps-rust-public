@@ -1,0 +1,24 @@
+1 DIVZERO, Attempt to divide by zero
+2 DIVZERO, Attempt to divide by zero
+3 DIVZERO, Attempt to divide by zero
+4 LVUNDEF, Undefined local variable: U1
+5 LABELMISSING, Label referenced but not defined: NOPE
+6 ZLINKFILE, Error while zlinking "NOPE",%YDB
+7 DIVZERO, Attempt to divide by zero
+8 DIVZERO, Attempt to divide by zero
+9 DIVZERO, Attempt to divide by zero
+10 FZLINKFILE, Error while zlinking "NOPE",%YDB
+11 FLABELMISSING, Label referenced but not defined: NOPE
+12 FLABELUNKNOWN, Label referenced but not defined
+13 LABELMISSING, Label referenced but not defined: NOPE
+14 LABELMISSING, Label referenced but not defined: NOPE
+15 DIVZERO, Attempt to divide by zero
+16 DIVZERO, Attempt to divide by zero
+17 FACTLSTTOOLONG, More actual parameters than formal parameters: 
+18 FFMLLSTMISSING, The formal list is absent from a label called with an actual list: 
+19 DIVZERO, Attempt to divide by zero
+20 LABELNOTFND, GOTO referenced a label that does not exist
+21 ZLINKFILE, Error while zlinking "NOPE",%YDB
+22 LABELMISSING, Label referenced but not defined: NOPE
+23 LVUNDEF, Undefined local variable: U1
+24 1

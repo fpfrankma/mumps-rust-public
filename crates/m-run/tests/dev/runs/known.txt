@@ -1,0 +1,6 @@
+# Runs that differ from YottaDB (see NOTES-dev.md).
+prompt-1-1 after QUIT in a trap YottaDB names a place where the routine never was (T+5^T1); we keep SUB+1^T1
+prompt-1-13 the same
+prompt-2-7 the same
+prompt-3-7 the same, for the frame below an XECUTE whose error a trap has seen
+prompt-6-12 text of an indirection that is wrong is not shown with a mark under it

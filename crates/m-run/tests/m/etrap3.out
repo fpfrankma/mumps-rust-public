@@ -1,0 +1,13 @@
+4/4
+0 -run etrap3|etrap3+1^etrap3| S $ET="D T" D A("x") W "end",! Q|
+1 DO|A^etrap3|A(P) S X=$$B(1) W "no" Q|
+2 $$|B^etrap3|B(Q) D  Q 1|
+3 DO|B+1^etrap3| . X "S Z=NOPE"|,M6,Z150373850,
+4 DO|T^etrap3|T W $ST,"/",$ST(-1),! F I=0:1:$ST(-1) W I," ",$ST(I),"|",$ST(I,"PLACE"),"|",$ST(I,"MCODE"),"|",$ST(I,"ECODE"),!|
+4
+0 -run etrap3|etrap3+1^etrap3|
+1 DO|A^etrap3|
+2 $$|B^etrap3|
+3 DO|B+1^etrap3|
+4 DO|T+1^etrap3|
+noend

@@ -1,0 +1,28 @@
+11
+56
+56
+7
+78
+5y
+5
+10
+3
+lit
+5
+-1
+1152A(1)
+/A(1)
+pat
+110
+3 4 5 6 7 
+8 u 
+3 r
+xx
+1
+5q
+0
+WR(X) W $G(X,"u")," " Q:$Q "r" QWR(X) W $G(X,"u")," " Q:$Q "r" Qind1 ;indirection of names and arguments
+1
+
+a         b
+deep

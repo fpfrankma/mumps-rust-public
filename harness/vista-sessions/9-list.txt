@@ -1,0 +1,29 @@
+# The List Manager demo
+< ?1h\e=
+> S DUZ=1,DUZ(0)="@",DTIME=60,U="^" D DT^DICRW,HOME^%ZIS D ^VALMD
+< kage: 
+> KERNEL
+< een// 
+> +
+< een// 
+> -
+< een// 
+> SL
+< for: 
+> LOCK
+< Yes// 
+> N
+< een// 
+> DE
+< 10): 
+> 8
+< it// 
+> 
+< een// 
+> ??
+< exit: 
+> 
+< exit: 
+> Q
+< exit: 
+> HALT

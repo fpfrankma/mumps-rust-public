@@ -1,0 +1,24 @@
+NOWRAP
+[abcde][fghij]
+[abcde]
+a.txt OPEN RMS REC=5 NOWRAP 
+a.txt OPEN RMS NOWRAP 
+ZNOWRAP
+[abcde][fghij]
+[abcde]
+a.txt OPEN RMS REC=5 NOWRAP 
+a.txt OPEN RMS NOWRAP 
+WRAP
+[abcde][fghij]
+[abcde][fghij]
+a.txt OPEN RMS REC=5 
+a.txt OPEN RMS 
+ZWRAP
+[abcde][fghij]
+[abcde][fghij]
+a.txt OPEN RMS REC=5 
+a.txt OPEN RMS 
+ok
+
+150373090,E2^now1,%YDB-E-IONOTOPEN, Attempt to USE an I/O device which has not been opened
+ok

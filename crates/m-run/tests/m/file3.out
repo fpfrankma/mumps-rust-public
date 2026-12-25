@@ -1,0 +1,6 @@
+eof 2
+c
+dd %YDB-E-IOEOF
+d
+1
+p

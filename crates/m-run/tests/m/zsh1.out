@@ -1,0 +1,32 @@
+A=1
+A(1,2)="x""y"
+--
+Q("V",1)="A=1"
+Q("V",2)="A(1,2)=""x""""y"""
+--
+zsh1+3^zsh1
+^S("S",1)="Y^zsh1"
+^S("S",2)="zsh1+3^zsh1"
+        Indirection
+Y^zsh1
+zsh1+3^zsh1
+Y1^zsh1
+Y^zsh1
+zsh1+3^zsh1
+Z("S",1)="zsh1+3^zsh1"
+Z("V",1)="A=1"
+Z("V",2)="A(1,2)=""x""""y"""
+Z("V",3)="Y=1"
+Z("V",4)="Z(""S"",1)=""zsh1+3^zsh1"""
+zsh1+4^zsh1
+X("S",1)="        Indirection"
+X("S",2)="        Indirection"
+X("S",3)="V^zsh1"
+X("S",4)="zsh1+5^zsh1"
+--
+VV^zsh1
+zsh1+6^zsh1
+VX+1^zsh1
+VX^zsh1
+VV^zsh1
+zsh1+6^zsh1

@@ -1,0 +1,11 @@
+S X="A",A=1 D S(.@X) W A => 5
+S X="A(1)" D S(.@X) => INDEXTRACHARS, Indirection string contains extra trailing characters
+S X="A" D S(.@X@(1)) => INDEXTRACHARS, Indirection string contains extra trailing characters
+S X="^A" D S(.@X) => VAREXPECTED, Variable expected in this context
+S X="A+1" D S(.@X) => INDEXTRACHARS, Indirection string contains extra trailing characters
+S X="NEW" D S(.@X) W NEW => 5
+S X="@Y",Y="Z" D S(.@X) W Z => 5
+D S(.@UND) => LVUNDEF, Undefined local variable: UND
+S X="A" W $$S(.@X),A => 55
+ => 
+ => 

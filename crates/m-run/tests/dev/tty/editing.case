@@ -1,0 +1,37 @@
+size 66 300
+run A
+file A A ;\x0a S $ET="S EE=$ZS W ""ERR "",EE,! S $EC="""" Q"\x0a U $P:EDITING\x0a W "<1>" R X D Z(1)\x0a W "<2>" R X D Z(2)\x0a W "<3>" R X:1 D Z(3)\x0a W "<4>" R X#3 D Z(4)\x0a W "<5>" R "pr:",X D Z(5)\x0a U $P:(ECHO:NOEDITING) W "<7>" R X D Z(7)\x0a U $P:EDITING W "<8>" R X D Z(8)\x0a W "<9>" R X D Z(9)\x0a W "<10>" R X D Z(10)\x0a W "<11>" R *X D Z(11),DR\x0a W "<12>" R X#3 D Z(12)\x0a Q\x0aZ(L) W "|",L,": ",$ZWRITE($G(X,"undef"))," x",$X," y",$Y," t",$T," k",$ZWRITE($KEY)," b",$ZWRITE($ZB)," a",$ZA," d",$DEVICE,! Q\x0aP(L) N A,B S A=$X,B=$Y U $P:WIDTH=300 W !,A," ",B D Z(L) U $P:WIDTH=10 Q\x0aDR N Y F  R *Y:0 Q:'$T\x0a Q\x0a
+< <1>
+= 40
+> abc\x1bOD\x1bOD\x7f\x0d
+< <2>
+= 40
+> \x1bOA\x1bODQ\x0d
+< <3>
+= 40
+> xy
+< <4>
+= 40
+> ab\x1bODc
+< pr:
+= 40
+> \x15ab\x01c\x05d\x0d
+< <7>
+= 40
+> x\x0d
+< <8>
+= 40
+> ab\x1bOPc\x0d
+< <9>
+= 40
+> ab\x1b\x0d
+< <10>
+= 40
+> a\x01b\x0bc\x15d\x04\x04\x0d
+< <11>
+= 40
+> \x1bOD
+< <12>
+= 40
+> ab\x7fcd
+= 1200

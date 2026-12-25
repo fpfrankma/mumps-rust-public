@@ -1,0 +1,16 @@
+A=$C(6,255)_"À"
+B=$C(3)_"ø"
+C=$C(6)_" "_$C(0)
+10 10 1 10 4 0 2 0 5
+Y=$C(6,0)_"?"
+Y=$C(3)_"ø"
+Y=$C(6,255)_"À"
+Y=$C(3,0)
+Y=$C(6)_"ß"_$C(255)
+Y=$C(6)_"ø"_$C(0)
+Y=$C(0,255)
+Y=$C(7,0,0)
+A^zbit1,%YDB-E-INVBITSTR, Invalid bit string
+B^zbit1,%YDB-E-INVBITPOS, Invalid position in the bit string
+C^zbit1,%YDB-E-INVBITLEN, Invalid size of the bit string
+D^zbit1,%YDB-E-INVBITPOS, Invalid position in the bit string

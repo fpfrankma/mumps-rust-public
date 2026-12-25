@@ -1,0 +1,11 @@
+
+1: L("L",0)="MLG:1,MLT:0"
+L("L",1)="LOCK ^Z(1) LEVEL=1"
+L("L",0)="MLG:2,MLT:0"
+L("L",1)="LOCK ^Z(2) LEVEL=1"
+L("L",2)="LOCK ^Z(1) LEVEL=1"
+L("L",0)="MLG:2,MLT:0"
+L("L",1)="LOCK ^Z(1) LEVEL=1"
+L("L",0)="MLG:2,MLT:0"
+
+2: L("L",0)="MLG:3,MLT:0"

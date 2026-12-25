@@ -1,0 +1,27 @@
+# The text browser: scrolling, searching, going to a line
+< ?1h\e=
+> S DUZ=1,DUZ(0)="@",DTIME=60,U="^" D DT^DICRW,HOME^%ZIS K ^TMP("ZZB") F I=1:1:60 S ^TMP("ZZB",I)="Line "_I_" of a longer text with some words to look for: "_$P("red^green^blue","^",I#3+1)
+< ?1h\e=
+> D BROWSE^DDBR("^TMP(""ZZB"")","N","A LONG TEXT")
+< 23;1H
+>> \e[B
+< m\e[23;1H
+>> \eOP\e[B
+< m\e[23;1H
+>> \eOPF
+< H\e[7m                              \e[22;14H
+> blue
+< 23;1H
+>> N
+< 23;1H
+>> \eOPG
+< [7m                              \e[22;9H
+> 7
+< 23;1H
+>> \eOPB
+< 23;1H
+>> \eOPT
+< 23;1H
+>> \eOPE
+< ?1h\e=
+> HALT

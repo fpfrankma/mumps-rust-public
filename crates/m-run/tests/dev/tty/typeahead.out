@@ -1,0 +1,20 @@
+<1>ab
+goab|1: "ab" x17 y0 t1 k$C(10) b$C(10) a0 d
+<2>ab c
+goac|2: "ac" x17 y1 t1 k$C(10) b$C(10) a0 d
+<3>ab
+goa|3: 97 x14 y2 t1 k$C(10) b"" a0 d
+b|3b: "b" x11 y3 t1 k$C(10) b$C(10) a0 d
+<4>ab
+goab|4: "ab" x17 y4 t1 k$C(10) b$C(10) a0 d
+<5>abgoab|5: "ab" x17 y5 t0 k"" b"" a0 d
+<6>abcd
+goab|6: "ab" x17 y6 t0 k"" b"" a0 d
+cd|6b: "cd" x13 y7 t0 k$C(10) b$C(10) a0 d
+<8>ab
+go|8: "ab" x15 y8 t0 k$C(10) b$C(10) a0 d
+<9>zcd
+|9: "ab" x14 y9 t0 k"" b"" a0 d
+|9b: "cd" x11 y10 t0 k$C(10) b$C(10) a0 d
+<10>a^Nb
+ab|10: "a"_$C(14)_"b" x28 y11 t0 k$C(10) b$C(10) a0 d

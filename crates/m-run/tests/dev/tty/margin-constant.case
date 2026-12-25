@@ -1,0 +1,5 @@
+size 66 300
+run A
+file A A ;\x0a F I=1:1:19 U $P:(WIDTH=20:WRAP:ECHO:NOFILTER:FILTER="ESCAPES") W ! S $X=18,E=$C(27)_"[m",Z="uvwxyz" D @("L"_I) S A=$X_","_$Y U $P:(WIDTH=0:NOFILTER) S ($X,$Y)=0 W ! W I,"[",A,"]",!\x0a W "DONE" Q\x0aF() W "f" Q "g"\x0aS(X) S $X=X Q\x0aL1 W $C(27)_"[m",*65,"abcdef" Q\x0aL2 W $C(27)_"[m",12345 Q\x0aL3 W $C(27)_"[m"_12345 Q\x0aL4 W $C(27)_"[m",$C(65,66,67,68) Q\x0aL5 W $C(27),"[m","abcdef" Q\x0aL6 W *27,"[mabcdef" Q\x0aL7 W $C(27)_"[m"_Z Q\x0aL8 W E_"abcdef" Q\x0aL9 W E_Z Q\x0aL10 W ""_$C(27)_"[mabcdef" Q\x0aL11 W Z_$C(27)_"[m"_"abcdef" Q\x0aL12 W "a"_E_"abcdef" Q\x0aL13 W $C(27)_"[m",("abcdef") Q\x0aL14 W $C(27)_"[m","ab",!,"abcdefabcdefabcdefabcdef" Q\x0aL15 W @"$C(27)_""[m"",""abcdef""" Q\x0aL16 X "W $C(27)_""[m"",""abcdef""" Q\x0aL17 W:1 $C(27)_"[m","abcdef" Q\x0aL18 W $C(27)_"[m",+"12345" Q\x0aL19 W $C(27)_"[m",-12345 Q\x0a
+< DONE
+= 200

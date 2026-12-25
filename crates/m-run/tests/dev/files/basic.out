@@ -1,0 +1,175 @@
+0> 
+  ERR 150379354,A0+1^A,%YDB-E-DEVOPENFAIL, Error opening none.txt,%SYSTEM-E-ENO2, No such file or directory I=0 EC=,Z150379354, eof0 a0 d
+1> 
+  ERR 150379354,A1+1^A,%YDB-E-DEVOPENFAIL, Error opening none.txt,%SYSTEM-E-ENO2, No such file or directory I=0 EC=,Z150379354, eof0 a0 d
+2> 
+  ERR 150379354,A2+1^A,%YDB-E-DEVOPENFAIL, Error opening /no/such/dir.txt,%SYSTEM-E-ENO2, No such file or directory I=0 EC=,Z150379354, eof0 a0 d
+3> 
+  ERR 150379354,A3+1^A,%YDB-E-DEVOPENFAIL, Error opening /no/such/dir.txt,%SYSTEM-E-ENO2, No such file or directory I=0 EC=,Z150379354, eof0 a0 d
+4> 
+  X="undef" x0 y0 t1 k"" b"" a0 e0 d"" i"a.txt"
+  X="undef" x0 y1 t1 k"" b"" a0 e0 d0 i"a.txt"
+  X="undef" x2 y3 t1 k"" b"" a0 e0 d0 i"a.txt"
+  file a.txt="line1"_$C(10)_"line2"_$C(10,10)_"l4"_$C(10)
+5> 
+  X="line1" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"a.txt"
+  X="line2" x0 y2 t1 k$C(10) b$C(10) a0 e0 d0 i"a.txt"
+  X="" x0 y3 t1 k$C(10) b$C(10) a0 e0 d0 i"a.txt"
+  X="l4" x0 y4 t1 k$C(10) b$C(10) a0 e0 d0 i"a.txt"
+  X="" x0 y5 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"a.txt"
+  ERR 150373082,A5+1^A,%YDB-E-IOEOF, Attempt to read past an end-of-file I=a.txt EC=,Z150373082, eof1 a9 d1,Device detected EOF
+6> 
+  X="lin" x3 y0 t1 k"" b"" a0 e0 d0 i"a.txt"
+  X="e1" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"a.txt"
+  X="lin" x3 y1 t1 k"" b"" a0 e0 d0 i"a.txt"
+  X="e2" x0 y2 t1 k$C(10) b$C(10) a0 e0 d0 i"a.txt"
+  X="" x0 y3 t1 k$C(10) b$C(10) a0 e0 d0 i"a.txt"
+  X="l4" x0 y4 t1 k$C(10) b$C(10) a0 e0 d0 i"a.txt"
+  X="" x0 y5 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"a.txt"
+7> 
+  X=108 x1 y0 t1 k"" b"" a0 e0 d0 i"a.txt"
+  X=105 x2 y0 t1 k"" b"" a0 e0 d0 i"a.txt"
+  X=110 x3 y0 t1 k"" b"" a0 e0 d0 i"a.txt"
+  X=101 x4 y0 t1 k"" b"" a0 e0 d0 i"a.txt"
+  X=49 x5 y0 t1 k"" b"" a0 e0 d0 i"a.txt"
+  X=10 x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"a.txt"
+  X=108 x1 y1 t1 k"" b"" a0 e0 d0 i"a.txt"
+  X=105 x2 y1 t1 k"" b"" a0 e0 d0 i"a.txt"
+  X=110 x3 y1 t1 k"" b"" a0 e0 d0 i"a.txt"
+  X=101 x4 y1 t1 k"" b"" a0 e0 d0 i"a.txt"
+  X=50 x5 y1 t1 k"" b"" a0 e0 d0 i"a.txt"
+  X=10 x0 y2 t1 k$C(10) b$C(10) a0 e0 d0 i"a.txt"
+  X=10 x0 y3 t1 k$C(10) b$C(10) a0 e0 d0 i"a.txt"
+  X=108 x1 y3 t1 k"" b"" a0 e0 d0 i"a.txt"
+  X=52 x2 y3 t1 k"" b"" a0 e0 d0 i"a.txt"
+  X=10 x0 y4 t1 k$C(10) b$C(10) a0 e0 d0 i"a.txt"
+  X=-1 x0 y5 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"a.txt"
+  ERR 150373082,A7+2^A,%YDB-E-IOEOF, Attempt to read past an end-of-file I=a.txt EC=,Z150373082, eof1 a9 d1,Device detected EOF
+8> 
+  X="line1" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"a.txt"
+  X="line2" x0 y2 t1 k$C(10) b$C(10) a0 e0 d0 i"a.txt"
+  X="" x0 y3 t1 k$C(10) b$C(10) a0 e0 d0 i"a.txt"
+  X="l4" x0 y4 t1 k$C(10) b$C(10) a0 e0 d0 i"a.txt"
+EXC 150373082,A8+1^A,%YDB-E-IOEOF, Attempt to read past an end-of-file a.txt
+xx
+9> 
+  X="undef" x0 y0 t1 k"" b"" a0 e0 d"" i"a.txt"
+  X="line1" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"a.txt"
+  X="undef" x0 y2 t1 k$C(10) b$C(10) a0 e0 d0 i"a.txt"
+  X=2 x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"a.txt"
+  file a.txt="line1"_$C(10)_"NEW"_$C(10)_"2"_$C(10,10)_"l4"_$C(10)
+10> 
+  X="undef" x0 y0 t1 k"" b"" a0 e0 d"" i"a.txt"
+  X="undef" x0 y1 t1 k"" b"" a0 e0 d0 i"a.txt"
+  file a.txt="line1"_$C(10)_"NEW"_$C(10)_"2"_$C(10,10)_"l4"_$C(10)_"app"_$C(10)
+11> 
+  X="undef" x0 y0 t1 k"" b"" a0 e0 d"" i"a.txt"
+  file a.txt=""
+12> 
+  file b.txt="abc"_$C(10)
+13> 
+  X="undef" x0 y1 t1 k"" b"" a0 e0 d0 i"b.txt"
+  file b.txt="abc"_$C(10,12,10)_"def       xA"_$C(10,7)_"q"_$C(10)
+14> 
+  X="undef" x0 y0 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="undef" x0 y0 t1 k"" b"" a0 e0 d0 i"b.txt"
+  file b.txt=$C(12,10,10,12,10)
+15> 
+  X="undef" x7 y0 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="undef" x8 y0 t1 k"" b"" a0 e0 d0 i"b.txt"
+  file b.txt="a"_$C(10)_"b"_$C(13)_"c"_$C(9)_"d"_$C(8,10)
+16> 
+  X="a" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"b.txt"
+  X="b"_$C(13)_"c"_$C(9)_"d"_$C(8) x0 y2 t1 k$C(10) b$C(10) a0 e0 d0 i"b.txt"
+  X="" x0 y3 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"b.txt"
+17> 
+  ERR 150373618,A17+1^A,%YDB-E-DEVICEREADONLY, Cannot write to read-only device I=b.txt EC=,Z150373082,M62,Z150373618, eof0 a0 d0
+18> 
+19> 
+  X="undef" x6 y2 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="undef" x0 y3 t1 k"" b"" a0 e0 d0 i"b.txt"
+  file b.txt="abcdefghij"_$C(10)_"klmnopqrst"_$C(10)_"uvwxyz"_$C(10)
+20> 
+  X="abcdefghij" x0 y1 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="" x0 y2 t1 k$C(10) b$C(10) a0 e0 d0 i"b.txt"
+  X="klmnopqrst" x0 y3 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="" x0 y4 t1 k$C(10) b$C(10) a0 e0 d0 i"b.txt"
+  X="uvwxyz" x0 y5 t1 k$C(10) b$C(10) a0 e0 d0 i"b.txt"
+  X="" x0 y6 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"b.txt"
+21> 
+  X="undef" x10 y0 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="undef" x0 y1 t1 k"" b"" a0 e0 d0 i"b.txt"
+  file b.txt="abcdefghij"_$C(10)_"xy"_$C(10)
+22> 
+  X="undef" x26 y0 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="undef" x0 y1 t1 k"" b"" a0 e0 d0 i"b.txt"
+  file b.txt="abcdefghijklmnopqrstuvwxyz"_$C(10)
+23> 
+  X="abcdefghij" x10 y0 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="klmnopqrst" x20 y0 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="uvwxyz" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"b.txt"
+  X="" x0 y2 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"b.txt"
+24> 
+  X="abcdefghij" x10 y0 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="klmnopqrst" x20 y0 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="uvwxyz" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"b.txt"
+  X="" x0 y2 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"b.txt"
+25> 
+  X="undef" x3 y0 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="undef" x0 y1 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="undef" x6 y2 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="undef" x0 y3 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="undef" x1 y3 t1 k"" b"" a0 e0 d0 i"b.txt"
+  file b.txt="abc       abcdefghijklmnop    q         "
+26> 
+  X="abc       " x0 y1 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="abcdefghij" x0 y2 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="klmnop    " x0 y3 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="q         " x0 y4 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="" x0 y5 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"b.txt"
+27> 
+  X="abc    " x0 y1 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="   abcd" x0 y2 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="efghijk" x0 y3 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="lmnop  " x0 y4 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="  q    " x0 y5 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="     " x5 y5 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="" x0 y6 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"b.txt"
+28> 
+  X="abc " x4 y0 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="    " x8 y0 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="  " x0 y1 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="abcd" x4 y1 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="efgh" x8 y1 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="ij" x0 y2 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="klmn" x4 y2 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="op  " x8 y2 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="  " x0 y3 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="q   " x4 y3 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="    " x8 y3 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="  " x0 y4 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="" x0 y5 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"b.txt"
+29> 
+  X="undef" x10 y0 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="undef" x0 y1 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="undef" x20 y0 t1 k"" b"" a0 e0 d0 i"b.txt"
+  file b.txt="abcdefghij"_$C(12)_"         z         "
+30> 
+  X="undef" x6 y1 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="undef" x0 y2 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="undef" x1 y2 t1 k"" b"" a0 e0 d0 i"b.txt"
+  file b.txt="abcdefghij"_$C(10)_"klmnop"_$C(10)_"q"_$C(10)
+31> 
+  X="undef" x10 y0 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="undef" x0 y1 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="undef" x1 y1 t1 k"" b"" a0 e0 d0 i"b.txt"
+  file b.txt="abcdefghij"_$C(10)_"q"_$C(10)
+32> 
+  X="undef" x7233 y1 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="undef" x0 y2 t1 k"" b"" a0 e0 d0 i"b.txt"
+  file b.txt=40002:"                                                            ".."                                                            "_$C(10)
+33> 
+  X=32767:"                              " x0 y1 t1 k"" b"" a0 e0 d0 i"b.txt"
+  X="" x0 y2 t1 k$C(10) b$C(10) a0 e0 d0 i"b.txt"
+  X=7233:"                              " x0 y3 t1 k$C(10) b$C(10) a0 e0 d0 i"b.txt"
+  X="" x0 y4 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"b.txt"

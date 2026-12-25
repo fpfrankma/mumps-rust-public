@@ -1,0 +1,19 @@
+case 1 
+150373514,C1^jbe1,%YDB-E-PARFILSPC, Parameter: INPUT  file specification: nosuch.txt T=0
+case 2 
+150373514,C2^jbe1,%YDB-E-PARFILSPC, Parameter: INPUT  file specification: nosuch.txt T=0
+case 3 
+150373114,C3^jbe1,%YDB-E-JOBFAIL, JOB command failure,%YDB-I-TEXT, Job error in creating STDOUT,%SYSTEM-E-ENO2, No such file or directory T=0
+case 4 
+150373114,C4^jbe1,%YDB-E-JOBFAIL, JOB command failure,%YDB-I-TEXT, Job error in creating STDERR,%SYSTEM-E-ENO2, No such file or directory T=0
+case 5 
+150373114,C5^jbe1,%YDB-E-JOBFAIL, JOB command failure,%YDB-I-TEXT, Job error - CHDIR error,%SYSTEM-E-ENO2, No such file or directory T=0
+case 6 
+150373514,C6^jbe1,%YDB-E-PARFILSPC, Parameter: INPUT  file specification: SOCKET:x T=0
+case 7 
+150373514,C7^jbe1,%YDB-E-PARFILSPC, Parameter: OUTPU  file specification: SOCKET:x T=0
+case 8 
+150373114,C8^jbe1,%YDB-E-JOBFAIL, JOB command failure,%YDB-I-TEXT, Job error - CHDIR error,%SYSTEM-E-ENO2, No such file or directory T=0
+case 9 ok 0
+case 10 ok 0
+case 11 end

@@ -1,0 +1,12 @@
+x 2 1 XECUTE @/W "x ",$ZL," ",$ST," ",$ST($ST)," ",$ST($ST,"PLACE"),"/",$ST($ST,"MCODE"),!
+lit 1
+after lit
+xi2 1
+0
+lit2 1
+1
+11 10
+0
+1
+xi3 1
+not?

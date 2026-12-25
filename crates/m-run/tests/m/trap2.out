@@ -1,0 +1,21 @@
+a ,M6,Z150373850,
+outer 1 ,M6,Z150373850,M6,Z150373850,Z150379578, 150379578,A^trap2,%YDB-E-ERRWETRAP, Error while processing $ETRAP,-YDB-E-LVUNDEF, Undefined local variable: UND2
+A done
+b ,M6,Z150373850,
+outer 1 ,M6,Z150373850,M6,Z150373850, 150373850,B1^trap2,%YDB-E-LVUNDEF, Undefined local variable: UND3
+B done
+c1 ,M6,Z150373850,
+outer 1 ,M6,Z150373850,M9,Z150373210, 150373210,C1^trap2,%YDB-E-DIVZERO, Attempt to divide by zero
+C done
+outer 1 ,U99,Z150379578, 150379578,D^trap2,%YDB-E-ERRWETRAP, Error while processing $ETRAP,-YDB-E-SETECODE, Non-empty value assigned to $ECODE (user-defined error trap)
+D done
+outer 2 ,Z150373050, 150373050,E^trap2,%YDB-E-INVCMD, Invalid command keyword encountered
+rest
+E done
+outer 2 ,U5, 150379506,F^trap2,%YDB-E-SETECODE, Non-empty value assigned to $ECODE (user-defined error trap)
+rest
+F done
+outer 1 ,M6,Z150373850, 150373850,G^trap2,%YDB-E-LVUNDEF, Undefined local variable: UND
+G done
+150373850,G^trap2,%YDB-E-LVUNDEF, Undefined local variable: UND
+mine

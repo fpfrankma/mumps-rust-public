@@ -1,0 +1,39 @@
+F21|
+F21|
+FLVUNDEF, Undefined local variable: UND
+|
+FLVUNDEF, Undefined local variable: UND
+|
+FX(1,1)=5
+X(2,1)=21
+|
+F^G(1,1)=5
+^G(2,1)=21
+|
+FAF2|
+1F2,1|
+FLVUNDEF, Undefined local variable: UND
+|
+1F1|
+Fa^b^cFb^c|
+Fab|
+F1FFFX(5,1)F^X(6,1)|
+F21|
+FX(1,1)=5
+|
+FMLG:1,MLT:0
+LOCK ^X(2,1) LEVEL=1
+|
+F2.00|F3.0|Fabc|0|
+FFX(1,1)=5
+|
+FX(1)=1
+X(1,1)=5
+|
+F^G(1)=1
+^G(1,1)=5
+^G(2,1)=21
+|
+FX(1)=1
+X(1,1)=5
+|

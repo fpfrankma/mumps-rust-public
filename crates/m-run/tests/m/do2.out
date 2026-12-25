@@ -1,0 +1,15 @@
+ERR T1^do2,%YDB-E-ACTLSTTOOLONG  More actual parameters than formal parameters: 
+ERR T2^do2,%YDB-E-FMLLSTMISSING  The formal list is absent from a label called with an actual list: 
+ERR T3^do2,%YDB-E-LABELUNKNOWN  Label referenced but not defined
+ERR T4^do2,%YDB-E-ZLINKFILE  Error while zlinking "NOSUCH",%YDB-E-FILENOTFND, File NOSUCH.m not found,%YDB-E-FILENOTFND, File NOSUCH.o not found
+ERR T5^do2,%YDB-E-LABELMISSING  Label referenced but not defined: NOLAB
+ERR T6^do2,%YDB-E-FMLLSTMISSING  The formal list is absent from a label called with an actual list: 
+00 ok
+10 ERR T8^do2,%YDB-E-QUITARGREQD  Quit from an extrinsic must have an argument
+ERR T9^do2,%YDB-E-FMLLSTMISSING  The formal list is absent from a label called with an actual list: 
+ERR LV^do2,%YDB-E-LVUNDEF  Undefined local variable: A
+ok
+ERR T11^do2,%YDB-E-OFFSETINV  Entry point +1000 not valid
+1
+ERR LV^do2,%YDB-E-NOTEXTRINSIC  QUIT/ZHALT does not return to an extrinsic function: argument not allowed
+D of value ok

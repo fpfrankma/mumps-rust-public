@@ -1,0 +1,7 @@
+1 A1^argcnt1,%YDB-E-ACTLSTTOOLONG, More actual parameters than formal parameters: 
+back
+new 1 B1^argcnt1,%YDB-E-ACTLSTTOOLONG
+back2
+1 C1^argcnt1,%YDB-E-ACTLSTTOOLONG, More actual parameters than formal parameters: 
+t
+0 argcnt1+3^argcnt1,%YDB-E-ACTLSTTOOLONG, More actual parameters than formal parameters: 

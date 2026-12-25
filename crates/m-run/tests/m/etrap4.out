@@ -1,0 +1,10 @@
+A main ,U1, A^etrap4,%YDB-E-SETECODE, Non-empty value assigned to $ECODE (user-defined error trap)
+back 
+B b ,U1,
+main ,U1,U2,Z150379578, B^etrap4,%YDB-E-ERRWETRAP, Error while processing $ETRAP
+C ct ,M9,Z150373210,
+main ,M9,Z150373210,M6,Z150373850, CT^etrap4,%YDB-E-LVUNDEF, Undefined local variable: NOPE
+D d ,M9,Z150373210,
+main ,M6,Z150373850,Z150379578, D^etrap4,%YDB-E-ERRWETRAP, Error while processing $ETRAP
+E main ,M9,Z150373210, E^etrap4,%YDB-E-DIVZERO, Attempt to divide by zero
+end

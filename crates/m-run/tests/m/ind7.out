@@ -1,0 +1,11 @@
+1+2: ERR %YDB-E-VAREXPECTED, Variable expected in this context
+5: ERR %YDB-E-VAREXPECTED, Variable expected in this context
+"s": ERR %YDB-E-VAREXPECTED, Variable expected in this context
+-1: ERR %YDB-E-VAREXPECTED, Variable expected in this context
+(A): ERR %YDB-E-VAREXPECTED, Variable expected in this context
+$L(A): ERR %YDB-E-VAREXPECTED, Variable expected in this context
+A: 1
+$H: ERR %YDB-E-VAREXPECTED, Variable expected in this context
+A+1: ERR %YDB-E-INDEXTRACHARS, Indirection string contains extra trailing characters
+^G: ERR %YDB-E-GVUNDEF, Global variable undefined: ^G
+$$F^X: ERR %YDB-E-VAREXPECTED, Variable expected in this context

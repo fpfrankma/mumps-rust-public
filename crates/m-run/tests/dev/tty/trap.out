@@ -1,0 +1,4 @@
+<1>abERR 150372498,T1^A,%YDB-E-CTRAP, Character trap $C(1) encountered
+<2>ERR 150372498,T2^A,%YDB-E-CTRAP, Character trap $C(5) encountered
+<3>ab|3: "ab"_$C(1) x22 y2 t1 k$C(13) b$C(13) a0 d
+<4>ERR 150372498,T4^A,%YDB-E-CTRAP, Character trap $C(3) encountered

@@ -1,0 +1,30 @@
+W $$A => 2FMLLSTMISSING, The formal list is absent from a label called with an actual list: E+1^extnolist1
+W $$A() => 2FMLLSTMISSING, The formal list is absent from a label called with an actual list: E+1^extnolist1
+W $$C => 2FMLLSTMISSING, The formal list is absent from a label called with an actual list: E+1^extnolist1
+W $$C() => 2FMLLSTMISSING, The formal list is absent from a label called with an actual list: E+1^extnolist1
+W $$E1 => 2FMLLSTMISSING, The formal list is absent from a label called with an actual list: E+1^extnolist1
+W $$E1() => 2FMLLSTMISSING, The formal list is absent from a label called with an actual list: E+1^extnolist1
+W $$D1 => 5
+W $$D1() => 5
+D C => c3NOTEXTRINSIC, QUIT/ZHALT does not return to an extrinsic function: argument not allowedC^extnolist1
+D C() => 2FMLLSTMISSING, The formal list is absent from a label called with an actual list: E+1^extnolist1
+D E1 => e
+D E1() => 2FMLLSTMISSING, The formal list is absent from a label called with an actual list: E+1^extnolist1
+D D1 => 3NOTEXTRINSIC, QUIT/ZHALT does not return to an extrinsic function: argument not allowedD1^extnolist1
+D D1() => 3NOTEXTRINSIC, QUIT/ZHALT does not return to an extrinsic function: argument not allowedD1^extnolist1
+D D1(1) => 3ACTLSTTOOLONG, More actual parameters than formal parameters: D1^extnolist1
+W $$C^extnolist1 => 2FMLLSTMISSING, The formal list is absent from a label called with an actual list: E+1^extnolist1
+W $$C^extnolist1() => 2FMLLSTMISSING, The formal list is absent from a label called with an actual list: E+1^extnolist1
+S X="C" W $$@X => 2FMLLSTMISSING, The formal list is absent from a label called with an actual list: E+1^extnolist1
+S X="A" W $$@X => 2FMLLSTMISSING, The formal list is absent from a label called with an actual list: E+1^extnolist1
+S X="C^extnolist1" W $$@X => 2LABELMISSING, Label referenced but not defined: C^extnolist1E+1^extnolist1
+W $$NO => 2LABELMISSING, Label referenced but not defined: NOE+1^extnolist1
+W $$NO() => 2LABELMISSING, Label referenced but not defined: NOE+1^extnolist1
+W $$F1 => f2QUITARGREQD, Quit from an extrinsic must have an argumentE+1^extnolist1
+W $$F1() => f2QUITARGREQD, Quit from an extrinsic must have an argumentE+1^extnolist1
+ => 
+ => 
+ => 
+ => 
+ => 
+ => 

@@ -1,0 +1,43 @@
+# TaskMan: start, tasks, an error, a stop request, shutdown
+< YDB>
+> S DUZ=1,DUZ(0)="@",DTIME=60,U="^" D DT^DICRW,HOME^%ZIS K ^ZZTASK,^%ZTSCH,^%ZTSK S ^%ZTSK(-1)=100,^%ZTSCH("RUN")=""
+< YDB>
+> S ^%ZIS(14.7,2,3)="0^1",^%ZIS(14.7,2,0)="PLA:gtm_sysid^^N^^^0^20^1^G^^0^5",^%ZIS(14.7,"B","PLA:gtm_sysid",2)=""
+< YDB>
+> W $$TM^%ZTLOAD,! D LIST^ZZTASK
+< YDB>
+> D ^ZTMB,UP^ZZTASK(1)
+< [TaskMan 1]
+< YDB>
+> S N=$$Q^ZZTASK("ONE") D W^ZZTASK("one","hello/1/1/Task ONE/1/0")
+< [one: hello/1/1/Task ONE/1/0]
+< YDB>
+> F I=1:1:20 S N=$$Q^ZZTASK("CNT")
+< YDB>
+> D W^ZZTASK("n",20)
+< [n: 20]
+< YDB>
+> S N=$$Q^ZZTASK("ERR") D W^ZZTASK("err",1) D END^ZZTASK(N)
+< [err: 1]
+< ]\r\n
+< YDB>
+> S N=$$Q^ZZTASK("LONG") D W^ZZTASK("long","running") S X=$$ASKSTOP^%ZTLOAD(N) W X,! D W^ZZTASK("long","asked to stop") D END^ZZTASK(N)
+< [long: asked to stop]
+< ]\r\n
+< YDB>
+> S N=$$Q^ZZTASK("ONE",3600) S ZTSK=N D STAT^%ZTLOAD W ZTSK(1)," ",ZTSK(2),! D KILL^%ZTLOAD W $D(^%ZTSK(N)),!
+< YDB>
+> D LIST^ZZTASK
+< YDB>
+> D STOP^ZTMKU
+< NO//
+> YES
+< NO//
+> YES
+< NO//
+> NO
+< YDB>
+> D UP^ZZTASK(0)
+< [TaskMan 0]
+< YDB>
+> HALT

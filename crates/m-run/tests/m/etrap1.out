@@ -1,0 +1,9 @@
+[D T("outer")]a 2 ,M6,Z150373850, A^etrap1,%YDB-E-LVUNDEF
+back |
+01t1 1 2
+t1 0 1
+back2 |
+outer 3 ,M9,Z150373210, C1^etrap1,%YDB-E-DIVZERO
+cback3
+f=7
+f=g

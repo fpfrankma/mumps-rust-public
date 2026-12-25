@@ -1,0 +1,31 @@
+
+@>[?1h=%YDB-I-CTRLC, CTRL_C encountered
+
+@>[?1h=%YDB-I-CTRLC, CTRL_C encountered
+
+@>[?1h=W[C [C3[C[?1l>
+3
+@>[?1h=D[C [C^[CA[C[?1l>
+^C%YDB-I-CTRLC, CTRL_C encountered
+
+@>[?1h=Z[CS[CH[C[?1l>
+A+1^A    (Direct mode) 
++1^GTM$DMOD    (Direct mode) 
+
+@>[?1h=Z[CC[C[?1l>
+q^C%YDB-I-CTRLC, CTRL_C encountered
+
+@>[?1h=Z[CC[C[?1l>
+R X
+^C%YDB-I-CTRLC, CTRL_C encountered
+
+@>[?1h=Z[CC[C[?1l>
+cd
+W X
+U $P:NOCENABLE
+^CW 2
+%YDB-I-CTRLC, CTRL_C encountered
+
+@>[?1h=W[C [C2[C[?1l>
+2
+@>[?1h=H[C[?1l>

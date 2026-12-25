@@ -1,0 +1,7 @@
+%YDB-E-LVUNDEF, Undefined local variable: !AD
+%YDB-E-EXPR, Expression expected but not found
+%YDB-E-INVSVN, Invalid special variable name
+150373850,A^zmsg1,%YDB-E-LVUNDEF, Undefined local variable: XYZ ,M6,Z150373850,
+150372994,B^zmsg1,%YDB-E-GVUNDEF, Global variable undefined: ^G(1) ,M7,Z150372994,
+150373074,C^zmsg1,%YDB-E-INVSVN, Invalid special variable name ,M8,Z150373074,
+end

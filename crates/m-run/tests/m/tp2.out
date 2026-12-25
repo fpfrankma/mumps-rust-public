@@ -1,0 +1,8 @@
+121202
+100
+0^C110
+2101
+A^tp2,%YDB-E-TLVLZERO, Transaction is not in progress 0
+B^tp2,%YDB-E-TLVLZERO, Transaction is not in progress 0
+C^tp2,%YDB-E-INVROLLBKLVL, Rollback level (5) not less than current $TLEVEL(1).  Can't rollback. 1
+D^tp2,%YDB-E-TLVLZERO, Transaction is not in progress 0

@@ -1,0 +1,9 @@
+one
+one
+two
+three
+tmpr W "three",! Q
+tmpr^tmpr,%YDB-E-LOADRUNNING, Cannot ZLINK an active routine tmpr
+old
+new
+zlink1+3^zlink1,%YDB-E-ZLINKFILE, Error while zlinking "nothere",%YDB-E-FILENOTFND, File nothere.m not found,%YDB-E-FILENOTFND, File nothere.o not found

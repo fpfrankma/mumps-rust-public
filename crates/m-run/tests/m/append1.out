@@ -1,0 +1,37 @@
+
+1:  X=xy/2 A=a/1 A2=b
+2:  X=xx/2 A=a/1 A2=b
+3:  X=..................../900 A=a/1 A2=b
+4:  LVUNDEF  Undefined local variable: U X=x A=a
+5:  LVUNDEF  Undefined local variable: U X=x A=a
+6:  LVUNDEF  Undefined local variable: U X=x A=a
+7:  DIVZERO  Attempt to divide by zero X=x A=a
+8:  X=x/1 A=az/2 A2=b
+9:  X=x/1 A=a/1 A2=bzx
+10:  LVUNDEF  Undefined local variable: A(9) X=x A=a
+11:  LVUNDEF  Undefined local variable: V X=x A=a
+12:  X=xfF/3 A=a/1 A2=b
+13:  LVUNDEF  Undefined local variable: X X= A=a
+14: mM
+15:  X=x/1 A=ai/2 A2=b2
+16: 
+17:  X=..................../303 A=a/1 A2=b Y=300
+18: 305 301 1 302 12 303 123 304 1234 305 12345
+19: 700 1 ABCDEFGHIJK
+20: 1 0
+21: 124 1 0k
+22:  MAXSTRLEN  Maximum string length exceeded X=                                                   A=a
+23:  X=....Q.............../300 A=a/1 A2=b6
+24: 301300306..Q...RS
+25: 2300300301abc
+26: 5991197
+27:  MAXSTRLEN  Maximum string length exceeded X=                                                   A=a
+28:  MAXSTRLEN  Maximum string length exceeded X=                                                   A=a
+29: 302301301 X=..................../301 A=a/1 A2=b
+30: 302 301 302
+31: nb
+32:  X=xi/2 A=a/1 A2=b
+33: xmxmxmnxmo
+34: xc01xc0
+35:  GVUNDEF  Global variable undefined: ^G(1) X=x A=a
+36: 301302aat

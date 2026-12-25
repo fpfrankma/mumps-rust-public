@@ -1,0 +1,11 @@
+W $D(@"X"@(5,U)) => 0
+W $$F(1)+$D(^H(2,$$F(1),UND)),$R => 11LVUNDEF, Undefined local variable: UND
+S ($P(X,U,0),A)=1 => 
+W (1&1)+$$S(5)_$S(^G(1)=1:"old",1:"new") => s1old
+I 1&($$F("a")=1)&(X?@$$T("b")) => ba
+W $$F("a")&$$F("b")_$$F("c",$S(1:$$F("d"))) => adb1c1
+W "a"?1A.B => 0
+ => 
+ => 
+ => 
+ => 

@@ -1,0 +1,16 @@
+W $NA(A,-1) => %YDB-E-FNNAMENEG, Depth argument to $NAME cannot be negative
+W $NA(A(1),-2) => %YDB-E-FNNAMENEG, Depth argument to $NAME cannot be negative
+W $NA(^A(1/0),-2) => %YDB-E-DIVZERO, Attempt to divide by zero
+W $NA(A(1),"x") => A
+W $NA(A(1),1/0) => %YDB-E-DIVZERO, Attempt to divide by zero
+W $NA(A(U),-1) => %YDB-E-FNNAMENEG, Depth argument to $NAME cannot be negative
+W $ZCO("a","UTF-8","M") => %YDB-E-INVZCONVERT, Translation supported only between DEC/HEX OR between UTF-8/UTF-16/UTF-16LE/UTF-16BE
+W $ZCO("a","M","UTF-8") => %YDB-E-INVZCONVERT, Translation supported only between DEC/HEX OR between UTF-8/UTF-16/UTF-16LE/UTF-16BE
+W $ZCO("a","UTF-8","UTF-16") => %YDB-E-INVZCONVERT, Translation supported only between DEC/HEX OR between UTF-8/UTF-16/UTF-16LE/UTF-16BE
+W $ZCO("a","DEC","OCT") => %YDB-E-INVZCONVERT, Translation supported only between DEC/HEX OR between UTF-8/UTF-16/UTF-16LE/UTF-16BE
+W $ZCO("a","X","Y") => %YDB-E-INVZCONVERT, Translation supported only between DEC/HEX OR between UTF-8/UTF-16/UTF-16LE/UTF-16BE
+W $ZCO("a","HEX","HEX") => %YDB-E-INVZCONVERT, Translation supported only between DEC/HEX OR between UTF-8/UTF-16/UTF-16LE/UTF-16BE
+W $ZCO("a","DEC","DEC") => %YDB-E-INVZCONVERT, Translation supported only between DEC/HEX OR between UTF-8/UTF-16/UTF-16LE/UTF-16BE
+W $ZCO("ff","hex","dec") => 255
+W $ZCO("a","UTF-8","UTF-8") => %YDB-E-INVZCONVERT, Translation supported only between DEC/HEX OR between UTF-8/UTF-16/UTF-16LE/UTF-16BE
+W $ZCO("abc","U",1) => %YDB-E-INVZCONVERT, Translation supported only between DEC/HEX OR between UTF-8/UTF-16/UTF-16LE/UTF-16BE

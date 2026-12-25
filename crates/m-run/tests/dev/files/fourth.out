@@ -1,0 +1,87 @@
+0> 
+  X="abncd" x5 y0 t1 k"" b"" a0 e0 d0 i"n.txt"
+  X="" x0 y1 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"n.txt"
+  ERR 150373082,A0+2^A,%YDB-E-IOEOF, Attempt to read past an end-of-file I=n.txt EC=,Z150373082, eof1 a9 d1,Device detected EOF
+1> 
+  X="a" x1 y0 t1 k"" b"" a0 e0 d0 i"n.txt"
+  X="bncd" x5 y0 t1 k"" b"" a0 e0 d0 i"n.txt"
+  X=-1 x0 y1 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"n.txt"
+  ERR 150373082,A1+2^A,%YDB-E-IOEOF, Attempt to read past an end-of-file I=n.txt EC=,Z150373082, eof1 a9 d1,Device detected EOF
+2> 
+  X="line1" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="line2" x0 y2 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+EXC 150373082,A2+2^A,%YDB-E-IOEOF, Attempt to read past an end-of-file c.txt eof0
+3> 
+  X="line1" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="line2" x0 y2 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+EXC 150373082,A3+2^A,%YDB-E-IOEOF, Attempt to read past an end-of-file c.txt eof0
+4> 
+  X="lin" x3 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="e1" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="line2" x0 y2 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="lin" x3 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="e1" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="line" x0 y2 t1 k"" b"" a0 e0 d0 i"c.txt"
+5> 
+0 OPEN RMS STREAM NOWRAP 
+0-out OPEN FIFO STREAM NOWRAP 
+c.txt OPEN RMS REC=20 NOWRAP 
+0 OPEN RMS STREAM NOWRAP 
+0-out OPEN FIFO STREAM NOWRAP 
+c.txt OPEN RMS REC=30 EXCE="Q"
+0 OPEN RMS STREAM NOWRAP 
+0-out OPEN FIFO STREAM NOWRAP 
+c.txt OPEN RMS STREAM REC=100 NOWRAP 
+0 OPEN RMS STREAM NOWRAP 
+0-out OPEN FIFO STREAM NOWRAP 
+c.txt OPEN RMS FIXED REC=100 
+0 OPEN RMS STREAM NOWRAP 
+0-out OPEN FIFO STREAM NOWRAP 
+c.txt OPEN RMS REC=100 
+6> 
+abc  X="undef" x3 y41 t1 k"" b"" a0 e0 d"" i0
+abcx=5,y=42 eof0 k$C(10) Xin1
+0in2
+0 eof1 1,Device detected EOF
+7> 
+z
+8> 
+abcde
+fghij
+kl
+""
+0 OPEN RMS STREAM REC=80 
+0-out OPEN FIFO STREAM REC=80 
+9> 
+a
+10> 
+  ERR 150372610,A10+1^A,%YDB-E-DEVPARPROT, The protection specification is inval
+id I=0 EC=,Z150373082,Z150373082,Z150372610, eof1 a9 d1,Device detected EOF
+11> 
+-rw-r--r--
+12> 
+  file x2.txt="abcd"_$C(10)
+13> 
+  file x2.txt="abc"
+14> 
+  file x2.txt="abc"_$C(10,10)
+15> 
+  file x2.txt="abc"_$C(10)
+16> 
+abc.
+  file x2.txt="abc"_$C(10)
+17> 
+  ERR 150379354,A17+1^A,%YDB-E-DEVOPENFAIL, Error opening x2b,%SYSTEM-E-ENO2, No
+ such file or directory I=0 EC=,Z150379354, eof1 a9 d1,Device detected EOF
+18> 
+T1
+T1
+T1
+  ERR 150379794,A18+1^A,%YDB-E-INVMNEMCSPC, Unsupported mnemonicspace FOO I=0 EC
+=,M35,Z150379794, eof1 a9 d1,Device detected EOF
+19> 
+20> 
+21> 
+  file x6.txt="ab      "
+  X="ab      " x0 y1 t1 k"" b"" a0 e0 d0 i"x6.txt"
+  X="" x0 y2 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"x6.txt"

@@ -1,0 +1,8 @@
+150382818,A^lock5,%YDB-E-LOCKINCR2HIGH, Attempt to increment a LOCK more than 511 times,%YDB-I-LOCKIS, 		Resource name: ^A
+150376074,B^lock5,%YDB-E-TPLOCK, Cannot release LOCK(s) held prior to current TSTART
+MLG:513,MLT:0
+LOCK ^A(1) LEVEL=1
+LOCK ^B LEVEL=1
+11
+150373290,D^lock5,%YDB-E-MAXSTRLEN, Maximum string length exceeded
+150373290,E^lock5,%YDB-E-MAXSTRLEN, Maximum string length exceeded

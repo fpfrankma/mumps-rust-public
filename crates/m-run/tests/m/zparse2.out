@@ -1,0 +1,29 @@
+/a/b/c.d: NAME=|TYPE=|c.d: NAME=c|TYPE=.d|c: NAME=c|TYPE=|/a/b/: NAME=|TYPE=|.d: NAME=.d|TYPE=|/a/b.c/d: NAME=|TYPE=|a.b.c: NAME=a.b|TYPE=.c|
+||
+x sub/y.z = sub/x.z
+x y.z = x.z
+x .z = x
+x sub/ = sub/x
+x nodir/y.z = none
+ sub/y.z = sub/y.z
+ y.z = y.z
+ .z = .z
+ sub/ = sub/
+ nodir/y.z = none
+x.q sub/y.z = sub/x.q
+x.q y.z = x.q
+x.q .z = x.q
+x.q sub/ = sub/x.q
+x.q nodir/y.z = none
+.q sub/y.z = sub/.q.z
+.q y.z = .q.z
+.q .z = .q
+.q sub/ = sub/.q
+.q nodir/y.z = none
+. sub/y.z = y.z
+. y.z = y.z
+. .z = .z
+. sub/ = 
+. nodir/y.z = y.z
+||
+10

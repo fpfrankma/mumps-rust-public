@@ -1,0 +1,27 @@
+< YDB>
+> W $ZV,! D ^ZTMGRSET
+< System: 
+> 8
+< MANAGER'S UCI,VOLUME SET: VAH,ROU//
+> PLA,PLA
+< PRODUCTION (SIGN-ON) UCI,VOLUME SET: VAH,ROU//
+> PLA,PLA
+< NAME OF VOLUME SET: PLA//
+> 
+< for the system: '
+> 
+< rename the FileMan routines: No//
+> Y
+< ALL DONE
+< YDB>
+> D ^ZUSET
+< OK? No//
+> Y
+< YDB>
+> D ^ZZUSER
+< access: 
+> {ACCESS}
+< verify: 
+> {VERIFY}
+< YDB>
+> HALT

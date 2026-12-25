@@ -1,0 +1,50 @@
+< YDB>
+> S DUZ=1,DUZ(0)="@",DTIME=60,U="^" D DT^DICRW,HOME^%ZIS D P^DI
+< Select OPTION: 
+> 5
+< Output from what File: 
+> OPTION
+< CHOOSE 1-2: 
+> 1
+< Select OPTION NAME: 
+> XUPROGMODE
+< Another one: 
+> 
+< Standard Captioned Output? Yes// 
+> 
+< NO// 
+> 
+< Select OPTION NAME: 
+> 
+< Select OPTION: 
+> 2
+< Output from what File: OPTION// 
+> 
+< Sort by: NAME// 
+> 
+< Start with NAME: FIRST// 
+> XUSAP
+< Go to NAME: LAST// 
+> XUSD
+< Within NAME, Sort by: 
+> 
+< First Print FIELD: 
+> NAME
+< Then Print FIELD: 
+> TYPE
+< Then Print FIELD: 
+> MENU TEXT;L20
+< Then Print FIELD: 
+> 
+< Heading (S/C): 
+> 
+< START at PAGE: 1// 
+> 
+< DEVICE: 
+> 
+< Purge Sign-On log
+> 
+< Select OPTION: 
+> 
+< YDB>
+> HALT

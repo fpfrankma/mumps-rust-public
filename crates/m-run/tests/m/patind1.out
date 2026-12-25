@@ -1,0 +1,5 @@
+100 100 010 010 101 010 
+11111111001000000101000000100000001010010000010000010110
+A^patind1,%YDB-E-PATNOTFOUND, Current pattern table has no characters with pattern code Q
+B^patind1,%YDB-E-PATCODE, Illegal syntax for pattern
+C^patind1,%YDB-E-PATCLASS, Illegal character class for pattern code

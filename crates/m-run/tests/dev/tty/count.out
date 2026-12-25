@@ -1,0 +1,11 @@
+<1>abc|1: "abc" x17 y0 t1 k"" b"" a0 d
+<2>a|2: "a" x13 y1 t1 k$C(13) b$C(13) a0 d
+<3>|3: "" x11 y2 t1 k$C(13) b$C(13) a0 d
+<4>ab|4: "ab" x15 y3 t1 k$C(13) b$C(13) a0 d
+<5>ab|5: "ab" x15 y4 t0 k"" b"" a0 d
+<6>ab|6: "ab" x15 y5 t0 k"" b"" a0 d
+<7>|7: -1 x11 y6 t0 k"" b"" a0 d
+<8>|8: "" x11 y7 t0 k"" b"" a0 d
+<9>|9: -1 x11 y8 t0 k"" b"" a0 d
+<10>ERR 150375298,RD0^A,%YDB-E-RDFLTOOSHORT, Length specified for fixed length read less than or equal to zero
+<11>abc  xyzw|11: "axyzw" x23 y10 t0 k"" b"" a0 d

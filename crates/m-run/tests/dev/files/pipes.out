@@ -1,0 +1,39 @@
+0> 
+  X="undef" x0 y1 t1 k<pid> b"" a0 e0 d0 i"p"
+  X="abc" x0 y2 t1 k$C(10) b$C(10) a0 e0 d0 i"p"
+  X="x" x0 y5 t1 k$C(10) b$C(10) a0 e0 d0 i"p"
+  X="y" x0 y6 t1 k$C(10) b$C(10) a0 e0 d0 i"p"
+  X="" x0 y6 t0 k"" b"" a0 e0 d0 i"p"
+0
+1> 
+  X="abc" x0 y2 t1 k$C(10) b$C(10) a0 e0 d0 i"p"
+  X="" x0 y3 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"p"
+0
+2> 
+  X="a" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"p"
+  X="b" x0 y2 t1 k$C(10) b$C(10) a0 e0 d0 i"p"
+  X="" x0 y3 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"p"
+3
+3> 
+  X="" x0 y1 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"p"
+5
+4> 
+  X="out" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"p"
+  X="err" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"e"
+  X="" x0 y2 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"e"
+0
+5> 
+  X="out" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"p"
+0 OPEN RMS STREAM NOWRAP 
+0-out OPEN FIFO STREAM NOWRAP 
+  ERR 150373090,A5+1^A,%YDB-E-IONOTOPEN, Attempt to USE an I/O device which has not been opened I=0 EC=,Z150373090, eof0 a0 d
+6> 
+  X="err" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"p"
+  X="out" x0 y2 t1 k$C(10) b$C(10) a0 e0 d0 i"p"
+7> 
+  X="" x0 y1 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"p"
+127
+8> 
+  ERR 150379354,A8+1^A,%YDB-E-DEVOPENFAIL, Error opening p,%YDB-I-TEXT, Invalid command string: nosuchcommand I=0 EC=,Z150379354, eof0 a0 d
+9> 
+  ERR 150379354,A9+1^A,%YDB-E-DEVOPENFAIL, Error opening p,%YDB-I-TEXT, Invalid command string: nosuchcommand I=0 EC=,Z150379354, eof0 a0 d

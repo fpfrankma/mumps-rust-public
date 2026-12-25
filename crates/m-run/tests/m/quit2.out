@@ -1,0 +1,14 @@
+ERR A^quit2,%YDB-E-QUITARGUSE, Quit cannot take an argument in this context
+
+ERR B^quit2,%YDB-E-QUITARGUSE, Quit cannot take an argument in this context
+e
+12c
+ERR D+1^quit2,%YDB-E-NOTEXTRINSIC, QUIT/ZHALT does not return to an extrinsic function: argument not allowed
+after
+3
+f
+ERR G^quit2,%YDB-E-NOTEXTRINSIC, QUIT/ZHALT does not return to an extrinsic function: argument not allowed
+g8
+ERR quit2+3^quit2,%YDB-E-NOTEXTRINSIC, QUIT/ZHALT does not return to an extrinsic function: argument not allowed
+ERR quit2+4^quit2,%YDB-E-NOTEXTRINSIC, QUIT/ZHALT does not return to an extrinsic function: argument not allowed
+ERR quit2+5^quit2,%YDB-E-QUITARGUSE, Quit cannot take an argument in this context

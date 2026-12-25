@@ -1,0 +1,46 @@
+W 1&$$F("x")+$$F("a")+$S(1:$$F("b")) => bxa3
+W (1&$$F("x"))+$$F("a")+$S(1:$$F("b")) => bxa3
+W $$F("w")&$$F("x")+$$F("a")+$S(1:$$F("b")) => wbxa3
+W $$F("v")+$$F("w")&$$F("x")+$$F("a")+$S(1:$$F("b")) => vwbxa3
+W $$F("v")+($$F("w")&$$F("x"))+$$F("a")+$S(1:$$F("b")) => vwbxa4
+W $S(1:$$F("v"))+($$F("w")&$$F("x"))+$$F("a")+$S(1:$$F("b")) => vwbxa4
+W $$F("v")+($$F("w")&$$F("x"))+$S(1:$$F("a"))+$S(1:$$F("b")) => vwabx4
+W $$F("v")+($$F("w")&$$F("x"))+$$F("y")+@$$T("a")+$S(1:$$F("b")) => vwabxy4
+W $S(1&1:$$F("v"))+$$F("a")+$S(1:$$F("b")) => vab3
+W $S($$F("p")&$$F("q"):$$F("v")+$S(1:$$F("z")))+$$F("a")+$S(1:$$F("b")) => pqvzab4
+W $S(1:$$F("p")&$$F("q"),1:0)+$$F("a")+$S(1:$$F("b")) => pqab3
+W $S(1:$$F("p")&$$F("q")+$S(1:$$F("r")),1:0)+$$F("a")+$S(1:$$F("b")) => prqab4
+W $L(1&1)+$$F("a")+$S(1:$$F("b")) => ab3
+W $L(1&$$F("a"),$$F("b")_$S(1:$$F("c"))) => abc1
+W $$P(1&$$F("a"),$$F("b"),$S(1:$$F("c"))) => abc1
+W $$P(1,$$F("b"),$S(1:$$F("c"))&1) => bc1
+W $$P(1&$$F("a"),$$F("b"))+$$F("d")+$S(1:$$F("c")) => abdc3
+W V($S(1&1:"a",1:"b"))_$$F("a")_$S(1:$$F("c")) => aa1c1
+W $$F("p")&$$F("q")_$$F("a"),$$F("b")_$S(1:$$F("c")) => pq1a1b1c1
+W 'X_$$F("a")_$S(1:$$F("c")) => 1a1c1
+W X=1_$$F("a")_$S(1:$$F("c")) => 0a1c1
+S A=$$F("p")&$$F("q")&($$F("a")=1)&$S(1:$$F("c")) => pcqa
+I $$F("p")&$$F("q")&($$F("a")=1)&$S(1:$$F("c")) => pcqa
+I '($$F("p")&$$F("q"))&($$F("a")=1)&$S(1:$$F("c")) => pcq
+I $$F("p")!$$F("q")&($$F("a")=1)&$S(1:$$F("c")) => pca
+I $$F("p",0)!$$F("q")&($$F("a")=1)&$S(1:$$F("c")) => pcqa
+I $$F("p")=1&($$F("q")!$S(1:$$F("a")))!$S(1:$$F("c")) => pacq
+I 1&V($S(1:$$F("a")))=$$F("b") => aLVUNDEF, Undefined local variable: V(1)
+I 1&($$F("a")=1)&V($$F("b"),$S(1:$$F("c"))) => cabLVUNDEF, Undefined local variable: V(1
+I 1&($$F("a")=1)&$D(V($$F("b"),$S(1:$$F("c")))) => cab
+I 1&($$F("a")=1)&$L($$F("b"),$S(1:$$F("c"))) => cab
+I 1&($$F("a")=1)&$$F($$F("b"),$S(1:$$F("c"))) => cab1
+I 1&($$F("a")=1)&^G($$F("b"),$S(1:$$F("c"))) => cbaGVUNDEF, Global variable undefined: ^G(1
+I 1&($$F("a")=1)&^G($$F("b")) => baGVUNDEF, Global variable undefined: ^G(1)
+I 1&($$F("a")=1)&$D(^G($$F("b"))) => ba
+I 1&($$F("a")=1)&$D(@$$T("b")) => ba
+I 1&($$F("a")=1)&$D(@$$T("b")@($$F("c"))) => bca
+I 1&($$F("a")=1)&$S(0:1,1:$$F("b"))&$$F("c") => bac
+S A($$F("a")&1)=$$F("b")_$S(1:$$F("c")) => abc
+S A(1)=$$F("a")&$$F("b")_$S(1:$$F("c")) => acb
+S A($$F("z"),$$F("p")&$$F("q"),$S(1:$$F("a")))=$$F("b")_$S(1:$$F("c")) => zpqabc
+S $P(A,",",$$F("a")&$$F("b"))=$$F("c")_$S(1:$$F("d")) => abcd
+W V($$F("a")&$$F("b"),$$F("c"),$S(1:$$F("d"))) => abcdLVUNDEF, Undefined local variable: V(1
+W ^G($$F("a")&$$F("b"),$$F("c"),$S(1:$$F("d"))) => abcdGVUNDEF, Global variable undefined: ^G(1
+W:$$F("a")&$$F("b") $$F("c")_$S(1:$$F("d")) => abc1d1
+W $$F("a")_$$F("b")_$S(1:$$F("d")) => a1b1d1

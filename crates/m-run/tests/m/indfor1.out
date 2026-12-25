@@ -1,0 +1,27 @@
+1: 1 2 3 I=3 J=
+2: 2 3 4 A(1)=3
+
+3: 2 3 4 A(1)=3
+
+4: 1 5 a 
+5: 1 2 7 8 
+6: VAREXPECTED, Variable expected in this context
+
+7: VAREXPECTED, Variable expected in this context
+
+8: INDEXTRACHARS, Indirection string contains extra trailing characters
+
+9: 1 2 3 
+10: 1 2 3 
+11: 1  2  3  
+12: 1 
+13: LVUNDEF, Undefined local variable: UND
+
+14: LVUNDEF, Undefined local variable: UND
+
+15: 1110
+16: INDEXTRACHARS, Indirection string contains extra trailing characters
+
+17: 11  21
+18: VAREXPECTED, Variable expected in this context
+

@@ -1,0 +1,15 @@
+get; other sets that node|restarts 1|read 2|now 2,
+get; other kills that node|restarts 1|read |now ,
+get of nothing; other sets it|restarts 1|read 1|now 1,1
+$ORDER over a gap; other sets a node in it|restarts 1|read 5|now 1,1
+$ORDER over a gap; other sets below a new node|restarts 1|read 5|now 1,
+$DATA of nothing; other sets below it|restarts 1|read 10|now 1,
+$QUERY; other sets the next node|restarts 1|read ^X(5)|now 1,1
+$INCREMENT; other increments|restarts 1|read 3|now 3,
+get; other sets another global|restarts 0|read 1|now 1,
+get; other sets the same value|restarts 0|read 1|now 1,
+get; other sets it and rolls back|restarts 0|read 1|now 1,
+get; other sets it in a transaction|restarts 1|read 2|now 2,
+only a set; other sets the same node|restarts 1|read |now 7,
+get, change, get again, no writes|restarts 1|read 22|now 2,
+every try is disturbed|restarts 3|read 4|now 4,

@@ -1,0 +1,97 @@
+	 O F U F S $KEY="Q" D Z
+	            ^-----
+		At column 13, line 141, source module <D>/A.m
+%YDB-E-SVNOSET, Cannot SET this special variable
+0> 
+  X="line1" x2 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="e2" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="line3" x0 y2 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  file c.txt="line1"_$C(10)_"ab"_$C(10)_"e2"_$C(10)_"line3"_$C(10)
+1> 
+  X="lin" x5 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  file c.txt="linab"_$C(10)_"line2"_$C(10)_"line3"_$C(10)
+2> 
+  file c.txt="line1"_$C(10)_"line2"_$C(10)_"line3"_$C(10)
+3> 
+  X="lin" x3 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="e1" x5 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+4> 
+  X="abc" x3 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="def" x6 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="ghi" x9 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="j" x0 y1 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="klm" x3 y1 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="nop" x6 y1 t1 k"" b"" a0 e0 d0 i"c.txt"
+5> 
+  X="abcdefghij" x0 y1 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="klmnopqrst" x0 y2 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="uvwxyz" x0 y3 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+6> 
+  X="abcdefghij" x10 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="k" x11 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="l" x12 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+7> 
+  X="abcdefghijklmnopqrstuvwxyz" x26 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+8> 
+  X="" x0 y1 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"c.txt"
+  file c.txt="abc"_$C(10)
+9> 
+  X="undef" x0 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="abc" x3 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  file c.txt="abc"
+10> 
+  X="undef" x0 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="bc" x2 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  file c.txt="abc"
+11> 
+  X="undef" x1 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="ef" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  file c.txt="abX"_$C(10)_"ef"_$C(10)
+12> 
+  X="undef" x1 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  file c.txt="abX"_$C(10)_"ef"_$C(10)
+13> 
+  X="ab" x2 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="undef" x2 y0 t1 k"" b"" a0 e1 d0 i"c.txt"
+  file c.txt="ab"
+14> 
+.h.txt,A.txt,C.txt,_x.txt,a1.txt,b.txt,d.txt,
+15> 
+z1/a,z1/b,z2/a,
+<D>/d.txt
+16> 
+0000000   a  \n  \f   b  \n
+0000005
+17> 
+./x1.txt OPEN RMS 
+0 OPEN RMS STREAM NOWRAP 
+0-out OPEN FIFO STREAM NOWRAP 
+x1.txt OPEN RMS 
+  file x1.txt="b"_$C(10)
+18> 
+19> 
+0  ERR 150373090,A19+1^A,%YDB-E-IONOTOPEN, Attempt to USE an I/O device which has not been opened I=0 EC=,Z150373090, eof0 a0 d
+20> 
+  X="line1" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X=108 x1 y1 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="ine" x4 y1 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X=2 x0 y2 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="line3" x0 y3 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="" x0 y4 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"c.txt"
+  ERR 150373082,A20+2^A,%YDB-E-IOEOF, Attempt to read past an end-of-file I=c.txt EC=,Z150373082, eof1 a9 d1,Device detected EOF
+21> 
+  X="undef" x0 y0 t1 k"" b"" a0 e0 d"" i"c.txt"
+  file c.txt="line1"_$C(10)_"line2"_$C(10)_"line3"_$C(10)
+22> 
+  X="undef" x5 y0 t1 k"" b"" a0 e0 d"" i"c.txt"
+  X="undef" x0 y7 t1 k"" b"" a0 e0 d0 i"c.txt"
+  file c.txt="   a"_$C(10,10)_"line2"_$C(10)_"line3"_$C(10)
+23> 
+  ERR 150378850,A23+2^A,%YDB-E-SDSEEKERR, Sequential device seek error - SEEK value ABC invalid. I=c.txt EC=,Z150378850, eof0 a0 d
+24> 
+  X="e1" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="e1" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+25> 
+  ERR 150373770,A25+2^A,%YDB-E-SVNOSET, Cannot SET this special variable I=c.txt EC=,Z150373770, eof0 a0 d

@@ -1,0 +1,14 @@
+
+1: h1 ERR 2 150379578,C1+3^tperr2,%YDB-E-ERRWETRAP / -YDB-E-TPRESTNESTERR, TP restart signaled while handing error - treated as nested error - Use TROLLBACK in error handler to avoid this 00 EC=,M9,Z150373210,Z150382970,Z150379578,
+2: h1 ERR 3 150379578,F2+2^tperr2,%YDB-E-ERRWETRAP / -YDB-E-TPRESTNESTERR, TP restart signaled while handing error - treated as nested error - Use TROLLBACK in error handler to avoid this 00 EC=,M9,Z150373210,Z150382970,Z150379578, | 1 00
+3: h1 ERR 2 150376082,C3+3^tperr2,%YDB-E-TPQUIT /  00 EC=,M9,Z150373210,M42,Z150376082,
+4: h1 | 1 00
+5: h1 ERR 2 150373210,C5+3^tperr2,%YDB-E-DIVZERO /  00 EC=,M9,Z150373210,
+6: h11h21h31 ERR 3 150374554,C6+1^tperr2,%YDB-E-QUITARGREQD /  00 EC=,M17,Z150374554, | 1 00
+7: h11h21h31f=1 | 1 00
+8: h11h21h31h40h50h60h70 ERR 2 150379578,C8+3^tperr2,%YDB-E-ERRWETRAP / -YDB-E-TLVLZERO, Transaction is not in progress 00 EC=,M44,Z150376058,Z150379578,
+9:  ERR 3 150376082,S9+1^tperr2,%YDB-E-TPQUIT /  10 EC=,M9,Z150373210,M42,Z150376082, | 1 00
+10:  ERR 4 150373210,S10^tperr2,%YDB-E-DIVZERO /  20 EC=,M9,Z150373210, Z=2back0 | 1 00
+11: h11h21h31 | 1 00ec
+12: h11 ERR 2 150379578,C12+2^tperr2,%YDB-E-ERRWETRAP / -YDB-E-TPRESTNESTERR, TP restart signaled while handing error - treated as nested error - Use TROLLBACK in error handler to avoid this 00 EC=,M9,Z150373210,Z150382970,Z150379578,
+13: h113h212h312h412after | 1 00

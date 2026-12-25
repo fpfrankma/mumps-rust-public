@@ -1,0 +1,3065 @@
+ W "a" W 1+ W "b"
+ W "a",1+
+ W "a",! W "c",1+,"d" W "b"
+ I 0 W 1+
+ I 1 W "x" W 1+
+ Q:1  W 1+
+ S A=1,B=2+ W "no"
+ S A=5 S A=7,B=2+\n W A
+ F I=1:1:3 W I W 1+
+ W "z" X "W ""q"" W 1+ W ""r"""
+ S X="A=1,B=2+",A=0 S @X
+ S X="1+" W "k",@X
+ W "a" FOO "x"
+ W "a" W $FOO(1)
+ W "a" W $FOO
+ W "a" W $ZFOO
+ W "a" W $ZFOO(1)
+ W "a" ZFOO 1
+ W "a" W $L()
+ W "a" W $L(1,2,3,4)
+ W "a":1+,"b"
+ W:1+ "a"
+ D  W "after"\n . W "in" W 1+ W "no"\n W "next"
+ D  W "after"\n . W "in"\n . W 1+\n W "next"
+ W "a" W "b" )
+ W "a" W "b")
+ W "a"W "b"
+ W "a" S "x"=1
+ W "a" I 1 W "b" E  W "c" W 1+
+ W "a" W 1/0
+ W "a" W 1E48
+ W "a" W 1E47*1000
+ W "a" S X=1+(2
+ W "a" S X=1+2)
+ W "a" S X=("a"_)
+ W "a" W "abc
+ W "a" G LL+1^
+ W "a"  W "b"
+ W "a"	W "b"
+ W	"a"
+ W "a" ;c
+ W "a";c
+ W "a"  ;c
+ W "a" W 1 2
+ K X W "a" W X W 1+
+ S X=0 I X W 1+
+ S X=0 I X W "x" W 1+
+ S X=0 W "a" I X W "x" W 1+ W "b"
+ S X=1 W "a" I X W "x" W 1+ W "b"
+ I 0 W "x" W 1+
+ W "a" I 0 W "x" W 1+
+ I 1 E  W 1+
+ I 0 E  W 1+
+ I 1 W "a" E  W 1+
+ S X=1 I X W "a" E  W 1+
+ S X=0 I X W "a" E  W "e" W 1+
+ W "a" F I=1:1:3 W I W 1+
+ W "a" F I=1:1:3 W I
+ W "a" F I=1:1:0 W I W 1+
+ W "a" F  W "x" Q:$I(N)>3  W 1+
+ W "a" F  Q:1  W "y" W 1+
+ W "a" F I=1:1:2 W I F J=1:1:2 W J W 1+
+ W "a" F I=1:1:2+ W I
+ S X=0 W:X 1+
+ S X=0 W "a" W:X 1+
+ S X=0 W "a" W:X "b",1+
+ S X=0 S:X A=1+ W "b"
+ S X=0 I X D  W 1+\n . W "in"
+ I 0 W 1+\n W "next"
+ S X=0 I X W 1+\n W "next"
+ S X=1 Q:X  W 1+
+ S X=0 Q:X  W 1+
+ S X=0 D:X  W 1+\n . W "in"
+ D  W 1+\n . W "in"
+ D  W "x" W 1+\n . W "in"
+ S X=0 G:X ZZ W 1+
+ G:0 ZZ W 1+
+ S X=1 G ZZ W 1+\nZZ W "zz"
+ H 0 W 1+
+ I 0 FOO
+ S X=0 I X FOO
+ S X=0 I X W $ZFOO
+ S X=0 I X S "a"=1
+ S X=0 I X W 1E48
+ S X=0 I X W "a" )
+ S X=0 I X W "a")
+ I X=0 W 1+
+ S X=0 I X=1 W 1+
+ S X=0 I X  W 1+
+ S X=1 I X  W 1+
+ S X="0" I @X W 1+
+ S X=0 I X,1 W 1+
+ S X=0 I X W "y" I X W "z" W 1+
+ S X=1,Y=0 I X W "y" I Y W "z" W 1+
+ E  W "a" W 1+
+ I 0 E  W "a" W 1+
+ I 1 W "x" E  W "y" W 1+
+ I 0 W "x" E  W "y" W 1+
+ W "a" I 1,0 W 1+
+ W "a" I $T W 1+
+ W "a" I 1=2 W 1+
+ W "a" I "" W 1+
+ W "a" I '1 W 1+
+ W "a" D @("ZZ") W 1+\nZZ W "zz" Q
+ W "a" D ZZ W "b" W 1+\nZZ W "zz" Q
+ W "a" D:0 ZZ W "b" W 1+\nZZ W "zz" Q
+ W "a" X "W 2" W 1+
+ W "a" H  W 1+
+ W "a" X:0 "W 2" W 1+
+ W -
+ W '
+ W -+-1
+ W '-A
+ W A+
+ W A'
+ W A'+B
+ W A'=
+ W A'=B
+ W A'<B
+ W A'>B
+ W A<=B
+ W A>=B
+ W A=<B
+ W A'[B
+ W A']B
+ W A']]B
+ W A]]B
+ W A]B
+ W A'&B
+ W A'!B
+ W A&&B
+ W A!!B
+ W A'&&B
+ W A'!!B
+ W A'?1"B"
+ W A'''=B
+ W A''=B
+ W A**B
+ W A* *B
+ W A***B
+ W A'*B
+ W A_B
+ W A#B\C
+ W 1E
+ W 1E+
+ W 1E5
+ W 1e5
+ W 1.E2
+ W 1.
+ W 1.5E-3
+ W .5
+ W .
+ W .E2
+ W 1E2.5
+ W 1.5.6
+ W 1..5
+ W 00012
+ W 1A
+ W 1E5E
+ W 1E100
+ W 1E-100
+ W 123456789012345678901234567890
+ W "a""b"
+ W "a"b
+ W ""
+ W """"
+ W """
+ W 'A=B
+ W (A
+ W ()
+ W A(
+ W A()
+ W A(1
+ W A(1,
+ W A(1,)
+ W A(,1)
+ W ^A()
+ W ^(1)
+ W ^()
+ W ^
+ W ^A(
+ W ^|"x"|A
+ W ^|"x"|A(1)
+ W ^|"x"A
+ W ^|"x"|
+ W ^|"x","y"|A
+ W ^["x"]A
+ W ^["x","y"]A(1)
+ W ^["x"]
+ W ^["x"
+ W ^|"x"|(1)
+ W ^["x"](1)
+ W ^1
+ W ^%
+ W ^%A
+ W ^%%
+ W ^A%
+ W %
+ W %A
+ W %1
+ W A.B
+ W A_.5
+ W A$B
+ W @A
+ W @
+ W @@A
+ W @(A)
+ W @"A"
+ W @A(1)
+ W @A@(1)
+ W @A@(1)@(2)
+ W @A@
+ W @A@B
+ W @$P(A,1)
+ W @-A
+ W @A_B
+ W @1
+ W @^A
+ W @^A(1)@(2)
+ W @.A
+ W $
+ W $$
+ W $$A
+ W $$A()
+ W $$A(1)
+ W $$A(1,)
+ W $$A(,)
+ W $$A(.B)
+ W $$A(.B(1))
+ W $$A(.@B)
+ W $$A(.^B)
+ W $$A(.5)
+ W $$A(.B,.C,,1)
+ W $$A^B
+ W $$A^B(1)
+ W $$^B
+ W $$^B(1)
+ W $$A^%B
+ W $$1
+ W $$1^B
+ W $$A^
+ W $$@A
+ W $$@A^B
+ W $$A^@B
+ W $$@A^@B(1)
+ W $$A+1^B
+ W $$%A
+ W $$A^B+1
+ W $&A
+ W $&A(1)
+ W $&A.B(1,.C)
+ W $&A.B()
+ W $&A.B
+ W $&
+ W $&A^B(1)
+ W $&A.
+ W $A
+ W $A(1
+ W $P(A,"^"
+ W $S(1:2
+ W $S(1:2,
+ W $S(1:2,)
+ W $S(1)
+ W $S(@A)
+ W $S(1:@A)
+ W $T(A+1^B)
+ W $T(A+^B)
+ W $T(^B)
+ W $T(+1)
+ W $T(+1^B)
+ W $T(@A)
+ W $T(@A^B)
+ W $T(@A+1^@B)
+ W $T(A^@B)
+ W $T(A+@B)
+ W $T(1^B)
+ W $T(%^%B)
+ W $T(A^B,1)
+ W $T()
+ W $T(A+1^)
+ W $T(+)
+ W $T(A+B^C)
+ W $T(A+(B)^C)
+ W $T(A^|"x"|B)
+ W $T(-1)
+ W $O(A(1),-1)
+ W $O(A(1),2)
+ W $O(A(1),0)
+ W $O(A(1),B)
+ W $O(A,-1)
+ W $O(^A,-1)
+ W $O(^A(1),+1)
+ W $O(^A(1),"-1")
+ W $Q(A,-1)
+ W $Q(A,2)
+ W $N(A)
+ W $D(A)
+ W $G(A(1),2)
+ W $NA(A(1,2),1)
+ W $NA(^(1))
+ W $NA(@A@(1))
+ W $O(@A@(1))
+ W $O(^(1))
+ W $ZTRI("A")
+ W $ZTCOD
+ W $ZTCODE
+ W $ZYJOB
+ W $ZYJOBPARENT
+ W $ZMLKHASH
+ W $ZTRIGGER
+ W $l("a")
+ w $Length("a")
+ w $zv
+ w $ZVersion
+ W A?1N
+ W A?1"a"
+ W A?.N
+ W A?1.N
+ W A?.5N
+ W A?1.5N
+ W A?1.5
+ W A?5.1N
+ W A?
+ W A?N
+ W A?1
+ W A?1NAU
+ W A?1nau
+ W A?1Q
+ W A?1"a
+ W A?1(1N,1A)
+ W A?1(1N,1A
+ W A?1(1N)
+ W A?1()
+ W A?1(1N,)
+ W A?@B
+ W A?@B_1
+ W A?1N_1
+ W A?1N=1
+ W A?1N?1N
+ W A?1N.E
+ W A?1N.E1"x"
+ W A?1.2.3N
+ W A?1'N
+ W A?1.N1(1"a",2.3A)1P
+ W A?1E2.
+ W A?256N
+ W A?99999N
+ W A?0N
+ W A?.N.A.N
+ W A?1"a"1"b"
+ W A?1 N
+ W A?1.N 
+ W A?@B@(1)
+ W A?1Y
+ W A?1Z
+ W A?1NZ
+ W A?1.ANP.E
+ W A[B
+ W A[B]C
+ W A&B!C
+ W A=B=C
+ W 1,
+ W ,1
+ W A;x
+ W A;
+ W A(1)(2)
+ W "a""
+ W A B
+ W A  B
+ W !A
+ W A!
+ W A,!
+ W !!
+ W !#
+ W #!
+ W #,#
+ W ?5!
+ W ?5,!
+ W !?5
+ W ?
+ W *
+ W *-1
+ W !?5"a"
+ W /
+ W /A(
+ W /A()
+ W /1
+ W /A(1,2)
+ W /A,/B(1)
+ W /A.B
+ W $C(1)
+ W $C()
+ W $C(,)
+ W $C(-1)
+ O 1:NEWVERSION
+ O 1:NEWVERSION:1
+ O 1:(NEWVERSION:EXC="H"):1:"MN"
+ O 1:(NEWVERSION:EXC="H":REC=80)
+ O 1:()
+ O 1:():1
+ O 1:(:)
+ O 1:(NEWVERSION:)
+ O 1:(NEWVERSION::EXC="H")
+ O 1:(EXC="H",NEWVERSION)
+ O 1:(newversion:exc="H")
+ O 1:("R")
+ O 1:("R":1)
+ O 1:(1)
+ O 1:(NEWVERSION)::"X"
+ O 1:REC=80:5
+ O 1:(REC=80:5
+ O 1:(REC=)
+ O 1:(REC= 80)
+ O 1:(REC=80+1)
+ O 1:(REC=A=1)
+ O 1:NEWVERSION:1:"X":(LISTEN)
+ O 1::1:"X"
+ O 1::
+ O 1:::
+ O 1:
+ O 1::5:
+ O 1:@X
+ O 1:(@X)
+ O 1:@X:1
+ O 1:(NEWVERSION:@X)
+ O 1:NEW VERSION
+ O @X
+ O @X:1
+ O @X:(NEWVERSION)
+ O @X:NEWVERSION
+ O @X,1
+ O (1,2)
+ O 1:(OWNER="RW")
+ O 1:(OWNER="Q")
+ O 1:(OWNER=A)
+ O 1:(OWNER=5)
+ O 1:(OWNER="R":GROUP="RW":W="")
+ U 0:(ECHO)
+ U 0:ECHO
+ U 0:(X=1:Y=2)
+ U 0:X=1
+ U 0:(WIDTH=80:NOWRAP)
+ U 0:NOECHO,1:ECHO
+ U 0:(NOECHO):1
+ U 0:
+ U 0:(TERM=$C(13))
+ U $P
+ U 0:(0:0)
+ U 0::"X"
+ C 1:(DELETE)
+ C 1:DELETE
+ C 1:(RENAME="X")
+ C 1,2
+ C 1:DELETE:1
+ J A
+ J A^B(1,2):(IN="X":OUT="Y"):5
+ J A^B:(IN="X":OUT="Y"):5
+ J A^B:IN="X"
+ J A^B:(IN=X)
+ J A^B:(IN=1)
+ J A^B:(IN="X"_Y)
+ J A^B:(PRI=5)
+ J A^B:(PRI=X)
+ J A^B::5
+ J A^B:::5
+ J A^B:5
+ J A^B:
+ J A^B()
+ J A^B(.X)
+ J A^B(,1)
+ J ^B
+ J ^B(1)
+ J ^@B(1)
+ J A+1^B
+ J A+1^B(1)
+ J @X
+ J @X:5
+ J @X::5
+ J @X(1)::5
+ J A,B
+ J A:()
+ J A:(DEFAULT="X":ERROR="Y"):5
+ J A:(DETACHED)
+ J A(1)::X
+ S X="abc
+ W $L("abc
+ D A("abc
+ W "x"_"abc
+ S A("abc
+ W ("abc
+ W A+-
+ W A+(
+ W A=
+ W A_
+ S X=1+$L(
+ W A(1+
+ W A(1+)
+ W A,
+ W A+,
+ W A]
+ W A]]
+ W A]]]B
+ W A[
+ W A['B
+ W 'A'=B
+ W A'=-B
+ W A''B
+ W A',B
+ S A(1)=1,A(1,2=5
+ S A((1)
+ S A
+ S A=
+ S A+1=5
+ S (A,B=1
+ S (A,B)=
+ S (A,)=1
+ S ()=1
+ S (A,B)
+ S (@A,B)=1
+ S (A,@B@(1))=1
+ S @A@(1)=1
+ S @A@(1)
+ S @A,B=1
+ S @(A)=1
+ S @"A"=1
+ S @("A="_1)
+ S @A_1=1
+ S A=1 S @("A("_1_")")=2
+ S $P(A,"^")=1
+ S $P(A,"^",1)=1
+ S $P(A,"^",1,2)=1
+ S $P(A,"^",1,2,3)=1
+ S $P(A)=1
+ S $P(A,)=1
+ S $P(A,"^",)=1
+ S $P(^A(1),"^",2)=1
+ S $P(@A,"^",2)=1
+ S $P($P(A,1),2)=1
+ S $P(A,"^",1)
+ S $PIECE(A,"^",1)=1
+ S $piece(A,"^",1)=1
+ S $E(A)=1
+ S $E(A,1)=1
+ S $E(A,1,2)=1
+ S $E(A,1,2,3)=1
+ S $E(A,,2)=1
+ S $ZP(A,"^",1)=1
+ S $ZPIECE(A,"^",1)=1
+ S $ZE(A,1)=1
+ S $ZEXTRACT(A,1)=1
+ S $L(A)=1
+ S $FOO(A)=1
+ S $FOO=1
+ S $T=1
+ S ($P(A,1),B)=1
+ S ($P(A,"^",1),$E(B,1),$X,^C)=1
+ S ($H,B)=1
+ S $=1
+ S *A=B
+ S *A=$$F
+ S *A=$$F()
+ S *A=B(1)
+ S *A=^B
+ S *A=1
+ S *A=@B
+ S *@A=B
+ S *A(1)=B
+ S *A,B=1
+ S *^A=B
+ S A=1,*B=C,D=2
+ S *A=$ZAHANDLE(B)
+ S A=*B
+ S (*A,B)=1
+ S A =1
+ S A= 1
+ S A,B
+ S A=1,
+ S A=1,,B=2
+ S A=1;c
+ S A=1:B
+ S:1 A=1
+ S:A=1 A=1
+ S: A=1
+ S:1
+ S:(A) B=1
+ S:A
+ S:A  B=1
+ S:A,B C=1
+ S A=1  S B=2
+ S A=1	S B=2
+ SET a=1
+ set A=1
+ SeT A=1
+ SE A=1
+ S^A=1
+ S1=2
+ S"A"
+ K (A,B)
+ K (A,B),C
+ K (A,@B)
+ K (A(1))
+ K ()
+ K *A
+ K *A,*B
+ K *
+ K *,A
+ K *A(1)
+ K *@A
+ K *^A
+ K (*A)
+ K A,(B),C
+ K @A
+ K @A@(1)
+ K $T
+ K ^A
+ K ^A(1),B(2)
+ K ^(1)
+ K ^|"x"|A
+ K A:1
+ K:1 A
+ K:1
+ K (A
+ K A(
+ KILL
+ K  A
+ K ;c
+ K A(1,2),
+ N A
+ N A(1)
+ N (A,B)
+ N (A),B
+ N (A,@B)
+ N @A
+ N @A@(1)
+ N A,@B,C
+ N ()
+ N $ET
+ N $ETRAP,A
+ N $ZGBLDIR
+ N $ZYERROR
+ N ($ET)
+ N ^A
+ N A,A
+ N (A,A)
+ N  A
+ N %
+ N 1
+ N A,(B),C
+ ZWR A(:)
+ ZWR A(1:)
+ ZWR A(:2)
+ ZWR A(1,:)
+ ZWR A(1,*)
+ ZWR A(*,1)
+ ZWR A(?1N)
+ ZWR A(?1N,1)
+ ZWR A(1:2,?1A)
+ ZWR ?1"A"(1)
+ ZWR ?.E
+ ZWR ?.E(1:2)
+ ZWR ?1"A",B
+ ZWR ^A(1:2)
+ ZWR ^A(*)
+ ZWR ^?1"A"
+ ZWR ^?.E(1)
+ ZWR ^(1)
+ ZWR ^|"x"|A
+ ZWR A(1:2:3)
+ ZWR A()
+ ZWR A("a":"b")
+ ZWR A(@B)
+ ZWR A(@B:2)
+ ZWR @A
+ ZWR @A@(1:2)
+ ZWR @A@(1)
+ ZWR $ZS,$T
+ ZWR $X(1)
+ ZWR $FOO
+ ZWR A(1
+ ZWR A(1:2
+ ZWR *
+ ZWR (A,B)
+ ZWR A:1
+ ZWR ?A
+ ZWR A(1)(2)
+ ZWR A(B>1:2)
+ ZWR ?@A
+ R A
+ R "p",A
+ R !,"p",A:5
+ R !!,?5,"p",A#3:5
+ R *A
+ R *A:5
+ R *A#5
+ R A#5
+ R A#
+ R A:
+ R @A
+ R @A:5
+ R @A#3
+ R @A@(1):5
+ R *@A
+ R *^A
+ R ^A(1):5
+ R "p"A
+ R "p"_"q",A
+ R ("p"),A
+ R 5
+ R $P
+ R X:5:6
+ R ?5,A
+ R ?5
+ R #,A
+ R /X
+ R /X(1),A
+ R A,
+ R A:5,B
+ R A#(3):(5)
+ R !A
+ R A#3#4
+ R *A:$S(1:2)
+ R A(1,2)#3:4,*B
+ L A:5
+ L (A,B):5
+ L (A,B)
+ L +(A,^B):5,-C
+ L +A,+B:1
+ L @A
+ L @A:5
+ L +@A
+ L -@A:5
+ L (@A,B)
+ L ()
+ L (A
+ L +
+ L -
+ L +(A)
+ L A,B
+ L ^A(1)
+ L ^(1)
+ L ^|"x"|A
+ L ^["x"]A
+ L ^["x","y"]A:3
+ L (A):5,(B):6
+ L *A
+ L ++A
+ L A:
+ L -(A,B):5
+ L  W 1
+ D ^A
+ D A,B:1,C
+ D A(1,.B,,"x"):C
+ D A()
+ D A(.B)
+ D A(..B)
+ D A(.B.C)
+ D A(*B)
+ D A(B
+ D A(B,
+ D A(1:2)
+ D A+1
+ D A+1(5)
+ D A+B+C
+ D A+1^B(3)
+ D ^A(1):B
+ D @A
+ D @A:B
+ D @A(1)
+ D @A@(1)
+ D @A^B
+ D @A^B(1)
+ D A^@B
+ D A^@B(1)
+ D A^@B@(1)
+ D @A+1
+ D @A+1^@B(3)
+ D @(A)
+ D @"A^B"
+ D @A,B
+ D 1
+ D 01
+ D 1A
+ D %A^%B
+ D A^1
+ D A^B^C
+ D A:1:2
+ D A,@B:1
+ D &A
+ D &A.B
+ D &A.B(1,.C)
+ D &A(1):1
+ D ^|"x"|A
+ D A^|"x"|B
+ D ^["x"]A
+ D A^["x"]B
+ D 
+ D:1
+ D:1 A
+ D:1  W 1
+ D  W 1
+ D .A
+ D $$A
+ G A
+ G A,B
+ G A:1,B
+ G A(1)
+ G @A
+ G @A:1
+ G ^A
+ G A^B:1
+ G A+1^B
+ G +1
+ G +1^A
+ G &A
+ G A^
+ Q 1
+ Q:1 1
+ Q:1
+ Q 1,2
+ Q A(1)
+ Q .A
+ Q *A
+ Q *A(1)
+ Q *@A
+ Q *$$A
+ Q *^A
+ Q @A
+ Q  W 1
+ Q ;c
+ Q;c
+ Q W 1
+ Q:A=1  W 1
+ Q:A W 1
+ M A=B
+ M ^A(1)=B(2)
+ M @A
+ M @A=@B
+ M @A@(1)=^B
+ M A=1
+ M A
+ M (A)=B
+ M A=B,C=D
+ M A=B:1
+ M A=$P(B,1)
+ M ^A=^(1)
+ X A
+ X A:1,B
+ X "S A=1"
+ X @A
+ X:1 A
+ X A:1:2
+ H 5
+ H:1 5
+ H 
+ H  W 1
+ H:1
+ H A,B
+ HANG 5
+ HALT
+ HALT 5
+ HANG
+ HALT  W 1
+ H @A
+ A1 S A=1
+ A2(X) S A=1
+ A3(X,Y) S A=1
+ A4() S A=1
+ A5(X S A=1
+ A6(X,X) S A=1
+ A7(X,) S A=1
+ A8(1) S A=1
+ A9(.X) S A=1
+ B1(X)S A=1
+ B2 (X) S A=1
+ B3;comment
+ B4(X);comment
+ B5
+ B6(X)
+ %B7 S A=1
+ %B8% S A=1
+ 123 S A=1
+ 0123 S A=1
+ 12A S A=1
+ B9:S A=1
+ C1. S A=1
+ C2 . S A=1
+ C3 .S A=1
+ C4	S A=1
+ C5  S A=1
+ C6 	 S A=1
+ .S A=1
+ . S A=1
+ ..S A=1
+ . . S A=1
+ .. .S A=1
+ .
+ ..
+ . ;c
+ .;c
+ ;c
+ ; c
+  S A=1
+	S A=1
+ 	S A=1
+	 S A=1
+	.S A=1
+   ;c
+ #c
+ $c
+ S A=1
+ "x"
+ (X) S A=1
+ C7(X,Y,) S A=1
+ C8( X) S A=1
+ C9(X ,Y) S A=1
+ D1(X , Y) S A=1
+ D2(X)(Y) S A=1
+ D3(%X,%) S A=1
+ D4(X):S A=1
+ D5=1
+ D6"x"
+ D7^A
+ D8,
+ D9+1
+ E1-2 S A=1
+ ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLM S A=1
+ ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEXXXXXX S A=1
+ E2(X)  S A=1
+ E3(X)	S A=1
+ E4(X) .S A=1
+ E5() .. S A=1
+ E6 S A=1 .
+ E7 .S A=1 . S B=1
+ E8 S A=1 ..
+ A1 S B=1
+ 1
+ =
+ ,
+ (A)
+ @X
+ %A
+ s a=1
+ S A=1 , S B=1
+ S A=1 1
+ S A=1 .5
+ S A=1 "
+ S A=1 )
+ S A=1	;c
+ S A=1 //c
+ S A=1 S B=1  S C=1   S D=1
+ S:A=1  S B=1
+ W:1!
+ W:1 !
+ W:1:2 !
+ W: !
+ W :1
+ W:1;c
+ ;S A="
+ S A=1;"
+ B
+ B  S A=1
+ B:1
+ B "x"
+ BREAK 1
+ E  S A=1
+ E S A=1
+ E
+ E ;c
+ E;c
+ ELSE  S A=1
+ I  S A=1
+ I
+ I ;c
+ I A
+ I A S B=1
+ I A  S B=1
+ I A,B S C=1
+ I:1 A
+ F  S A=1
+ F
+ F ;c
+ F  
+ F I=1:1:3 S A=1
+ F I=1:1:3
+ F I=1 S A=1
+ F I=1,2,3:1:4,5:1 S A=1
+ F I(1)=1:1:2 S A=1
+ F @I=1:1:2 S A=1
+ F @I@(1)=1:1:2 S A=1
+ F ^I=1:1:2 S A=1
+ F I=1:1:2:3 S A=1
+ F I=1::2 S A=1
+ F I=1: S A=1
+ F I=1, S A=1
+ F I=1:1:3 .S A=1
+ F I= S A=1
+ F I S A=1
+ F I=@X S A=1
+ F I=1:@X S A=1
+ F I=1:1:3 F J=1:1:4 S A=1
+ F  F  S A=1
+ F S A=1
+ F $X=1:1:2 S A=1
+ F %=1:1:2 S A=1
+ F:1  S A=1
+ E:1  S A=1
+ W $ZFOO(1+)
+ W $ZFOO(
+ W $ZFOO("a)
+ W $ZFOO(A B)
+ W $ZFOO((1)
+ W $ZFOO())
+ W $ZFOO()
+ W $ZFOO(1)2
+ W $ZFOO(1)+
+ W $ZFOO("a)")
+ W $ZFOO(1;2)
+ W $FOO1
+ W $%A
+ W $A1(1)
+ W $AA(1)
+ S $ZFOO(1+)=1
+ S ($ZFOO(1),B)=2
+ S $ZFOO(1)
+ S ZFOO(
+ W A'<=B
+ W A'>=B
+ W A=>B
+ W A<>B
+ W A<=-B
+ W A'=='B
+ W A]]'B
+ W A'&'B
+ W A!'B
+ S A=1, S B=2
+ D A, W 1
+ W 1, W 1
+ K A, W 1
+ W !, W 1
+ W !!!,
+ R A, W 1
+ L A, W 1
+ N A, W 1
+ I A, W 1
+ G A,
+ X A,
+ H 1,
+ U 0,
+ O 1,
+ ZWR A,
+ F I=1:1:2;c
+ F I=1:1:2,;c
+ F  ;c
+ I 1;c
+ I 1,;c
+ D;c
+ D ;c
+ W ;c
+ W;c
+ S;c
+ N $
+ N $,A
+ N $ET(1)
+ N $ZFOO,A
+ N $ZFOO(1)
+ N (A
+ N (A B)
+ N (A,)
+ N (1)
+ N *A
+ N (^A)
+ K (^A)
+ K (A,)
+ K (1)
+ K A,,B
+ K A B
+ K $ET
+ K ("A")
+ D +1
+ D +1^A
+ D +
+ D A+
+ D A+1+
+ D @A+
+ D A++1
+ D A+-1
+ D A+(1)^B
+ D A+B(1)^C
+ D A+B_"x"
+ D ^A+1
+ D +1(2)
+ D @A+1(2)
+ D ^@A
+ D ^
+ D @
+ D @@A
+ D @A^
+ D @A:
+ D A:
+ D A:1,
+ D A(1)(2)
+ D A(1):1:2
+ D A()B
+ D A(1)B
+ D A.B
+ D A^B.C
+ D A^%
+ D A^B(1
+ D A^B(1:1)
+ D A(:1)
+ D A(1,,)
+ D A(,)
+ D A( 1)
+ D A(1 )
+ D A(.)
+ D A(.1)
+ D A(.B
+ D A(.@B,1)
+ D A(.@B@(1))
+ D A(.@)
+ D A(.@(B))
+ D A(.@"B")
+ D A(. B)
+ D A(@B)
+ D A(-.5)
+ D &
+ D &A,B
+ D &A.
+ D &A^B
+ D &A^B(1)
+ D &A.B()
+ D &1
+ D &A.1
+ D &%A.%B
+ D &A:1
+ D &A.B:1
+ W $&A.B(1:2)
+ W $&A.B(1
+ W $&A.B^C(1)
+ W $&A.B(.C,.@D)
+ W $$A(1)(2)
+ W $$A(1
+ W $$A(
+ W $$A(1:2)
+ W $$A(.B
+ W $$A^B.C(1)
+ W $$A^1
+ W $$A^|"x"|B
+ W $$^
+ W $$@A(1)
+ W $$@A@(1)
+ W $$@A@(1)^B
+ W $$@A^@B@(1)
+ W $$@
+ W $$(A)
+ W $$A^@
+ ZB -*
+ ZB -*,A
+ ZB -A^B:1
+ ZB -A:"W 1":2
+ ZB --A
+ ZB +1
+ ZB -
+ ZB A:
+ ZB A::
+ ZB A:::
+ ZB A:"X"_1:2+1
+ ZP A^B:C^D
+ ZP A:
+ ZP A:+3
+ ZP ^A
+ ZP +1:+5
+ ZP A+1^B:+5
+ ZP *
+ ZG 1:A(1)
+ ZG 1:A^B(1)
+ ZG 1:^A
+ ZG 1:@A
+ ZG 1:@A^@B
+ ZG 1:A+1^B
+ ZG 1:A:1
+ ZG 1:A:1:2
+ ZG 1:
+ ZG 1::
+ ZG :A
+ ZG A^B
+ ZG @A:1
+ ZG @A
+ ZSH
+ ZSH "A"
+ ZSH "A":B
+ ZSH "A":B(1)
+ ZSH "A":^B(1)
+ ZSH "A":@B
+ ZSH "A":B:C
+ ZSH "A":B:C:D
+ ZSH "A":1
+ ZSH A,B
+ ZSH "A":
+ ZSH @A
+ ZSH @A:B
+ ZSH "A":^B(
+ ZSH "S",*
+ ZSH *
+ ZST INTO
+ ZST into
+ ZST INTO:
+ ZST INTO:A:B
+ ZST OUTOF
+ ZST OUTOF:"A"
+ ZST IN
+ ZST OU
+ ZST O
+ ZST I
+ ZST OV
+ ZST INTO,OVER
+ ZST @A
+ TS A,B
+ TS A:SERIAL
+ TS ():(SERIAL)
+ TS ():(SERIAL:T="B")
+ TS ():S
+ TS ():SER
+ TS ():SE
+ TS ():T="B"
+ TS ():TRANSACTIONID="B"
+ TS ():TRANS="B"
+ TS ():TR="B"
+ TS ():T
+ TS ():(T)
+ TS ():T=
+ TS ():S=1
+ TS ():FOO
+ TS ():(S:T=B)
+ TS ():(S:T=B_"x")
+ TS ():(S
+ TS ():
+ TS ():()
+ TS ():(S,T="B")
+ TS *:S,A
+ TS :S
+ TS (A,@B):S
+ TS @A:S
+ TS (A,A)
+ TS (A
+ TS (A B)
+ TS (,A)
+ TS (A,)
+ TS A:S:T="B"
+ TS A W 1
+ TS  W 1
+ TS ;c
+ TC
+ TC 1
+ TC:1
+ TC  W 1
+ TRE
+ TRE 1
+ TRE  W 1
+ TRO
+ TRO 1
+ TRO -1
+ TRO:1 -1
+ TRO  W 1
+ TRO 1,2
+ TRO 1:2
+ TRO @A
+ TS:1
+ TS:1 ()
+ V "A"
+ V "A":1:2:3
+ V "A":1,"B":2
+ V @A
+ V @A:1
+ V "A":
+ V "A",
+ V "A"::1
+ V  W 1
+ ZM 1
+ ZM 1:2:3
+ ZM @A
+ ZM
+ ZL "A"
+ ZL "A":"B"
+ ZL "A":"B":"C"
+ ZL
+ ZL @A
+ ZL "A","B"
+ ZL @A:1
+ ZED
+ ZED "A"
+ ZSY
+ ZSY "ls"
+ ZSY "ls","x"
+ ZSY "ls":1
+ ZHALT
+ ZHALT 1
+ ZHALT 1,2
+ ZHALT:1 1
+ ZTC 1
+ ZTC
+ ZTS
+ ZTS 1
+ ZTS:1
+ ZC
+ ZC 1
+ ZC  W 1
+ ZCOM "A"
+ ZCOM
+ ZRUP "A"
+ ZATT
+ ZATT "A"
+ ZATT "A","B"
+ ZHE
+ ZHE "A"
+ ZHE "A":"B"
+ ZYDE A=B
+ ZYEN A=B
+ ZYEN A
+ ZYEN A=1
+ ZYEN ^A(1)=B
+ ZYEN @A=B
+ ZYEN @A
+ ZYEN A=B,C=D
+ ZTR ^A,^B
+ ZTR ^A(1)
+ ZTR ^(1)
+ ZTR ^|"x"|A
+ ZTR ^A,B
+ ZTR ^A:1
+ ZI
+ ZI A(
+ ZI "abc
+ ZI A B
+ ZI A  B
+ ZI:1 A(1,2) W 1
+ ZI:1  W 1
+ ZI:1 A;c
+ ZK A,@B
+ ZK
+ ZK:1 A
+ ZK (A)
+ ZWR
+ ZWR:1
+ ZWR:1 A
+ ZWR A B
+ ZWR A(1),B
+ ZWR ^A(1,?1N,*),B(:)
+ ZWR ^A("a":)
+ ZWR A(1:,2)
+ ZWR A(?1N:2)
+ ZWR A(,1)
+ ZWR A(1,)
+ ZWR ?1A("a")
+ ZWR ?1A(1:2,*)
+ ZWR ?@A(1)
+ ZWR ^?1A(?1N)
+ ZWR ?
+ ZWR ^?
+ ZWR ^
+ ZWR $
+ ZWR $*
+ ZWR $ZS(1)
+ ZWR $ET=1
+ ZWR @A@(?1N)
+ ZWR @A@(*)
+ ZWR @A@(1:2,3)
+ ZWR @A(1:2)
+ ZWR @A@
+ ZWR @A:1
+ ZWR A(*
+ ZWR A(?1N
+ ZWR A(:
+ ZWR A(::)
+ ZWR A(* )
+ ZWR A(1 :2)
+ ZWR *A
+ ZWR A,*
+ ZWR A(
+ ZWR 1
+ ZWR "A"
+ ZWR A=1
+ ZWR A(@B@(1):5)
+ ZWR ^A(^(1):2)
+ S X=^["A"_"B"]X
+ S X=^["MGR"]RTH(1)
+ S X=^[A,B]X
+ S X=^[A_1,B]X
+ S X=^[(A_1),B]X
+ S X=^[-A]X
+ S X=^[$P(A,1)]X
+ S X=^[@A]X
+ S X=^[A]
+ S X=^[A X
+ S X=^[A,B,C]X
+ S X=^[]X
+ S X=^["A"]
+ S X=^["A",]X
+ S X=^[A(1),^B(1)]X(2)
+ S X=^|"A"_"B"|X
+ S X=^|"A"=1|X
+ S X=^|"A",1|X
+ S X=^|"A"|
+ S X=^|"A"X
+ S X=^["A"]|"B"|X
+ S X=^[A'=1]X
+ S X=^[A[1]X
+ O IO:(SHARE)
+ O IO:SHARE
+ O IO:SHAR
+ O IO:SHX
+ O IO:ZLISTEN="A"
+ O IO:ZLIS="A"
+ O IO:ZLI="A"
+ O IO:ZL="A"
+ O IO:(SHARE,MAILBOX)
+ V 5:A:$ZB($V(5,A,1),B,6):1
+ W $ZB($V(0,$J,2),1,7)
+ W $ZB(1,2)
+ W $ZBI(1,2)
+ W $ZQQ($V(0,$J,2),1,7)
+ W $ZQQ($V(0),1,7)
+ W $ZQQ(A(0),1,7)
+ W $ZQQ($L(0)),A(=2
+ W $ZQQ(A,1,7)
+ G A:1@
+ G A:0@
+ G A:1@ S X=1
+ G A:0@ S X=1
+ G A:1ND
+ G A:X@
+ D A:1@
+ D A:0@
+ D A:1@ W 1
+ X A:1@
+ X A:0@
+ G A:1:2
+ G A:1)
+ G A:1) W 1
+ G A:1) W A(=2
+ G A:1 W A(=2
+ G A) W 1
+ G A:"A"@
+ G A:1,B)
+ G A,B:1)
+ G A:1+1)
+ G:1 A)
+ Q:1 A)
+ Q:1)
+ Q 1)
+ H )
+ G A:$ZQ)
+ J A:1)
+ B 1:1)
+ B 1:0)
+ K A:1)
+ K A:0)
+ G A:1;
+ G A:1  W A(=2
+ S X=$NA(A("a"H))
+ S X=$NA(^A("a"H))
+ S X=$NA(A(1
+ S X=$NA(A(1,
+ S X=$NA(A(1 
+ S X=$NA(^A(1 
+ S X=$NA(^(1 
+ S X=$NA(^|1|A(1 
+ S X=$NA(@A
+ S X=$NA(@A@(1
+ S X=$NA(A(1:
+ S X=$NA(A())
+ S X=$NA(A(1,))
+ S X=$NA(A
+ S X=$NA(A(1),
+ S X=$NA(A(1),1
+ S X=$NA(A(1),1,2)
+ S X=$Q(A("a"H))
+ S X=$O(A("a"H))
+ S X=$D(A("a"H))
+ S X=$G(A("a"H))
+ S X=$I(A("a"H))
+ S X=$N(A("a"H))
+ S X=$ZP(A("a"H))
+ S X=$ZDATA(A("a"H))
+ S X=$ZQGBLMOD(^A("a"H))
+ S X=$ZAHANDLE(A("a"H))
+ S A("a"H)=1
+ K A("a"H)
+ L A("a"H)
+ L ^A("a"H)
+ M A("a"H)=B
+ M A=B("a"H)
+ R A("a"H)
+ ZWR A("a"H)
+ ZK A("a"H)
+ F A("a"H)=1
+ ZTR ^A("a"H)
+ ZSHOW "V":A("a"H)
+ W A("a"H)
+ W ^("a"H)
+ K *1
+ K *$X
+ K *(A)
+ K *"A"
+ K **A
+ K *A,*1
+ K A,*
+ K *-1
+ K *)
+ Q *1
+ Q *
+ Q *$X
+ Q *(A)
+ Q **A
+ Q *"A"
+ Q *A)
+ Q *A,B
+ Q *A+1
+ S *A=$X
+ S *A=$$
+ S *A=$$F(1)
+ S *A=$$F+1
+ S *A="B"
+ S *A=(B)
+ S *A=
+ S *A
+ S *A=B+1
+ S (A,*B)=C
+ S *A=**B
+ S *A=-B
+ M @O\T=D
+ M @O
+ M @O=D
+ M @O,A=B
+ M A,B=C
+ M @O@(1)
+ M @O@(1)+1
+ M @O X
+ M ^A
+ M 1=A
+ M A=@O
+ M A=@O+1
+ M A=B+1
+ M $X=A
+ S X=$T(1.5)
+ S X=$T()
+ S X=$T(-1)
+ S X=$T("A")
+ S X=$T(A(1))
+ S X=$T(+)
+ S X=$T(+1^)
+ S X=$T(^)
+ S X=$T(+@)
+ S X=$T(@)
+ S X=$T(@A)
+ S X=$T(@A+1)
+ S X=$T(1+1)
+ S X=$T(A+1^B(1))
+ S X=$T(A^B^C)
+ S X=$T(+1+1)
+ S X=$T(A B)
+ S X=$T(
+ W !!!?
+ W #?
+ W ?1!
+ W !1
+ W #A
+ W *A B
+ W **1
+ W /A(1
+ W /A(1)A
+ W !,
+ W 1,,2
+ W !,!,
+ W ?1,?
+ W !?1?2
+ W /A(1:2)
+ W /A,!
+ W @A+1
+ W @A,@B
+ W @A B
+ W #!?1
+ R /A
+ R ?
+ R ?1
+ R !
+ R "a"
+ R "a"A
+ R *
+ R *1
+ R A#1
+ R A#1:
+ R A:1:1
+ R A#1:1#1
+ R *A#1
+ R *A:1
+ R 1
+ R ^A
+ R $X
+ R A,1
+ R "a","b":1
+ R @A#1
+ R @A:1
+ R @A+1
+ R **A
+ R (A)
+ W "aaaaa"?2.(2L)
+ S P="2.(2L)" W "aaaaa"?@P
+ W "aaaaa"?1(2.(2L))
+ W "aaaaa"?.(2L)
+ S P="1B" W "a"?@P
+ W ""?1B
+ W ""?.B
+ W "a"?1N1B
+ W "a"?1A,"x" I 0 W "a"?1B
+ W "a"?1AB
+ W "ab"?1L1B
+ F @X=1:1:3
+ F @X@(1)=1:1:3
+ F @X
+ F @X 
+ F @X  S A=1
+ F @X@(1)
+ F @X+1=1
+ F @(X)=1
+ F @X@()=1
+ F @X@(1,)=1
+ F @"A"=1
+ F @X(1)=1
+ F @$$F=1
+ F @=1
+ F @X@=1
+ F @X@(1=1
+ F @@X=1
+ F @X,B=1
+ F @X=
+ F @X=1:
+ F @X=1,2:1
+ F ^A=1
+ F @X=1:1:2:3
+ F @X =1
+ F @X'=1
+ F @X=@Y
+ F @X:1=1
+ D F(.@X)
+ D F(.@X@(1))
+ D F(.@X,1)
+ D F(1,.@X)
+ D F(.@X+1)
+ D F(.@(X))
+ D F(.@"A")
+ D F(.@X(1))
+ D F(.@)
+ D F(.@X@)
+ D F(.@X@())
+ D F(.@@X)
+ S A=$$F(.@X)
+ D F(. @X)
+ D F(.X(1))
+ D F(.@X@(1)
+ D F(.@X
+ J F(.@X)
+ D F^R(.@X)
+ D @Y(.@X)
+ D F(.^X)
+ D F(..X)
+ D F(.@$$G)
+ S A=$&p.f(.@X)
+ D F(.@X_1)
+ D F(.@X:1)
+ D F(.@^X)
+ S X="I" F @X=1:1:3 W I,","
+ S X="A(2)" F @X=1:1:3 W A(2),","
+ S X="A" F @X@(5)=1:1:3 W A(5),","
+ S X="^A" F @X=1:1:2 W 1
+ S X="" F @X=1:1:2 W 1
+ S X="1" F @X=1 W 1
+ S X="A+1" F @X=1 W 1
+ S X="A",A(1)="I" F @X@(1)=1:1:2 W A(1),","
+ S X="@B",B="I" F @X=1:1:2 W I,","
+ S X="I" F @X=1:1:3 S X="B" W $G(I),$G(B),","
+ S X="I" F @X=1:1:3 W I,"," S:I=2 X="Q"
+ S X="$X" F @X=1 W 1
+ S X="A;c" F @X=1 W A
+ S X="A " F @X=1 W A
+ S X="A B" F @X=1 W A
+ F @X=1 W 1
+ S X="A",B="A(1)" F @X@(@B)=1 W 1
+ S X="I" F @X=1:1 W I,"," Q:I=3
+ S X="I",I=5 F @X=I:1:7 W I,","
+ S X="A(1" F @X=1 W 1
+ S X="A(B)",B=1 F @X=1:1:2 S B=9 ZWR A W "/"
+ S X="A",A=1 D FF(.@X) W A
+ S X="A(1)",A(1)=1 D FF(.@X) W A(1)
+ S X="A" D FF(.@X) W A
+ S X="^A" D FF(.@X) W 1
+ S X="" D FF(.@X)
+ S X="1" D FF(.@X)
+ S X="@B",B="A",A=1 D FF(.@X) W A
+ S X="A;c",A=1 D FF(.@X) W A
+ S X="A ",A=1 D FF(.@X) W A
+ S X="A+1" D FF(.@X)
+ S X="$X" D FF(.@X)
+ D FF(.@X)
+ S X=".A",A=1 D FF(.@X) W A
+ S X="A(1",A=1 D FF(.@X) W A
+ S X="A",A(1)=2 D FF(.@X@(1)) W A(1)
+ S X="A" W $$GG(.@X),A
+ Q
+ ORACLE ;
+ S @#A=1
+ S @+A=1
+ S @,A=1
+ S @=1
+ S @)=1
+ S @ =1
+ S @*A=1
+ S @.A=1
+ S @.5=1
+ S @[A=1
+ W @#A
+ K @#A
+ D @#A
+ M @#A=1
+ R @#A
+ S (@#A)=1
+ S @_A=1
+ S @~=1
+ S @1=1
+ S @;
+ S A=@#
+ N @#
+ L @#
+ F @#=1
+ G @#
+ X @#
+ I @#
+ O @#
+ ZWR @#
+ S $P(@#,1)=1
+ S X=$G(@#)
+ I A'=]1
+ I A=]1
+ I A']]1
+ I A']=1
+ I A'==1
+ I A'=[1
+ I A'=<1
+ I A'=>1
+ I A'<=1
+ I A'>=1
+ I A'=!1
+ I A'=&1
+ I A'=+1
+ I A'=*1
+ I A'=#1
+ I A'=_1
+ I A'=?1N
+ I A=<1
+ I A=>1
+ I A<]1
+ I A>]1
+ I A[]1
+ I A]=1
+ I A]>1
+ I A]<1
+ I A]]]1
+ I A']]]1
+ I A'[]1
+ I A]'1
+ I A'=]""
+ S X=A'=]1
+ S X=(A'=]1)
+ S X='A'=]1
+ W !/
+ W !/A
+ W !/A(1)
+ W #/A
+ W !/A!
+ W ?1/A
+ W !!#/A,1
+ R !/A
+ R !/
+ W /A/B
+ W /A!
+ W !?1/A
+ S $QQ(~)=1
+ S $QQ(1
+ S $QQ(1 
+ S $QQ("a)=1
+ S $QQ(A"a)=1
+ S $QQ()=1
+ S $QQ(1)
+ S X=1-$QQ(~)
+ S X=1-$QQ("a)
+ S X=1-$QQ(1 
+ S X=$QQ(~)
+ S X=$L($QQ(~))
+ D &^X
+ D &^X(1)
+ S A=$&^X
+ S A=$&^X(1)
+ S A=$&
+ D &^
+ D &X^
+ D &X.
+ D &X.^Y
+ D &X.Y^
+ D &X.Y^Z
+ D &.X
+ D &X^Y.Z
+ D &%X
+ D &@X
+ S A=$&.X
+ J +2^V4
+ J +2
+ J ^V4
+ J A+2^V4
+ J @A
+ J @A^B
+ J +@A
+ D +2^V4
+ G +2
+ J A+^V
+ FOO:1 ~
+ FOO:1 A~
+ FOO:1 "a
+ FOO:1 A"a
+ FOO:1 A,"a
+ FOO:1 "a"
+ FOO:1 "a" "b
+ FOO:1 A;"b
+ FOO:1 A ;~
+ FOO:1 {
+ FOO:1~
+ FOO:1 A) W A(=1
+ S X=$$"
+ S X=$$
+ S X=$$ 
+ S X=$$^"
+ S X=$$~
+ S X=$$A^"
+ D $$"
+ S X=1+$$"
+ S X=$$(1)
+ I 0" D
+ I 0"
+ I 0"a" D
+ I 0~ D
+ I 0  D
+ I 0@A D
+ I 0^A D
+ I 0** D
+ I 0]] D
+ I 0<= D
+ I 0.5A D
+ I "a".5 D
+ G A:$QQ B
+ G A:$QQ)
+ G A:'$QQ)
+ G A:'$QQ(1))
+ G A:$QQ+1)
+ I "a"'[$E) D
+ I "a"[$E) D
+ I 1=$E) D
+ I $E=1) D
+ I '$E) D
+ I +$E) D
+ I $E_1) D
+ I $E!1) D
+ I 0&$E) D
+ I $E&0) D
+ I A&$E) D
+ I A=$E) D
+ I $E]"") D
+ D A:'$QQ)
+ S:$QQ) A=1
+ J X:PROCESS_NAME="A"
+ J X:PROCESS="A"
+ J X:PRO="A"
+ J X:ACC
+ J X:ACC=1
+ J X:NODETACHED=1
+ S X=$ZYER
+ S X=$ZYERR
+ S X=$ZYERRO
+ S X=$ZYERROR
+ S X=$ZYE
+ O 1:PROCESS_NAME="A"
+ O 1:PROCESS_="A"
+ O 1:PRO_X="A"
+ O 1:READ_X
+ O 1:_READ
+ O 1:NEW_X
+ O 1:NEW%X
+ O 1:NEW1
+ O 1:NEW1_1
+ O 1:NEW-A
+ O 1:%NEW
+ O 1:1NEW
+ J X:1
+ J X:%A
+ J X:"A"
+ J X:(DEF="A":DET)
+ J X:(DEF="A" :DET)
+ J X:DEF="A"_"B"
+ J X:DEF=A
+ J X:DEF="
+ J X:PRI=1
+ J X:PRI=-1
+ J X:PRI=+1
+ J X:PRI="1"
+ J X:PRI=A
+ J X:PRI=1+1
+ J X:PRI=1.5
+ J X:PRI=-A
+ J X:PRI=
+ J X:DEF=
+ J X:()
+ J X:(DET:)
+ J X:(:DET)
+ J X:@A
+ J X:(@A)
+ J X:@A:1
+ J X::1
+ J X:
+ J X::
+ J X:DET:
+ J X:DET:1:1
+ J X:DET:A(1)
+ S X=^|A,B,C|X
+ S X=^|A,|X
+ S X=^|A,B|X
+ S X=^|@A|X
+ S X=^||X
+ S X=^[@A,@B]X
+ S X=^[@A@(1)]X
+ S X=^["a"_"b",1]X
+ S X=^["a",1_2]X
+ S X=$$F1 Q
+ S X=$$F1_1
+ S X=$$F1,Y=1
+ S X=($$F1)
+ S X=$$F1;x
+ S X=$$F1  Q
+ D F1(1) Q
+ D F1() Q
+ S X=$$F1(1) Q
+ S X=$$F1() Q
+ S X=$$F1()_1
+ D F2(1,2) Q
+ D F2(1,.A)
+ D F2(1,A+1,2)
+ S X=$$F2(1,2)_1
+ D F2(1,)
+ D F2(,)
+ D F2(1,,)
+ D F2( 1,2)
+ D F1(1,2)
+ G @'X
+ G @''X
+ G @''=X
+ G @-X
+ S X='=Y
+ S X='<Y
+ S X=''=Y
+ S X='?1N
+ S X='&1
+ S X='!1
+ S X='[1
+ S X='''Y
+ S X=1+'=2
+ W '>1
+ F  Q 1
+ F  Q:1 1
+ F  Q *A
+ F  Q ;x
+ F  Q  S X=1
+ F  D  Q $$X
+ F I=1:1 Q:X ?1N
+ F  I 1 Q @X
+ F  X "Q 1"
+ F  Q  Q 1
+ S @N'=1
+ S @N
+ S @N X
+ S @N+1
+ S @N@(1)+1
+ S @N@(1)
+ S (@N)
+ S (@N,A) X
+ S @N,A=1
+ S @N_1=2
+ S @(N)A
+ D 1E5S9
+ D 1E5
+ D 1.5
+ D 1.A
+ D 1E
+ D 12A
+ G 1E5
+ S X=$T(1E5)
+ D 1E5^X
+ S X=$$1E5
+ S *+1=2
+ S *1=2
+ S *=2
+ S *^A=1
+ S *
+ S * A=1
+ S *$X=1
+ S *"A"=1
+ S *(A)=1
+ S *@A=1
+ S **A=1
+ S *-A=1
+ S *%=1
+ S A=1,*+1=2
+ S A=1,*
+ I 0A S X=1
+ I 0 A S X=1
+ I 0) S A(=1
+ I 0A S A(=1
+ I 0) D
+ I 1) D
+ I 1A S A(=1
+ I "A"B S A(=1
+ I X) D
+ I X)
+ I $DG) D
+ I $DG)
+ I $DG) S A(=1
+ I $DG+1) D
+ I 0,1) D
+ I 0:1 D
+ I 1:1 D
+ I X:1 D
+ I "Y["A S X=1
+ W 0) D
+ W $DG) D
+ S X=$DG) D
+ S X=0) D
+ Q $DG) D
+ I $H) D
+ I $T) D
+ E ) D
+ I $DG_1) D
+ I 1+1) D
+ I X,1) D
+ I 0)
+ I 0;
+ I 1E50) D
+ I @X) D
+ X 0) D
+ H 0) D
+ I 1E50 S A(=1
+ D:0) X
+ D:1) X
+ D:$DG) X
+ W:0) X
+ W:X) X
+ S X=$P(A,^"
+ S X=$P(A,^",1)
+ S @X@($P(A,^",1))
+ S @X@(^",1)
+ S @X@(A,^",1)
+ S X=Y(^",1)
+ S X=^(^",1)
+ S X=$P(^",1)
+ S X=$P(A,"
+ S X=$P(A,B"
+ S X=$P(A,B,^"
+ S X=$P(A,-"
+ S X=$P(A,$"
+ S X=$P(A,@"
+ S X=$P(A,'"
+ S X=$P(A,("
+ S X=$P(A,.5"
+ S X=$P(A,$$"
+ S X=^"
+ W ^"
+ W $"
+ W @"
+ W -"
+ W ("
+ D ^"
+ D A^"
+ D @"
+ K ^"
+ K @"
+ S ^"
+ S @"
+ S @X"
+ S @X@("
+ S @X@(1"
+ S @X="
+ S @X@(1)="
+ S X="
+ S (X)="
+ S (X,"
+ S (X"
+ S "
+ S X=1 "
+ S X=1"
+ S X=1,"
+ S X=Y("
+ S X=Y(1"
+ S X=Y(1,"
+ S X=$$Y("
+ S X=$$Y(1"
+ S X=$$Y(1,"
+ S X=$Y("
+ S X=$L("
+ S X=$L(1"
+ S X=$L(1,"
+ S X=$ZQQ("
+ S X=$ZQQ(1"
+ S X=$ZQQ(1,"
+ S X=$ZQQ(1,A("
+ D A("
+ D A(1,"
+ D A(.B,"
+ D A(."
+ S X=$S("
+ S X=$S(1"
+ S X=$S(1:"
+ S X=$S(1:1,"
+ S X=$S(1:1"
+ W $T("
+ W $T(A"
+ W $T(+"
+ W:"
+ W:1"
+ A "B
+ A ;"B
+ S @X@()=1
+ S @X@(1,,2)=1
+ S @X@(5*)=1
+ S @X@(0+1^)=1
+ S @X@(8D,2)=1
+ S @X@("a"B)=1
+ S @X@(1,)=1
+ S @X@(,1)=1
+ S @X@(~)=1
+ S @X@(1,~)=1
+ S @X@(~,1)=1
+ S @X@(1)A=1
+ S @X@()A=1
+ S @X@(1 2)=1
+ S @X@(1;2)=1
+ S @X@(1+)=1
+ S @X@(A(1)=1
+ S @X@($P(1,))=1
+ S @X@($P(1))=1
+ S @X@($P(1,2)=1
+ S @X@(A())=1
+ S @X@(A(1,))=1
+ S @X@($ZQQ(1))=1
+ S @X@($ZQQ)=1
+ S @X@($P())=1
+ S @X@($)=1
+ S @X@(^)=1
+ S @X@(^(1)=1
+ S @X@($$)=1
+ S @X@($$^)=1
+ S @X@($$A(1,2)=1
+ S @X@("a)=1
+ S @X@(#)=1
+ S @X@(-)=1
+ S @X@(.A)=1
+ S @X@(.)=1
+ S @X@(:1)=1
+ S @X@(1:2)=1
+ S @X@(1=)=1
+ S @X@(A?)=1
+ S @X@(A?1Y)=1
+ S @X@(@)=1
+ S @X@(@Y@())=1
+ S @X@(@Y@(1,))=1
+ S @X@($S(1))=1
+ S @X@($S(1:))=1
+ S @X@($S(1:1)=1
+ S @X@($T(1.5))=1
+ S @X@((1)=1
+ S @X@(())=1
+ S @X@()
+ W @X@()
+ W @X@(1,)
+ K @X@()
+ K @X@(1
+ K @X@(1+
+ K @X@(1,
+ K @X@(
+ D @X@()
+ S Z=$G(@X@())
+ S Z=$G(@X@(5*))
+ S Z=$O(@X@(1,))
+ M @X@()=Y
+ N @X@()
+ L @X@()
+ R @X@()
+ F I=1:1:2 W @X@()
+ I @X@() W 1
+ S A=1,@X@()=2
+ W 1 S @X@()=2 W 3
+ W 1 S @X@(5*)=2 W 3
+ S @X@(1,,2)=1 W 5
+ S @X@(1E50)=1
+ S X=$ZQQ(1E50)
+ S @X@($ZQQ(~))=1
+ S @X@(!!)=1
+ S @X@(1.)=1
+ S @X@(1E)=1
+ S @X@(1
+ S @X@(1;
+ S @X@(1 
+ S @X@((
+ S @X@("a""b"","c")=1
+ S @X@("a"
+ S @X@(')=1
+ S @X@(1')=1
+ S X=@X@($$NO(1))
+ S X=@X@(1)+$$NO
+ S X=@$$NO@(1)
+ S X=@($$NO)
+ S @$$NO=1
+ S X=@$ZQQ(1)@(1)
+ S X=@X@(1)@(2)
+ S X=@@X@(1)@(2)
+ S X=@(X@(1))
+ S X=@X(1)@(2)
+ S X=@"A"@(2)
+ S X=@1@(2)
+ S X=@$J@(2)
+ S X=@-X@(2)
+ S X=@X@ (1)
+ S X=@X@
+ S X=@X@1
+ S X=@X@(1)(2)
+ W 1
+ A W 2
+ A W 3
+ D A Q
+ W 2
+ D BB Q
+ BB: W 2
+ W 3 Q
+ W 1 D BB Q
+ W 1 D BB(1) Q
+ W 1 D BB(1,2) Q
+ W 1 I 0
+ W 1 F I=1:1:2 W "f"
+ W 1 G CC
+ W 5
+ W 1 D BB(1) W 5 Q
+ BB W 2
+ W 1 D BB(1,2) W 5 Q
+ W 1 D CC W 5 Q
+ W 1 W $$CC W 5 Q
+ W 1 G CC W 5 Q
+ W 1 D CC:0 W 5 Q
+ W 1 D BB(1,2):0 W 5 Q
+ W 7 Q
+ W 2 D
+ W 5 Q
+ W 2 Q
+ W 1 D
+ D  W 1 Q
+ W $T(A+0),"|",$T(+1),"|",$T(+2),"|",$T(A+1),"|" Q
+ A ;x
+	W 1  ;y 
+  W 2
+ W 4 Q
+ W 1 W 2
+ W 1 ;a b
+ W $L("éÿ") ;é
+ S é=1
+ S ABCDEFGHIJKLMNOPQRSTUVWXYZ12345678=1 W ABCDEFGHIJKLMNOPQRSTUVWXYZ12345 Q
+ W 1 I 0 W 2 E  W 3
+ F I=1:1:3 W I Q:I=2  W "x"
+ X "W 1"_$C(10)_"W 2" W 3 Q
+ X "W 1 Q"_$C(13,10)_" W 2" W 3 Q
+ X "A W 2" W 3 Q
+ X " W 2" W 3 Q
+ X ". W 2" W 3 Q
+ X ";W 2" W 3 Q
+ X "" W 3 Q
+ X "D  W 2" W 3 Q
+ S X="W 1 ;"_$J("",8300) X X W 3 Q
+ S X="W 1 ;"_$J("",32000) X X W 3 Q
+ S A=1,X="A"_$J("",8300) W @X Q
+ S A=1,X=$TR($J("",8300)," ","+")_"1" W @X Q
+ D
+ D  I 0 D  W 1
+ D:0  W 1
+ D BB(5) Q
+ CC:
+ BB:
+ BB: ;c
+ D  Q
+	W 1 Q
+ I 1	W 1
+ F I=1	W 4
+ Q  	W 3
+ W 1    W 2
+ W  1
+ N A  W 3 K  W 4
+ W:1 1,2 W:0 3
+ W:1  1
+ W $T(+2),"|",$T(+3),"|",$T(+4),"|",$T(+5),"|" Q
+ D 1,01 W $$1 Q
+ D  W "e" Q
+ S A=1 S *B=A S B=2 W A K *B W $D(B),$D(A)
+ S X="$P(A,""^"",2)",A="1^2^3" S @X=9 W A
+ S X="$E(A,2)=7,B=8",A="123" S @X W A,B
+ S X="(A,B)=7" S @X W A,B
+ S X="(A,B)" S @X=7 W A,B
+ S X="$X" S @X=7 W $X
+ S X="A",A(1)="C=5" S @X@(1) W C
+ S X="*B",A=1 S @X=A W B
+ S X="A^T99:0",Y="A(3)" D @X D @Y D @Y@(1) Q
+ S X="B" D @X:0 D @X W 1 D @X^@("T"_38) Q
+ B W "b" Q
+ S X="B+1" D @X W 1 D @X:1 Q
+ W "c" Q
+ S X="B(4),B(5)" D @X W 1 D @X:1 Q
+ S X="B" D @X(4) W 1 S X(4)="B(7)" D @X(4) Q
+ S X="B" D @X+1 Q
+ S X="(A,B)" L @X W 1 L +@X:1 W $T L @X:1 S X="A:0" L @X W $T
+ S X="(A)",A=1,B=2 K @X W $D(A),$D(B) S X="A,B" K @X W $D(A)
+ S X="A,B" N @X S X="(A)" N @X W 1
+ S X="!,1,*65,?9,2" W @X
+ S X="1,0" I @X W 1
+ S X="1,1" I @X W 2
+ S X="1N",Y="1N.E" W 5?@X,"5a"?@Y,"55"?@X
+ S X="A",A(1)="1N" W 5?@X@(1)
+ S X="A(1)" S @X=5,@X@(2)=6 W A(1),A(1,2),$O(@X@("")),$G(@X)
+ X "W 1 Q  W 2" W 3 X "Q 5" W 4
+ W 1&&0
+ S X="1&&0" W @X
+ S X="A B",A=1 W @X
+ S X=" A",A=1 W @X
+ S X="A ",A=1 W @X
+ S X="A;c",A=1 W @X
+ S X="",A=1 W @X
+ S X="A=1 ",A=1 S @X W A
+ S X="A(1)" W $D(@X),$D(@(X_" "))
+ S X="A(1),2" W $D(@X)
+ S X="A=1" W $D(@X)
+ W $ZFOO
+ W $ZFOO(1)
+ W $FOO
+ W $FOO(1)
+ N $H
+ ZNSPACE "A"
+ ZFOO 1,2
+ S $ZFOO=1
+ O 1:(FOO)
+ O 1:(APPEND=5)
+ U 0:(APPEND)
+ W 1E50
+ W $L(1,2,3)
+ S A($ZFOO)=1
+ W $$F($ZFOO)
+ W $ZFOO(A,^B,.C)
+ W $ZFOO("","")
+ W 1/0
+ W "a"+$ZFOO
+ S $ZFOO(1)=2
+ W:$ZFOO 5
+ Q $ZFOO
+ ZWR $ZFOO
+ I $ZFOO W 2
+ D ZZ:$ZFOO
+ L 1
+ ZTSTART 1
+ F I=1:1:$ZFOO W 5
+ F I=1:1:2 W I W $ZFOO
+ F I=1:1:2 W I ZFOO
+ J A:(FOO)
+ J A:(ERR=5)
+ W $ZTRNLNM()
+ ZQUIT 1
+ ZTRAP 1,"A"
+ ZU 5:X
+ ZSETPRV 1
+ W $ZF(1) W 3
+ W $ZU(5)
+ W $ZU(5)_"x" W 5
+ W $ZU(5
+ W $ZU(5) )
+ ZSA A
+ ZTRAP:1 "a"
+ ZB /X
+ W $ZFOO(1:2)
+ S X=^$JOB(1)
+ W ^$JOB
+ S ^$JOB(1)=5
+ ZFOO:0 "a" W 2
+ ZFOO:0  W 2
+ ZFOO:0 W 2
+ ZFOO:0
+ ZFOO:0 1,2,A(3 W 2
+ ZFOO:0 "a b" W 2
+ ZFOO:0 "a W 2
+ ZFOO:1 W 2
+ ZFOO:0 $ZBAR(1) W 2
+ ZFOO:0 A W 2 W 1+
+ ZFOO:1+ 5 W 2
+ FOO:0 1 W 2
+ FOO:0 A(1, 2) W 2
+ FOO:$ZB 1 W 2
+ ZFOO:0 @X W 2
+ ZFOO:0 1;c
+ ZFOO:0,1 W 2
+ ZFOO: 1
+ ZFOO:0 (1 2) W 2
+ ZFOO:0 W W 2
+ ZFOO:0 1 2 W 2
+ S ZFOO:0
+ ZT:0 1 W 2
+ ZBAR:0 A  W 2
+ W 5,$ZFOO
+ S A=1,B=$ZFOO W "x"
+ S A=1,B=$ZFOO,C=1+ W 5
+ W:0 $ZFOO W 5
+ W $S(1:5,1:$ZFOO)
+ W $S(1:5,1:1E50)
+ W $S(0:5,1:$ZBAR)
+ W 0&$ZFOO
+ W $ZFOO($$X)
+ S $T=$$X
+ S X=5,$T=1
+ S $T=$ZBAR
+ S $ZFOO=$$X
+ N A,$H
+ O 1:(APPEND):$$X
+ O 1:(FOO):$$X
+ U 0:(APPEND:ECHO)
+ U 0:(FOO=$$X)
+ W 3,$ZCO("A","B","C")
+ O 1:(OWNER)
+ O 1:(OWNER) W 1+
+ W 5?1A5.1N
+ ZST FOO
+ S (*A)=1
+ S A(1)=1E50,B=2
+ W 1E50 W 1+
+ W $ZFOO W 1+
+ S X="1E50" W +X
+ W -1E50
+ W 1E46*10
+ W 1E47
+ W 9.99E46
+ W $E(1E50)
+ W 1+1E50+$$X
+ W "1E50"+1
+ W 5,1/0
+ S A=1/0
+ W $S(0:1)
+ W 0 W:0 1E50 W 3
+ I 1E50 W 3
+ F I=1:1:1E50 W 3
+ K $ZFOO
+ S $P($ZFOO,1)=1
+ S $E($H)=1
+ D A($ZFOO)
+ W ^$ZFOO
+ G A:$ZFOO
+ D @$ZFOO
+ S A=1,$H=2,B=1+
+ S $H=1,B=1+ W 3
+ N $H,1
+ N ($H)
+ ZWR $ZFOO W 1+
+ W $ZFOO+
+ W $ZFOO+1
+ W $ZFOO=1
+ W $ZFOO_"a"
+ W "a"_$ZFOO
+ W 5,$ZFOO_"a"
+ S A(1)=$ZFOO
+ S @$ZFOO=1
+ S X="1:1:3" F I=@X W I
+ W "e" Q
+ S X="1" F I=@X:1:3 W I
+ S X="I" F @X=1:1:3 W I
+ S X="I(1)" F @X=1:1:3 W I(1)
+ S X="" S @X W 5
+ S X="" D @X W 5
+ S X="" G @X W 5
+ S X="",A=1 K @X W $D(A)
+ S X="" N @X W 5
+ S X="" I @X W 5
+ S X="" L @X W 5
+ S X="" X @X W 5
+ S X="" H @X W 5
+ W $$A Q
+ S X="" W $D(@X) W 5
+ S X="" W 1+@X W 5
+ S X="" M @X W 5
+ S X="" R @X W 5
+ S X="" O @X W 5
+ S X="" ZK @X W 5
+ S X="" V @X W 5
+ S X=" " W @X W 5
+ S X=";c" W @X W 5
+ S X="A=1 B=2" S @X W A
+ S X="A W 7" D @X W 5 Q
+ A W "a" Q
+ S X="A W 7" G @X W 5 Q
+ S X="1 W 7" I @X W 5 Q
+ S X="A B" K @X W 5 Q
+ S X="A B" N @X W 5 Q
+ S X="A(1)" N @X W 5 Q
+ S X="$ET,A,$ES" N @X W 5 Q
+ S X="A+1" W $T(@X) W 5 Q
+ A ;
+ S X="A+1^T27" W $T(@X) W 5 Q
+ S X="A",Y="T28" W $T(@X^@Y),$T(@X+1^@Y),$T(+1^@Y) W 5 Q
+ S X="A",Y="^T29" W $T(@X@Y) W 5 Q
+ S X="A(1)" W $T(@X) W 5 Q
+ S X="A(1)",Y="T31" D @X^@Y W 5 Q
+ S X="A",Y="T32(1)" D @X^@Y W 5 Q
+ S X="A",Y="T33" D @X^@Y@(1) W 5 Q
+ S X="A",Y="T34" D @X^@Y(1) W 5 Q
+ S X="1" D @X W 5 Q
+ S X="A",Y(1)="T36" D @X^@Y(1) W 5 Q
+ A W 9 Q
+ S X(1)="A" D @X(1) W 5 Q
+ S X="""A""" D @@X W 5 Q
+ S X="A",A="B",B=5 W @@X,@(X),@("A"),@"B"
+ S X="A(1,",A(1,2)=5 W @(X_"2)"),@X@(2)
+ S X="A()",A(2)=5 W @X@(2)
+ S X="A(1)",A(1,2)=5 W @X@(2),@X@(2)+1,@X@(2)_"b"
+ S X="^ZZ",^ZZ(1)=6 W @X@(1) K ^ZZ
+ S X="A+1",A=5 S Y=@X W Y,@X*2,-@X
+ S X="$$F(3)" W @X S Y=1+@X W Y Q
+ S X="A",A=5,Y="C(3)" S @Y=@X W C(3) S @Y@(1)=4 W C(3,1) K @Y W $D(C)
+ S X="1""abc""",Y="abc" W Y?@X,Y?@"3A",Y?@"1A."_"A"
+ S X="1A 1N",Y="abc" W Y?@X
+ S X="",Y="abc" W Y?@X,""?@X
+ S Y="abc" W Y?3A&1,Y?3A_"x",Y?1A.AN1"c",Y?1(1A,2N).A
+ W 5 N A,A Q
+ W 1 Q:1  W 1+
+ W 1 Q  W 1+
+ W 1 G A W 1+
+ A Q
+ W 1 I 1 W 1+
+ W 1 I 1 E  W 1+
+ W 1 I 0 E  W 1+
+ W 1 I 1,0 I 1 W 1+
+ S X="(A,B)" L @X:1 W $T L
+ S X="A,B" L @X:1 W $T L
+ S X="A:0,B" L @X W $T L
+ S X="A(1,2)" L @X:0 W $T L
+ S X="+A" L @X W 5 L
+ F I=2:1:9 W $TR($T(+I),$C(9),"~"),"|"
+ AE:	W 1
+ S X="1,2" S $ZT="W 7 Q" V @X W 5
+ S X="A(1)",A(1)="W 6" X @X W 5 S X="A(1),""W 8""" X @X
+ S X="0,0" H @X W 5
+ W $$F Q
+ S X="A=B",B(1)=3 M @X W A(1)
+ S X="A,B",A=1,B=2 ZWR @X
+ S X="A(?1N)",A(1)=1,A("x")=1,B=2 ZWR @X
+ S X="""W 7""" ZB A^A:@X W 5
+ S X="0:(WIDTH=80)" U @X W 5
+ S X="(WIDTH=80)" U 0:@X W 5
+ S X="WIDTH=80:NOWRAP" U 0:@X W 5
+ S X="(NEWVERSION)" O "/dev/null":@X:1 W $T
+ S X="Q^T0" J @X W 5
+ S X="A,B" TS (@X) W $TL TC
+ S X="(A,B)" TS @X W $TL TC
+ S X="*:SERIAL" TS @X W $TL TC
+ TS A,B W $TL TRO
+ TS  TS  TS  TRO -1,-1 W $TL TRO
+ TS  TS  S X="-1" TRO @X W $TL TRO
+ S X="A,B",A=1,B=2,C=3 K (@X) W $D(A),$D(B),$D(C)
+ S X="A",A=1,B=2,C=3 K (@X,B) W $D(A),$D(B),$D(C)
+ S X="1:2" W $S(@X) W 5
+ S X="A",A="1^2^3" S $P(@X,"^",2)=9 W A,$P(@X,"^",3)
+ S A=1,X="*B=A" S @X W B
+ S X="5,$ZFOO" W @X
+ S X="5,1+" W @X
+ S X="0,$ZFOO" I @X W 5
+ W 6 Q
+ S X="""W 1"":1,""W 2"":0" X @X:1 W 5
+ S X="A:0,B:1" G @X W 5
+ S X="B" G @X:1 W 5
+ S X="A,B",A=1,B=2 ZK @X W $D(A)
+ S X="!,""p"",A:0" R @X W 5
+ S X="(A)",A=1,B=2 N @X W $D(A),$D(B)
+A
+A 
+A;
+A ;x
+A	;x
+A: S X=1
+A:
+A:S X=1
+A() S X=1
+A(B) S X=B
+A(B,C) Q
+A(B,B) Q
+A(B,) Q
+A(1) Q
+A(B Q
+A(B C) Q
+A( B) Q
+A(B)Q
+A(B): Q
+A(B) . Q
+A . Q
+1 S X=1
+01 S X=1
+1A S X=1
+%A S X=1
+%
+A% S X=1
+.A
+. S X=1
+1.5 S X=1
+1E5 S X=1
+"A
+A "B
+A;"B
+A(B(1)) Q
+A(^B) Q
+A(.B) Q
+A(@B) Q
+S A=1
+A	S X=1
+A		 S X=1
+;x
+#A
+A+1 Q
+A^B Q
+a s x=1
+A(b,B) Q
+A(%,%A) Q
+A_B Q
+A-1
+A,B
+ O 1:(A:B+)
+ O 1:(A:B:C)
+ O 1:(A:READONLY:B)
+ O 1:(A:~)
+ O 1:(A:"x)
+ O 1:(A=1+:B)
+ O 1:(A=~:B)
+ O 1:(A:B
+ O 1:(A:B):1
+ O 1:(A:OWNER="Q")
+ O 1:(A:RECORDSIZE)
+ O 1:(READONLY:A:B)
+ O 1:(READONLY:A=1:RECORDSIZE)
+ C 1:(A:B)
+ U 1:(A:B)
+ U 1:(A:NOWRAP:WIDTH)
+ U 1:(WIDTH:A)
+ U 1:(WIDTH:A:B)
+ U 1:(A)
+ U 1:(A=)
+ U 1:(A=B(1):C)
+ U 1:(A:1)
+ U 1:(1)
+ U 1:(A:B)+1
+ U 1:(A 1)
+ U 1:(A:B C)
+ U 1:(A.B:C)
+ U 1:(A(1):C)
+ U 1:A
+ U 1:A:B
+ U 1:(A:DELIM(1))
+ O 1:(OWNER="RQ")
+ O 1:(OWNER="Q":A)
+ O 1:(OWNER="RWXR")
+ O 1:(OWNER="QQQQ")
+ O 1:(OWNER=1)
+ O 1:(WORLD="RWZ":READONLY)
+ O 1:(GROUP="")
+ O 1:(OWNER="rw")
+ O 1:(OWNER= "Q")
+ HALT ,A
+ HALT ,
+ HALT 1
+ HALT A
+ HALT ,,
+ HALT (
+ HALT "A"
+ HALT ,1
+ HALT :A
+ HALT ;
+ HALT  ,
+ HALT +A
+ HALT @A
+ HALT ,@A
+ HALT 1,2
+ HALT ~
+ HALT ",
+ HALT A,B
+ ZCONTINUE ,A
+ ZCONTINUE A
+ ZCONTINUE ,
+ ELSE ,A
+ ELSE A
+ ELSE ,
+ TCOMMIT ,A
+ TCOMMIT ,
+ TCOMMIT A
+ ZINVCMD ,A
+ ZEDIT :A
+ ZEDIT :
+ ZEDIT :A:B
+ ZEDIT :A,B
+ ZEDIT A:B
+ ZEDIT :1
+ ZEDIT :A+
+ ZEDIT "A":
+ ZEDIT ,
+ ZEDIT ,A
+ ZEDIT :,A
+ ZHELP :A
+ ZHELP :
+ ZHELP A:
+ ZHELP A:B:C
+ ZHELP :A:B
+ ZHELP ,A
+ ZHELP A:B,C
+ ZLINK :A
+ ZLINK :
+ ZLINK A:
+ ZLINK A:B:C
+ ZLINK ,A
+ ZLINK A,:B
+ ZSHOW :A
+ ZSHOW :
+ ZSHOW A:
+ ZSHOW A:B:C
+ ZSHOW ,A
+ ZSHOW ::A
+ ZSHOW 1::1
+ ZSHOW 1::
+ ZSHOW 1:
+ ZSHOW 1:::"X"
+ ZSHOW :A:B
+ ZSHOW 1:A:B
+ ZSHOW 1:A:
+ ZSHOW 1:A:B:C
+ ZSHOW :1
+ ZSHOW :^A
+ ZSHOW 1,:A
+ ZBREAK :A
+ ZBREAK :
+ ZBREAK :"W 1"
+ ZBREAK A:
+ ZBREAK A::
+ ZBREAK A::1
+ ZBREAK A:"W 1":
+ ZBREAK A:"W 1":2:3
+ ZBREAK :A:1
+ ZBREAK ,A
+ ZBREAK A,:B
+ JOB :A
+ JOB :
+ JOB :(A)
+ JOB ::1
+ JOB :1
+ JOB ,A
+ JOB A:
+ JOB A::
+ JOB A:B
+ JOB A::1
+ JOB :DEFAULT="A"
+ JOB A,:B
+ ZPRINT A^B::1
+ ZPRINT :A
+ ZPRINT :
+ ZPRINT A:
+ ZPRINT A::
+ ZPRINT A:B:C
+ ZPRINT A:B^C
+ ZPRINT A:~
+ ZPRINT A:,B
+ ZPRINT A: B
+ ZPRINT A:+1
+ ZPRINT A:(1)
+ ZPRINT A:^B
+ ZPRINT ,A
+ ZPRINT A:"B"
+ ZPRINT A:'B
+ ZPRINT A:=B
+ ZPRINT A:$B
+ ZPRINT A:@B
+ ZPRINT A:_
+ ZPRINT A:)
+ ZALLOCATE +A
+ ZALLOCATE -A
+ ZALLOCATE +
+ ZALLOCATE A
+ ZALLOCATE (A,B):1
+ ZALLOCATE A:1,B
+ ZALLOCATE *
+ ZALLOCATE -*
+ ZALLOCATE @A
+ ZALLOCATE @A:1
+ ZALLOCATE
+ ZDEALLOCATE A
+ ZDEALLOCATE A:1
+ ZDEALLOCATE (A,B)
+ ZDEALLOCATE (A,B):1
+ ZDEALLOCATE @A
+ ZDEALLOCATE @A:1
+ ZDEALLOCATE
+ ZDEALLOCATE -A
+ ZDEALLOCATE +A
+ ZDEALLOCATE A,B
+ ZALLOCATE (+A)
+ ZDEALLOCATE ()
+ Q *A,
+ Q *A,,
+ Q *A,~
+ Q *A:B
+ Q *A(1),B(
+ Q A,B
+ F I=1:1 Q *A,B
+ Q *A,B W 1
+ Q *A,W 1
+ I A'[[1
+ I A'[=1
+ I A'[<1
+ I A'?]1
+ I A'=]]1
+ I A'=]=1
+ I A'=]'1
+ I A'[]]1
+ I A'<]1
+ I A'>]1
+ I A'&]1
+ I A'!]1
+ I A[=1
+ I A[[1
+ S X=A'[]1
+ I A'=] 1
+ I A'[] 1
+ F A="A","B","AB","",1,2,10 F B="A","B","AB","",1,2,10 W A'[]B,A'=]B,A']B,A'[B,A'=B," "
+ U 1:A,2:B
+ U 1:A,2:(READONLY+
+ U 1:A:B,2+
+ U 1:A(1):B+ W 1
+ U 1:A)
+ U 1:A=1
+ U 1:A=1+2)
+ O 1:A:1
+ O 1:A:~
+ O 1:A:1+
+ O 1:A:1:"X"
+ O 1:A::1+
+ O 1:(A):1+
+ O 1:(A:B):1+
+ O 1:(A:B,C):1
+ O 1:(A,B)
+ O 1:(A;B)
+ O 1:(A:B;)
+ O 1:(A:B)C
+ O 1:(A:(B):C)+
+ O 1:((A):B)
+ O 1:(A:B))
+ O 1:(A:B W 1
+ O 1:(A:B  W 1+
+ O 1:(A:"a b":C)
+ O 1:(A:"a"b":C)
+ U 1:(WIDTH:~)
+ U 1:(WIDTH 1)
+ U 1:(WIDTH
+ U 1:(WIDTH:NOWRAP)+
+ U 1:WIDTH:1
+ C 1:(READONLY:~)
+ C 1:(READONLY:A)
+ C 1:(READONLY:A+
+ C 1:READONLY:1
+ O 1:(WIDTH=1:WIDTH:~)
+ O 1:(FOO=1:~)
+ O 1:(WIDTH=1:FOO)
+ O 1:(WIDTH=1:FOO):1+
+ O 1:(WIDTH=1:FOO
+ O 1:(FOO:WIDTH=1
+ HALT ,,A
+ HALT , 
+ HALT ,;
+ HALT , W 1
+ HALT ,"A"
+ HALT ,~
+ HALT ,)
+ ZCONTINUE ,,
+ HALT:1 ,A
+ ZCONTINUE ,A,B
+ H ,A
+ H ,
+ ZTCOMMIT ,A
+ ZTSTART ,A
+ ZTSTART A
+ ZTCOMMIT A
+ ZTCOMMIT ,
+ ZTCOMMIT
+ ZTSTART
+ TRESTART ,A
+ TRESTART ,
+ TRESTART A
+ ZLINK
+ ZHALT ,
+ ZKILL
+ ZKILL ,
+ I $QQ) D
+ I $QQ="") D
+ I $QQ=0) D
+ I $QQ_0) D
+ I $QQ_1) D
+ I $QQ<1) D
+ I $QQ<0) D
+ I $QQ(1)="") D
+ I $QQ(1)=0) D
+ I '$QQ(1)) D
+ I $QQ["") D
+ I $QQ>-1) D
+ I -$QQ=0) D
+ I $L($QQ)) D
+ I $QQ?1N) D
+ I $QQ?.N) D
+ I 1?1N) D
+ I 0?1A) D
+ I $S(1:$QQ)) D
+ I $S($QQ:1,1:0)) D
+ I $S($QQ:1,1:1)) D
+ I $C(65)=1) D
+ I $C(65)="A") D
+ I $E("ABC")=1) D
+ I $E("ABC")="A") D
+ I $A("A")=1) D
+ I $A("A")=65) D
+ I $L("A")=2) D
+ I $L("A")=1) D
+ I $P("A",1)=2) D
+ I 1/0) D
+ I 1E50=1) D
+ I 1E50'=1) D
+ I '$T) D
+ I 1,0) D
+ I 0,A) D
+ I A,0) D
+ I $QQ,1) D
+ I 1,$QQ) D
+ I $QQ,$QQ) D
+ G A:$QQ&1)
+ G A:$QQ!1)
+ G A:$C(65)="A")
+ G A:$C(49))
+ G A:$E("12"))
+ G A:$A("A"))
+ G A:$L("A"))
+ G A:1?1N)
+ G A:1 W +)
+ G @A:1)
+ G A^B:1)
+ G ^B:1)
+ G @A)
+ G B,A:1)
+ G A:1E50)
+ G A:0)
+ G A:"1")
+ G A:.5)
+ G A:1 ~
+ G A:1 "a
+ G A:1~
+ G A:1"a
+ ZGOTO 1:A:1)
+ D A:1)
+ X A:1)
+ Q:1 1 ~
+ H:1 +~
+ Q:0 ~
+ Q:0 1 ~
+ O 1:~
+ U 1:
+ O 1::1
+ U 1::1
+ C 1::1
+ O 1:::"A"
+ O 1::::"A"
+ U 1:(NOWRAP:)
+ U 1:()
+ U 1:(:NOWRAP)
+ U 1:(NOWRAP::NOWRAP)
+ ZGOTO A:1,B:2
+ ZGOTO A:1,B
+ ZGOTO A:B,1
+ ZGOTO 1:A,B:2
+ ZGOTO A:1:1,B
+ ZGOTO A:1
+ ZGOTO A:1)
+ ZGOTO A:B)
+ ZGOTO A:1:B)
+ ZGOTO A:B:1)
+ ZGOTO A:B:0)
+ ZGOTO A:1:0,B
+ ZGOTO 1,2
+ ZGOTO 1:A:0,2
+ ZGOTO 1:A:B,2
+ ZGOTO @A,B
+ ZGOTO @A:B,C
+ ZGOTO @A:1,C
+ ZGOTO A:2,B
+ ZGOTO A:0,B
+ ZGOTO A:01,B
+ ZGOTO A:1^X,B
+ ZGOTO A:1+1,B
+ ZGOTO A:"1",B
+ ZGOTO 1::1)
+ ZGOTO 1::0)
+ ZGOTO 1::1,B
+ ZGOTO 1:1)
+ ZGOTO 1:1:2:3)
+ ZGOTO 1:A:"A")
+ ZGOTO A:1+)
+ ZGOTO A:1 W +
+ ZGOTO A:B:1 W +
+ ZGOTO A:@B)
+ ZGOTO A:$$B)
+ ZGOTO A:1+C)
+ L |A|B
+ L |^A|B
+ L +|^A|B
+ L |
+ L |A
+ L ||A
+ L +|^A(1,0)
+ K |A|B
+ S |A|B=1
+ W |A|B
+ L +|A,B)
+ L [A]B
+ L +[A]B
+ N |A|B
+ D |A|B
+ G |A|B
+ L (|A|B)
+ ZA |A|B
+ L |^A(1.5,0)
+ L @|A|B
+ ZGOTO 1:A:B:C
+ ZGOTO 1:A:B:C)
+ ZGOTO 1
+ ZGOTO 1:
+ ZGOTO 1:A:
+ ZGOTO 1:A,
+ ZGOTO
+ ZGOTO 1:^A
+ ZGOTO 1:A(1)
+ L |A|^B
+ L |A|1
+ L |A|@B
+ L |A|B(1):1
+ L [A,B]C
+ L |A,B|C

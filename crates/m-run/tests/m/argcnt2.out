@@ -1,0 +1,23 @@
+D A(1,2) : 3 A^argcnt2,%YDB-E-ACTLSTTOOLONG
+=D A^argcnt2(1,2) : 3 A^argcnt2,%YDB-E-ACTLSTTOOLONG
+=D @"A(1,2)" : 3 A^argcnt2,%YDB-E-ACTLSTTOOLONG
+=D @"A^argcnt2"@(1,2) : 3 A^argcnt2,%YDB-E-ACTLSTTOOLONG
+=W $$A(1,2) : 3 A^argcnt2,%YDB-E-ACTLSTTOOLONG
+t=W $$A^argcnt2(1,2) : 3 A^argcnt2,%YDB-E-ACTLSTTOOLONG
+t=D A(1/0,2) : 2 T+1^argcnt2,%YDB-E-DIVZERO
+=D A(.X,1/0) : 2 T+1^argcnt2,%YDB-E-DIVZERO
+=D ^ATN(1,2) : 2 T+1^argcnt2,%YDB-E-ZLINKFILE
+=J A(1,2) : =D A(1,2) : 33 U+1^argcnt2 @ A^argcnt2 
+after
+2 A^argcnt2,%YDB-E-ACTLSTTOOLONG
+after
+2 A^argcnt2,%YDB-E-ACTLSTTOOLONG
+after
+2 A^argcnt2,%YDB-E-ACTLSTTOOLONG
+after
+2 A^argcnt2,%YDB-E-ACTLSTTOOLONG
+after
+2 A^argcnt2,%YDB-E-ACTLSTTOOLONG
+after
+2 A^argcnt2,%YDB-E-ACTLSTTOOLONG
+after

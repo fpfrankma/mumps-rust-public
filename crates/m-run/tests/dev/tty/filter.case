@@ -1,0 +1,5 @@
+size 66 300
+run A
+file A A ;\x0a S $ET="S EE=$ZS W ""ERR "",EE,! S $EC="""" Q"\x0a D A0\x0a D A1\x0a D A2\x0a D A3\x0a D A4\x0a D A5\x0a D A6\x0a D A7\x0a D A8\x0a D A9\x0a D A10\x0a D A11\x0a D A12\x0a D A13\x0a D A14\x0a D A15\x0a W "DONE" Q\x0aA0 W "0>" U $P:FILTER="CHARACTERS" W "ab"_$C(8)_"c"\x0a D V(0) Q\x0aA1 W "1>" W "ab"_$C(13)_"c"\x0a D V(1) Q\x0aA2 W "2>" W "ab"_$C(10)_"c"\x0a D V(2) Q\x0aA3 W "3>" W "ab"_$C(9)_"c"\x0a D V(3) Q\x0aA4 W "4>" W "ab"_$C(7)_"c"\x0a D V(4) Q\x0aA5 W "5>" W "ab"_$C(12)_"c"\x0a D V(5) Q\x0aA6 W "6>" W "ab",*10,"c"\x0a D V(6) Q\x0aA7 W "7>" W *13,"c"\x0a D V(7) Q\x0aA8 W "8>" W *12,"c"\x0a D V(8) Q\x0aA9 W "9>" W $C(27)_"[1mc"\x0a D V(9) Q\x0aA10 W "10>" U $P:FILTER="ESCAPE" W $C(27)_"[1mc"\x0a D V(10) Q\x0aA11 W "11>" W $C(27)_"[1"\x0a D V(11) Q\x0aA12 W "12>" W "mc"\x0a D V(12) Q\x0aA13 W "13>" W "ab"_$C(8)_"c"\x0a D V(13) Q\x0aA14 W "14>" U $P:NOFILTER W $C(27)_"[1mc"\x0a D V(14) Q\x0aA15 W "15>" U $P:FILTER="XX"\x0a D V(15) Q\x0aV(L) S ZX=$X,ZY=$Y W "|",L,":x",ZX," y",ZY," d",$DEVICE,! Q\x0a
+< DONE
+= 200

@@ -1,0 +1,40 @@
+size 66 300
+file A A ;\x0a R *X:0 F I=1:1 S X=I\x0a W "<2>" H 1 W "after",!\x0a Q\x0a
+< @>
+= 100
+> \x03
+= 300
+> abc\x03
+= 300
+> W 3\x0d
+= 300
+> D ^A\x0d
+= 300
+> \x03
+= 300
+> ZSH\x0d
+= 300
+> ZC\x0d
+= 300
+> q
+= 300
+> \x03
+= 300
+> ZC\x0d
+= 300
+> R X\x0d
+= 300
+> ab\x03
+= 300
+> ZC\x0d
+= 300
+> cd\x0d
+= 300
+> W X\x0d
+= 300
+> U $P:NOCENABLE\x0d
+= 300
+> W 1\x03W 2\x0d
+= 300
+> \x15H\x0d
+= 200

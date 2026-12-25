@@ -1,0 +1,16 @@
+text5 ; first
+1
+A(X) ;; data ; more
+ ;;second	tab
+||text5|text5 ; first|
+B W "x"	;c
+A(X) ;; data ; more
+ ;;second	tab
+ ;;second	tab
+A(X) ;; data ; more
+2
+1text5
+A(X) ;; data ; more
+ ;;second	tab
+B	W "x"	;c
+text5 ; first

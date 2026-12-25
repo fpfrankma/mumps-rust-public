@@ -1,0 +1,6 @@
+A A^trap4,%YDB-E-SETECODE, Non-empty value assigned to $ECODE (user-defined error trap) ,U1,
+B B^trap4,%YDB-E-ERRWETRAP, Error while processing $ETRAP,-YDB-E-SETECODE, Non-empty value assigned to $ECODE (user-defined error trap) ,U1,U2,Z150379578,
+C C^trap4,%YDB-E-ERRWETRAP, Error while processing $ETRAP,-YDB-E-SETECODE, Non-empty value assigned to $ECODE (user-defined error trap) ,M9,Z150373210,U2,M3,Z4,Z150379578,
+D D^trap4,%YDB-E-ZLINKFILE, Error while zlinking "NO",%YDB-E-FILENOTFND, File NO.m not found,%YDB-E-FILENOTFND, File NO.o not found ,Z150373978,
+E E^trap4,%YDB-E-LABELMISSING, Label referenced but not defined: NOLAB ,M13,Z150373194,
+F F^trap4,%YDB-E-LABELMISSING, Label referenced but not defined: NOLAB2 ,M13,Z150373194,

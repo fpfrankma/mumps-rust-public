@@ -1,0 +1,1 @@
+# Cases that differ from YottaDB (see NOTES-dev.md): file, case, why.

@@ -1,0 +1,9 @@
+# Programs whose output differs from YottaDB's, and why (more in NOTES-m-run.md).
+cmdorder2 which of two errors comes first: the syntax tree does not keep the parentheses of (1_U1)_(1/0)
+errquit1 STACKCRIT comes at 8000 levels here, in YottaDB when its stack is full
+gapmisc1 $D(@"X"@(5,U)) with U undefined is 0 in YottaDB, LVUNDEF here
+ind5 another error for an argument that ends too early inside indirection
+ind8 the same
+patnf1 a pattern code that does not exist is false in YottaDB if the text cannot match anyway
+text3 $T(+-1), written like that, is the first line of the routine in YottaDB, TEXTARG here
+zdate2 an error in a constant expression inside XECUTE comes when the text is compiled in one engine, when it runs in the other

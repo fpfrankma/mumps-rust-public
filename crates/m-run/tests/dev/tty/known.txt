@@ -1,0 +1,2 @@
+# Transcripts that differ from YottaDB (see NOTES-dev.md).
+d-errors after QUIT in a trap YottaDB names a place where the routine never was (T+4^T); we keep SUB+1^T

@@ -1,0 +1,91 @@
+-- LOCKQ
+plain replaces|0|LOCK ^B LEVEL=1;
+plain list replaces|0|LOCK ^C LEVEL=1;LOCK ^B LEVEL=1;
+plain of a counted name|0|LOCK ^A LEVEL=1;
+plus counts|0|LOCK ^A LEVEL=3;
+minus counts|0|LOCK ^A LEVEL=2;
+twice in a plain list|0|LOCK ^A LEVEL=1;
+twice in a plus list|0|LOCK ^A LEVEL=2;
+twice in a plus list, held|0|LOCK ^A LEVEL=3;LOCK ^B LEVEL=1;
+twice in a minus list|0|LOCK ^A LEVEL=1;
+minus not held, $T was false|0|
+minus not held, $T was true|1|
+minus a child of a held name|0|LOCK ^A LEVEL=1;
+minus a parent of a held name|0|LOCK ^A(1) LEVEL=1;
+minus list half held|0|
+own child and parent|0|LOCK ^A(1,2) LEVEL=1;LOCK ^A LEVEL=1;LOCK ^A(1) LEVEL=1;
+local and global|0|LOCK ^A LEVEL=1;LOCK A LEVEL=1;
+order|0|LOCK ^A(1) LEVEL=1;LOCK A LEVEL=1;LOCK A("x") LEVEL=1;LOCK A(10) LEVEL=1;LOCK A(2) LEVEL=1;LOCK ^A LEVEL=1;LOCK ^B LEVEL=1;
+order after a second plus|0|LOCK ^A LEVEL=2;LOCK ^B LEVEL=1;
+order after a second plus in the middle|0|LOCK ^B LEVEL=2;LOCK ^C LEVEL=1;LOCK ^A LEVEL=1;
+order after a minus|0|LOCK ^A LEVEL=1;LOCK ^C LEVEL=1;LOCK ^B LEVEL=1;
+order of a plus list|0|LOCK ^B LEVEL=1;LOCK ^A LEVEL=1;LOCK ^C LEVEL=1;
+order after a list with held names|0|LOCK ^A LEVEL=2;LOCK ^D LEVEL=1;LOCK ^B LEVEL=2;LOCK ^C LEVEL=1;
+negative timeout, free|1|LOCK ^A LEVEL=1;
+zero timeout, free|1|LOCK ^A LEVEL=1;
+minus with timeout|1|
+plus without timeout leaves $T|0|LOCK ^A LEVEL=1;
+comma list is separate|0|LOCK ^B LEVEL=1;
+TS then lock, rollback|0|
+lock, TS, lock again, rollback|0|LOCK ^A LEVEL=1;
+lock, TS, unlock, rollback|TPLOCK|LOCK ^A LEVEL=1;
+lock, TS, unlock, rollback|0|
+lock, TS, unlock all, rollback|TPLOCK|LOCK ^A LEVEL=1;
+lock, TS, unlock all, rollback|0|
+lock twice, TS, unlock once, rollback|TPLOCK|LOCK ^A LEVEL=2;
+lock twice, TS, unlock once, rollback|0|
+lock, TS, plain other, rollback|TPLOCK|LOCK ^A LEVEL=1;
+lock, TS, plain other, rollback|0|
+TS, lock, commit|0|LOCK ^A LEVEL=1;
+lock, TS, unlock, commit|TPLOCK|LOCK ^A LEVEL=1;
+lock, TS, unlock, commit|0|
+nested, rollback to 1|TPQUIT|LOCK ^A LEVEL=1;
+nested, rollback to 1|0|
+nested, rollback to 1 then commit|0|LOCK ^A LEVEL=1;
+nested, rollback all|0|
+restart|0|LOCK ^A(3) LEVEL=1;
+restart, same name|0|LOCK ^A LEVEL=1;
+restart, held before|0|LOCK ^A LEVEL=2;
+restart, unlocked inside|TPLOCK|LOCK ^A LEVEL=1;
+restart, unlocked inside|0|
+restart, unlock all inside|TPLOCK|LOCK ^A LEVEL=1;
+restart, unlock all inside|0|
+511 deep|0|LOCK ^A LEVEL=511;
+512 deep|LOCKINCR2HIGH|LOCK ^A LEVEL=511;
+512 deep|0|
+-- TWO^LOCKQ
+other holds ^A(1): L ^A(1):0|0|
+other holds ^A(1): L ^A(1,2):0|0|
+other holds ^A(1): L ^A:0|0|
+other holds ^A(1): L ^A(1,2,3):0|0|
+other holds ^A(1): L ^A(2):0|1|LOCK ^A(2) LEVEL=1;
+other holds ^A(1): L ^A(12):0|1|LOCK ^A(12) LEVEL=1;
+other holds ^A(1): L A(1):0|1|LOCK A(1) LEVEL=1;
+other holds ^A(1): L ^AA:0|1|LOCK ^AA LEVEL=1;
+other holds ^A(1): L +^B L ^A(1):0|0|
+other holds ^A(1): L +^B L +(^C,^A(1)):0|0|LOCK ^B LEVEL=1;
+other holds ^A(1): L +^B L (^C,^A(1)):0|0|
+other holds ^A(1): L +^B L +^A(1):0|0|LOCK ^B LEVEL=1;
+other holds ^A(1): L +^B L ^A(1):.1|0|
+other holds ^A(1): TS  L +^B L +^A(1):0 TC|0|LOCK ^B LEVEL=1;
+other job ended: +^A(1):5|1|LOCK ^A(1) LEVEL=1;
+-- FAIR^LOCKQ
+waiters served in order|1 2 3 4 
+waiters served in order|1 2 3 4 
+waiters served in order|1 2 3 4 
+waiters served in order|1 2 3 4 
+waiters served in order|1 2 3 4 
+free part of a list another job waits for: +^A:0|1|
+-- SELF^LOCKQ
+plain relock lets a waiter in, times of 20|20
+-- TIMES^LOCKQ
+timeout .3 lasts between it and it+.5|1
+timeout 1.2 lasts between it and it+.5|1
+-- MANY^LOCKQ
+deadlock, we wait 2 s and the other 6: do we get it|0|after 2 s|1
+and the other, once we give up|1
+-- NEG^LOCKQ
+timeout 0, other holds for 2 s|0|waited 0 s
+timeout -.5, other holds for 2 s|1|waited 1 s
+timeout -1, other holds for 2 s|1|waited 1 s
+timeout -2, other holds for 2 s|1|waited 1 s

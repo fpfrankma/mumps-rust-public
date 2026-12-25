@@ -1,0 +1,6 @@
+W (1)_(1/Z) => DIVZERO, Attempt to divide by zero
+W (X)_(1/Z) => DIVZERO, Attempt to divide by zero
+W ($L(X))_(1/Z) => DIVZERO, Attempt to divide by zero
+W ("a"_X)_(1/Z) => DIVZERO, Attempt to divide by zero
+W (X!1)_X_(1/Z) => DIVZERO, Attempt to divide by zero
+ => 

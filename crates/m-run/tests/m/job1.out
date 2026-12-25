@@ -1,0 +1,13 @@
+^R("a")=1
+^R("lev")="0,1,0,OTHER,0,00"
+^R("v","A")=1
+^R("v","B")="two"
+^R("v","C")=3.5
+1 0job10
+10
+^R("a")=1
+^R("c")=10
+^R("lev")="0,1,0,OTHER,0,00"
+^R("v","B")=1
+A^job1,%YDB-E-JOBFAIL, JOB command failure,%YDB-I-TEXT, Job error in routine or label or offset specification.
+D^job1,%YDB-E-JOBFAIL, JOB command failure,%YDB-I-TEXT, Job error in routine or label or offset specification.

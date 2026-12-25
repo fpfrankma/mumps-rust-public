@@ -1,0 +1,5 @@
+size 66 300
+run A
+file A A ;\x0a S $ET="S EE=$ZS W ""ERR "",EE,! S $EC="""" Q"\x0a D A0\x0a D A1\x0a D A2\x0a D A3\x0a D A4\x0a D A5\x0a D A6\x0a D A7\x0a W "DONE" Q\x0aA0 W "0>" U $P:ZWIDTH=20 S A=$X ZSHOW "D":Z W "<",$E(Z("D",1),50,200),">" K Z\x0a D V(0) Q\x0aA1 W "1>" U $P:ZLENGTH=9 S A=$X ZSHOW "D":Z W "<",$E(Z("D",1),50,200),">" K Z\x0a D V(1) Q\x0aA2 W "2>" U $P:(ZWIDTH=40:ZNOWRAP) S A=$X ZSHOW "D":Z W "<",$E(Z("D",1),50,200),">" K Z\x0a D V(2) Q\x0aA3 W "3>" U $P:ZWRAP S A=$X ZSHOW "D":Z W "<",$E(Z("D",1),50,200),">" K Z\x0a D V(3) Q\x0aA4 W "4>" U $P:ZWIDTH=0 S A=$X ZSHOW "D":Z W "<",$E(Z("D",1),50,200),">" K Z\x0a D V(4) Q\x0aA5 W "5>" U $P:ZWIDTH=300 S A=$X ZSHOW "D":Z W "<",$E(Z("D",1),50,200),">" K Z\x0a D V(5) Q\x0aA6 W "6>" U $P:FILTER="CHARACTERS" S A=$X ZSHOW "D":Z W "<",$E(Z("D",1),50,200),">" K Z\x0a D V(6) Q\x0aA7 W "7>" U $P:ZNOFILTER S A=$X ZSHOW "D":Z W "<",$E(Z("D",1),50,200),">" K Z\x0a D V(7) Q\x0aV(L) S ZX=$X,ZY=$Y W "|",L,":x",ZX," y",ZY," d",$DEVICE,! Q\x0a
+< DONE
+= 200

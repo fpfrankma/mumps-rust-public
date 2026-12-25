@@ -1,0 +1,5 @@
+size 66 300
+run A
+file A A ;\x0a F W=20,33,0 F N="WRAP","NOWRAP" D T(W,N,0),T(W,N,7)\x0a U $P:(WIDTH=80:WRAP) W !,"DONE"\x0a Q\x0aT(W,N,X) N A,B U $P:(WIDTH=80:WRAP) W !,"{",W,N,X,!\x0a S A="abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz",B(1)="short" U @("$P:(WIDTH="_W_":"_N_")") W $J("",X) ZSHOW "V" W "<",$X,">",!\x0a W $J("",X) ZWR A,B W "<",$X,">",! Q\x0a
+< DONE
+= 200

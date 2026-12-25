@@ -1,0 +1,8 @@
+<1>abcde|1: "abcd"_$C(21)_"e" x32 y0 t1 k$C(13) b$C(13) a0 d
+<2>e|2: $C(21)_"e" x21 y1 t1 k$C(13) b$C(13) a0 d
+<3>e|3: "e" x13 y2 t1 k$C(13) b$C(13) a0 d
+<4>ab  e|4: "e" x13 y3 t1 k$C(13) b$C(13) a0 d
+<5>a	b  e|5: "ae" x15 y4 t1 k$C(13) b$C(13) a0 d
+<6>abc|6: "abc" x17 y5 t1 k$C(27) b$C(27) a0 d
+<7>|7: "" x11 y6 t1 k$C(13) b$C(13) a0 d
+<8>|8: "ad" x13 y7 t1 k$C(13) b$C(13) a0 d

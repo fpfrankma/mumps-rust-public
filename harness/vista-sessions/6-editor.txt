@@ -1,0 +1,45 @@
+# The full-screen text editor
+< ?1h\e=
+> S DUZ=1,DUZ(0)="@",DTIME=60,U="^" D DT^DICRW,HOME^%ZIS K ^TMP("ZZE") S ^TMP("ZZE",1,0)="First line of the text.",^TMP("ZZE",2,0)="Second line."
+< ?1h\e=
+> D EDIT^DDW("^TMP(""ZZE"",","M","A NOTE","for the test")
+< [K\e[3;1H
+>> \e[B
+< [4;1H
+>> New words 
+< [4;11H
+>> \e[B
+< [5;11H
+> A third line, which is long enough.
+< 1H\e[6;1H
+> A fourth line.
+< 1H\e[7;1H
+> And a fifth line with a word to find.
+< 1H\e[8;1H
+>> \eOPT
+< [3;1H
+>> \eOPF
+< 45m                              \e[19;12H
+> word
+< ect\e[m\e[4;9H
+>> \eOPN
+< ect\e[m\e[7;29H
+>> \e[C\e[C\e[C\e[D
+< 32H\e[7;31H
+>> \d\d
+< 29H\e[P
+>> \eOPH
+< exit: 
+> ^
+< d.\e[8;1H
+>> \eOPB
+< [8;8H
+>> \eOPE
+< ?1h\e=
+> D EDIT^DDW("^TMP(""ZZE"",","M")
+< [K\e[3;1H
+>> \eOPQ
+< ?1h\e=
+> ZWR ^TMP("ZZE",*)
+< ?1h\e=
+> HALT

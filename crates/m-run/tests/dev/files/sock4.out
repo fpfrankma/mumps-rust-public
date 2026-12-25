@@ -1,0 +1,58 @@
+0> 
+  @1 key="CONNECT|h<n>|::ffff:127.0.0.1" dev="" t1 b""
+  @2 key="" dev=0 t1 b""
+    YGTMSOCKETPOOL OPEN SOCKET TOTAL=0 CURRENT=-1 
+    c OPEN SOCKET TOTAL=1 CURRENT=0 
+            SOCKET[0]=cli1 DESC=<n> CONNECTED ACTIVE  NOTRAP  REMOTE=127.0.0.1@<port> LOCAL=127.0.0.1@<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+    n OPEN SOCKET TOTAL=1 CURRENT=0 
+            SOCKET[0]=h<n> DESC=<n> CONNECTED ACTIVE  NOTRAP  REMOTE=::ffff:127.0.0.1@<port> LOCAL=::ffff:127.0.0.1@<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+    s OPEN SOCKET TOTAL=1 CURRENT=0 
+            SOCKET[0]=srv1 DESC=<n> LISTENING PASSIVE  NOTRAP  PORT=<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+  X="hi" x2 y0 t1 k"" b"" a0 e0 d0 i"n"
+  ERR 150377418,A0+2^A,%YDB-E-SOCKNOTFND, Socket new not found I=n EC=,Z150377418, eof0 a0 d0
+1> 
+    YGTMSOCKETPOOL OPEN SOCKET TOTAL=1 CURRENT=0 
+            SOCKET[0]=h<n> DESC=<n> CONNECTED ACTIVE  NOTRAP  REMOTE=::ffff:127.0.0.1@<port> LOCAL=::ffff:127.0.0.1@<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+    c OPEN SOCKET TOTAL=1 CURRENT=0 
+            SOCKET[0]=cli2 DESC=<n> CONNECTED ACTIVE  NOTRAP  REMOTE=127.0.0.1@<port> LOCAL=127.0.0.1@<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+    n OPEN SOCKET TOTAL=0 CURRENT=-1 
+    s OPEN SOCKET TOTAL=1 CURRENT=0 
+            SOCKET[0]=srv2 DESC=<n> LISTENING PASSIVE  NOTRAP  PORT=<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+  ERR 150377418,A1+1^A,%YDB-E-SOCKNOTFND, Socket nosuch not found I=n EC=,Z150377418, eof0 a0 d0
+2> 
+T1
+  @1 key="CONNECT|h<n>|::ffff:127.0.0.1" dev="" t1 b""
+    YGTMSOCKETPOOL OPEN SOCKET TOTAL=0 CURRENT=-1 
+    c OPEN SOCKET TOTAL=1 CURRENT=0 
+            SOCKET[0]=cli3 DESC=<n> CONNECTED ACTIVE  NOTRAP  REMOTE=127.0.0.1@<port> LOCAL=127.0.0.1@<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+    n CLOSED 
+    s OPEN SOCKET TOTAL=1 CURRENT=0 
+            SOCKET[0]=srv3 DESC=<n> LISTENING PASSIVE  NOTRAP  PORT=<port> 
+                    ZDELAY  ZBFSIZE=1024 ZIBFSIZE=131072 NODELIMITER 
+  X="from job 0|0|ESTABLISHED|h<n>|::ffff:127.0.0.1|0|0,0|""""|""hello""|1" x75 y0 t1 k$C(10) b$C(10) a0 e0 d0 i"c"
+  X="0 OPEN SOCKET NOWRAP TOTAL=1 CURRENT=0 " x114 y0 t1 k$C(10) b$C(10) a0 e0 d0 i"c"
+  X="        SOCKET[0]=h<n> DESC=<n> CONNECTED ACTIVE  NOTRAP  REMOTE=::ffff:127.0.0.1@<port> LOCAL=::ffff:127.0.0.1@<port> " x239 y0 t1 k$C(10) b$C(10) a0 e0 d0 i"c"
+  X="                ZDELAY  ZBFSIZE=1024 ZIBFSIZE=0 " x32 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c"
+  X="                DELIMITER $C(10) " x65 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c"
+  X="" x65 y1 t0 k"" b"" a0 e0 d0 i"c"
+  X="got """"|""""" x74 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c"
+  X="" x0 y1 t1 k"" b"" a9 e1 d"1,Connection reset by peer" i"c"
+3> 
+J2 hello|0|0
+0 OPEN SOCKET NOWRAP TOTAL=1 CURRENT=0 
+        SOCKET[0]=h<n> DESC=<n> CONNECTED ACTIVE  NOTRAP  REMOTE=::ffff:127.0.0.1@<port> LOCAL=::ffff:127.0.0.1@<port> 
+                ZDELAY  ZBFSIZE=1024 ZIBFSIZE=0 NODELIMITER 
+0-out OPEN RMS STREAM NOWRAP 
+4> 
+  ERR 150373514,A4+1^A,%YDB-E-PARFILSPC, Parameter: INPUT  file specification: SOCKET:nosuch I=0 EC=,Z150373514, eof0 a0 d
+5> 
+200 1492
+6> 
+30000 30 1

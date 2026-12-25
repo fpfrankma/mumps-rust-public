@@ -1,0 +1,15 @@
+9
+16
+22
+22
+11111
+122
+1
+120
+noarg
+1
+1916
+ERR E1^do4,%YDB-E-QUITARGREQD  Quit from an extrinsic must have an argument
+ERR VAL^do4,%YDB-E-NOTEXTRINSIC  QUIT/ZHALT does not return to an extrinsic function: argument not allowed
+x
+q=0

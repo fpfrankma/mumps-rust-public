@@ -1,0 +1,8 @@
+in 1
+p3b 1
+T:150379506,B1^zgoto2,%YDB-E-SETECODE, Non-empty value assigned to $ECODE (user-defined error trap)
+b1
+T:150379498,B2^zgoto2,%YDB-E-INVECODEVAL, Invalid value for $ECODE (U1)
+b2
+T:150379506,B3^zgoto2,%YDB-E-SETECODE, Non-empty value assigned to $ECODE (user-defined error trap)
+b3

@@ -1,0 +1,31 @@
+<1>abcdefg
+
+
+0 1|1: "abcdefg" x18 y2 t1 k$C(13) b$C(13) a0 d
+<2>abcdefg
+h
+1 4|2: "abcdefgh" x19 y5 t1 k$C(13) b$C(13) a0 d
+<3>abcdefg
+
+
+0 7|3: "abcdefg" x18 y8 t1 k$C(13) b$C(13) a0 d
+<4>abcdefg
+
+0 10|4: "abcdefg" x19 y11 t1 k"" b"" a0 d
+<5>1234567z
+1 13|5: 122 x13 y14 t1 k"" b"" a0 d
+<6>abcdefg
+hijklmnopq
+
+
+0 17|6: "abcdefghijklmnopq" x29 y18 t1 k$C(13) b$C(13) a0 d
+<7>123456z
+
+0 20|7: 122 x13 y21 t1 k$C(13) b"" a0 d
+<8>1234567xy
+
+xy
+2 23|8: "xy" x14 y24 t1 k$C(10) b$C(10) a0 d
+<9>123456z
+
+0 26|9: "z" x13 y27 t1 k"" b"" a0 d

@@ -1,0 +1,9 @@
+A B D1 
+A 
+A B 
+1-2 1-u u-u 
+6
+new/sub
+3
+f1 
+ERR 150374442,FALL^do1,%YDB-E-FALLINTOFLST, Fall-through to a label with formallist is not allowed

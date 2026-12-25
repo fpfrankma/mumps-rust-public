@@ -1,0 +1,166 @@
+	 O "s.txt":(NEWVERSION:WIDTH=5) U "s.txt" W "abcdefghijkl" D Z W ! U "s.txt":WIDTH=8 W "abcdefghijkl" U "s.txt":NOWRAP W "xabcdefghijkl" C "s.txt" D DUMP("s.txt")
+	                       ^-----
+		At column 24, line 60, source module <D>/A.m
+%YDB-E-DEVPARINAP, Device parameter inappropriate to this command
+	 O "s.txt":(NEWVERSION:LENGTH=3) U "s.txt" W !! D Z W ! D Z W ! D Z U "s.txt":LENGTH=0 W !!!!! D Z C "s.txt"
+	                       ^-----
+		At column 24, line 66, source module <D>/A.m
+%YDB-E-DEVPARINAP, Device parameter inappropriate to this command
+	 O F C F:(RENAME="d.txt":REPLACE) D DUMP("d.txt")
+	                                ^-----
+		At column 33, line 123, source module <D>/A.m
+%YDB-E-DEVPARVALREQ, A value is required for this device parameter
+	 O F U F:DELETE
+	         ^-----
+		At column 10, line 127, source module <D>/A.m
+%YDB-E-DEVPARINAP, Device parameter inappropriate to this command
+	 O F:DELETE U F R X D Z W "a" D Z C F
+	     ^-----
+		At column 6, line 131, source module <D>/A.m
+%YDB-E-DEVPARINAP, Device parameter inappropriate to this command
+0> 
+  X="undef" x3 y0 t1 k"" b"" a0 e0 d0 i"s.txt"
+  X="undef" x0 y0 t1 k"" b"" a0 e0 d0 i"s.txt"
+  X="undef" x3 y0 t1 k"" b"" a0 e0 d0 i"s.txt"
+  file s.txt="abc"_$C(10,12,10)_"x"_$C(10,12,10)_"def"_$C(10)
+1> 
+  file s.txt="a"_$C(10)_"abc"_$C(10)
+2> 
+  X="undef" x2 y2 t1 k"" b"" a0 e0 d0 i"s.txt"
+  file s.txt="abcde"_$C(10)_"fghij"_$C(10)_"kl"_$C(10)
+3> 
+  X="abcde" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"s.txt"
+  X="fghij" x0 y2 t1 k$C(10) b$C(10) a0 e0 d0 i"s.txt"
+  X="kl" x0 y3 t1 k$C(10) b$C(10) a0 e0 d0 i"s.txt"
+  X="" x0 y4 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"s.txt"
+4> 
+  X="abcde" x0 y1 t1 k"" b"" a0 e0 d0 i"s.txt"
+  X="" x0 y2 t1 k$C(10) b$C(10) a0 e0 d0 i"s.txt"
+  X="fghij" x0 y3 t1 k"" b"" a0 e0 d0 i"s.txt"
+  X="" x0 y4 t1 k$C(10) b$C(10) a0 e0 d0 i"s.txt"
+  X="kl" x0 y5 t1 k$C(10) b$C(10) a0 e0 d0 i"s.txt"
+  X="" x0 y6 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"s.txt"
+5> 
+  ERR 150372586,A5+1^A,%YDB-E-DEVPARINAP, Device parameter inappropriate to this command I=0 EC=,Z150372586, eof0 a0 d
+6> 
+  X="undef" x2 y2 t1 k"" b"" a0 e0 d0 i"s.txt"
+  ERR 150375962,A6+1^A,%YDB-E-RMWIDTHPOS, File record size or width must be greater than zero I=s.txt EC=,M72,Z150375962, eof0 a0 d0
+7> 
+  ERR 150372586,A7+1^A,%YDB-E-DEVPARINAP, Device parameter inappropriate to this command I=0 EC=,Z150372586, eof0 a0 d
+8> 
+  X="undef" x0 y4 t1 k"" b"" a0 e0 d"" i"s.txt"
+9> 
+  X="undef" x39999 y0 t1 k"" b"" a0 e0 d0 i"s.txt"
+10> 
+  ERR 150376194,A10+1^A,%YDB-E-RMWIDTHTOOBIG, File record size or width too big I=0 EC=,M72,Z150376194, eof0 a0 d
+11> 
+  ERR 150375962,A11+1^A,%YDB-E-RMWIDTHPOS, File record size or width must be greater than zero I=0 EC=,M72,Z150375962, eof0 a0 d
+12> 
+  X="line1" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="undef" x0 y0 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="line1" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="line2" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="ne3" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="e3" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="undef" x0 y0 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="" x0 y1 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"c.txt"
+13> 
+  X="ine2" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="undef" x0 y1 t1 k"" b"" a0 e1 d"" i"c.txt"
+  X="line3" x0 y2 t1 k$C(10) b$C(10) a0 e1 d0 i"c.txt"
+  X="line1" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+14> 
+  X="undef" x0 y1 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="line1" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+15> 
+  X="line1" x0 y1 t1 k$C(10) b$C(10) a0 e1 d0 i"c.txt"
+  file c.txt="line1"_$C(10)_"tr"_$C(10)
+16> 
+  X="" x0 y3 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"c.txt"
+  X="undef" x0 y4 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="" x0 y1 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"c.txt"
+  file c.txt="line1"_$C(10)_"tr"_$C(10)_"end"_$C(10)
+17> 
+  X="" x0 y4 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"c.txt"
+  X="undef" x0 y5 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="undef" x0 y0 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="line1" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  file c.txt="line1"_$C(10)_"tr"_$C(10)_"end"_$C(10)_"end"_$C(10)
+18> 
+  X="" x0 y5 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"c.txt"
+  X="undef" x0 y0 t1 k"" b"" a9 e0 d"1,Device detected EOF" i"c.txt"
+  X="line1" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+19> 
+|0
+20> 
+|<D>/d.txt|
+  ERR 17,A20+4^A,%SYSTEM-E-ENO17, File exists I=0 EC=,Z17, eof0 a0 d
+21> 
+  ERR 150372650,A21+2^A,%YDB-E-DEVPARVALREQ, A value is required for this device parameter I=0 EC=,Z150372650, eof0 a0 d
+22> 
+  ERR 150372586,A22+2^A,%YDB-E-DEVPARINAP, Device parameter inappropriate to this command I=0 EC=,Z150372586, eof0 a0 d
+23> 
+  ERR 150372586,A23+2^A,%YDB-E-DEVPARINAP, Device parameter inappropriate to this command I=0 EC=,Z150372586, eof0 a0 d
+24> 
+  X="line1" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="line1" x0 y0 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="line1" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="line2" x0 y2 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+25> 
+  ERR 150373618,A25+2^A,%YDB-E-DEVICEREADONLY, Cannot write to read-only device I=c.txt EC=,M62,Z150373618, eof0 a0 d0
+26> 
+  X="line1" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="undef" x3 y0 t1 k"" b"" a0 e0 d0 i"e.txt"
+  X="line2" x0 y2 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+0
+0
+  file e.txt="abcd"_$C(10)
+27> 
+  X="undef" x1 y1 t1 k"" b"" a0 e0 d"" i"/dev/null"
+  X="" x0 y2 t1 k"" b"" a0 e1 d"" i"/dev/null"
+  ERR 150373082,A27+1^A,%YDB-E-IOEOF, Attempt to read past an end-of-file I=/dev/null EC=,Z150373082, eof1 a9 d
+28> 
+  X=-1 x0 y1 t1 k"" b"" a0 e1 d"" i"/dev/null"
+29> 
+  X="line1" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X=108 x1 y1 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X="ine" x4 y1 t1 k"" b"" a0 e0 d0 i"c.txt"
+  X=2 x0 y2 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="line3" x0 y3 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="" x0 y4 t1 k"" b"" a9 e1 d"1,Device detected EOF" i"c.txt"
+  ERR 150373082,A29+2^A,%YDB-E-IOEOF, Attempt to read past an end-of-file I=c.txt EC=,Z150373082, eof1 a9 d1,Device detected EOF
+30> 
+  X="undef" x0 y0 t1 k"" b"" a0 e0 d"" i"c.txt"
+  file c.txt="line1"_$C(10)_"line2"_$C(10)_"line3"_$C(10)
+31> 
+  X="undef" x5 y0 t1 k"" b"" a0 e0 d"" i"c.txt"
+  X="undef" x0 y7 t1 k"" b"" a0 e0 d0 i"c.txt"
+  file c.txt="   a"_$C(10,10)_"line2"_$C(10)_"line3"_$C(10)
+32> 
+/dev/null OPEN 
+0 OPEN RMS STREAM NOWRAP 
+0-out OPEN FIFO STREAM NOWRAP 
+c.txt OPEN RMS 
+e.txt OPEN RMS 
+/dev/null OPEN 
+0 OPEN RMS STREAM NOWRAP 
+0-out OPEN FIFO STREAM NOWRAP 
+/dev/null OPEN 
+0 OPEN RMS STREAM NOWRAP 
+0-out OPEN FIFO STREAM NOWRAP 
+c.txt OPEN RMS STREAM READ NOWRAP 
+e.txt OPEN RMS FIXED REC=10 EXCE="Q"
+33> 
+  X="line1" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="line1" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+34> 
+  X="line1" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+35> 
+  X="line1" x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+36> 
+  X="a"_$C(13) x0 y1 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="b"_$C(13) x0 y2 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+  X="" x0 y3 t1 k$C(10) b$C(10) a0 e0 d0 i"c.txt"
+37> 
+  file c.txt="v2"_$C(10)
+<D>/c.txt

@@ -1,0 +1,7 @@
+A^tp4,%YDB-E-TPQUIT, Cannot QUIT out of a routine with an active transaction TL=1
+F^tp4,%YDB-E-TPQUIT, Cannot QUIT out of a routine with an active transaction TL=2
+B^tp4,%YDB-E-TLVLZERO, Transaction is not in progress TL=0
+C+1^tp4,%YDB-E-DIVZERO, Attempt to divide by zero TL=1
+noD^tp4,%YDB-E-TPQUIT, Cannot QUIT out of a routine with an active transaction TL=2
+noE^tp4,%YDB-E-TRESTNOT, Cannot TRESTART, transaction is not restartable,%YDB-E-TRESTLOC, Transaction start: E^tp4, Transaction failure: E^tp4 TL=1
+end 0

@@ -1,0 +1,35 @@
+1 TPLOCK, Cannot release LOCK(s) held prior to current TSTART
+2  tl=1 MLG:3,MLT:0
+LOCK ^A LEVEL=1
+TPLOCK, Cannot release LOCK(s) held prior to current TSTART
+3 TPLOCK, Cannot release LOCK(s) held prior to current TSTART
+4 TPLOCK, Cannot release LOCK(s) held prior to current TSTART
+5  tl=0 MLG:8,MLT:0
+LOCK ^A LEVEL=1
+6  tl=1 MLG:10,MLT:0
+LOCK ^A LEVEL=1
+TPQUIT, Cannot QUIT out of a routine with an active transaction
+7 LOCKINCR2HIGH, Attempt to increment a LOCK more than 511 times,%YDB
+8  tl=0 MLG:522,MLT:0
+LOCK ^A LEVEL=1
+ tl=0 MLG:523,MLT:0
+LOCK ^A LEVEL=3
+ tl=0 MLG:523,MLT:0
+LOCK ^A LEVEL=1
+9  tl=0 MLG:526,MLT:0
+LOCK ^A LEVEL=2
+LOCK ^B LEVEL=1
+10 1 tl=0 MLG:528,MLT:0
+LOCK ^B LEVEL=1
+11 TPLOCK, Cannot release LOCK(s) held prior to current TSTART
+12 TPLOCK, Cannot release LOCK(s) held prior to current TSTART
+13  tl=0 MLG:532,MLT:0
+LOCK ^B LEVEL=1
+ZAL ^A
+LOCK ^A LEVEL=1
+14  tl=1 MLG:536,MLT:0
+LOCK ^C LEVEL=1
+LOCK ^B LEVEL=1
+ZAL ^A
+LOCK ^A LEVEL=1
+TPQUIT, Cannot QUIT out of a routine with an active transaction

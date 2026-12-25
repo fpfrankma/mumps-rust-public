@@ -1,0 +1,34 @@
+: %YDB-E-VAREXPECTED, Variable expected in this context
+1: %YDB-E-VAREXPECTED, Variable expected in this context
+A B: %YDB-E-INDEXTRACHARS, Indirection string contains extra trailing characters
+A(: %YDB-E-EXPR, Expression expected but not found
+A(1: %YDB-E-RPARENMISSING, Right parenthesis expected
+A): %YDB-E-INDEXTRACHARS, Indirection string contains extra trailing characters
+A+1: %YDB-E-INDEXTRACHARS, Indirection string contains extra trailing characters
+$X: %YDB-E-VAREXPECTED, Variable expected in this context
+-A: %YDB-E-VAREXPECTED, Variable expected in this context
+^: %YDB-E-GBLNAME, Either an identifier or a left parenthesis is expected after a ^ in this context
+^A(: %YDB-E-EXPR, Expression expected but not found
+@: %YDB-E-EXPR, Expression expected but not found
+@B: %YDB-E-LVUNDEF, Undefined local variable: B
+A.B: %YDB-E-INDEXTRACHARS, Indirection string contains extra trailing characters
+%: 0
+9A: %YDB-E-VAREXPECTED, Variable expected in this context
+abc: 0
+"x": %YDB-E-VAREXPECTED, Variable expected in this context
+a_b: %YDB-E-INDEXTRACHARS, Indirection string contains extra trailing characters
+A=: %YDB-E-EXPR, Expression expected but not found
+=1: %YDB-E-VAREXPECTED, Variable expected in this context
+A=1,: %YDB-E-VAREXPECTED, Variable expected in this context
+A,B: %YDB-E-EQUAL, Equal sign expected but not found
+(A=1: %YDB-E-RPARENMISSING, Right parenthesis expected
+(A,B)=1 : 
+$X: %YDB-E-EQUAL, Equal sign expected but not found
+A 1: %YDB-E-EQUAL, Equal sign expected but not found
+1=1: %YDB-E-VAREXPECTED, Variable expected in this context
+A^: %YDB-E-RTNNAME, Routine name expected here
+^: %YDB-E-RTNNAME, Routine name expected here
+A+: %YDB-E-EXPR, Expression expected but not found
+A(1: %YDB-E-COMMAORRPAREXP, Comma or right parenthesis expected but not found
+1 2: %YDB-E-INDEXTRACHARS, Indirection string contains extra trailing characters
+A^B^C: %YDB-E-INDEXTRACHARS, Indirection string contains extra trailing characters

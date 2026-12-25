@@ -1,0 +1,152 @@
+# Two users and TaskMan at once (harness/users.py)
+A< YDB>
+B< YDB>
+A> S DUZ=1,DUZ(0)="@",DTIME=60,U="^" D DT^DICRW,HOME^%ZIS
+A< YDB>
+B> S DUZ=1,DUZ(0)="@",DTIME=60,U="^" D DT^DICRW,HOME^%ZIS
+B< YDB>
+# locks: refused, waited for, given on
+A> L +^ZZL(1):5 W "A has ",$T,!
+A< A has 1
+B> L +^ZZL(1):1 W "B has ",$T,!
+B< B has 0
+B> L +^ZZL(2):1 W "B two ",$T,!
+B< B two 1
+B> L +^ZZL(1):15 W "B has ",$T,!
+* 0.5
+A> L -^ZZL(1) W "free",1,!
+A< free1
+B< B has 1
+B> L  W "none",1,!
+B< none1
+# both count at the same time
+A> F I=1:1:300 L +^ZZN:20 S ^ZZN=$G(^ZZN)+1 L -^ZZN
+B> F I=1:1:300 L +^ZZN:20 S ^ZZN=$G(^ZZN)+1 L -^ZZN
+A< YDB>
+A< YDB>
+B< YDB>
+B< YDB>
+A> W "sum ",^ZZN,!
+A< sum 600
+# a transaction is not seen before its end
+A> TSTART  S ^ZZT=1 W "in A ",$G(^ZZT),!
+A< in A 1
+B> W "in B ",$G(^ZZT,"nothing"),!
+B< in B nothing
+A> TCOMMIT  W "done",1,!
+A< done1
+B> W "in B ",$G(^ZZT,"nothing"),!
+B< in B 1
+# TaskMan starts and works while the two go on
+A> D CLEAN^ZZTASK,^ZTMB,UP^ZZTASK(1)
+A< [TaskMan 1]
+A< YDB>
+A> F I=1:1:20 S N=$$Q^ZZTASK("CNT")
+A< YDB>
+# one record in two forms
+A> S DA=1,DR="[XUEXISTING USER]",DDSFILE=200 D ^DDS
+A< R,ONE                           \e[4;12H
+B> S DA=1,DR="[XUEXISTING USER]",DDSFILE=200 D ^DDS
+B< currently locked.
+B< YDB>
+A> ^
+A< 45m                              \e[24;10H
+A> QUIT
+A< YDB>
+B> S DA=1,DR="[XUEXISTING USER]",DDSFILE=200 D ^DDS
+B< R,ONE                           \e[4;12H
+B> ^
+B< 45m                              \e[24;10H
+B> QUIT
+B< YDB>
+# both add records to one file, step by step
+A> D Q^DI
+A< Select OPTION: 
+B> D Q^DI
+B< Select OPTION: 
+A> 1
+A< Input to what File: 
+A> ZZPET
+A< ALL// 
+B> 1
+B< Input to what File: 
+B> ZZPET
+B< ALL// 
+A> NAME
+A< THEN EDIT FIELD: 
+A> 
+B> NAME
+B< THEN EDIT FIELD: 
+B> 
+A< NAME: 
+B< NAME: 
+A> ANNA
+A< No// 
+B> BERT
+B< No// 
+A> Y
+A< NAME: 
+B> Y
+B< NAME: 
+A> CARL
+A< No// 
+A> Y
+A< NAME: 
+B> CARL
+B< CARL// 
+B> 
+B< Select ZZPET NAME: 
+B> 
+B< Select OPTION: 
+B> ^
+B< YDB>
+A> 
+A< Select OPTION: 
+A> ^
+A< YDB>
+B> S I=0 F  S I=$O(^DIZ(999001,I)) Q:'I  W I," ",$P(^(I,0),"^"),!
+B< YDB>
+A> D W^ZZTASK("n",20)
+A< [n: 20]
+# the same user signs on twice, while TaskMan runs
+A> D ^ZU
+A< CODE: 
+A> {ACCESS}
+A< CODE: 
+A> {VERIFY}
+A< ion: 
+B> D ^ZU
+B< CODE: 
+B> {ACCESS}
+B< CODE: 
+B> {VERIFY}
+B< NOT ALLOWED ***
+B< CODE: 
+A> 
+A< YES// 
+A> Y
+A< Logged out
+* 1
+B> {ACCESS}
+B< CODE: 
+B> {VERIFY}
+B< ion: 
+B> 
+B< YES// 
+B> Y
+B< Logged out
+C< YDB>
+C> S DUZ=1,DUZ(0)="@",DTIME=60,U="^" D DT^DICRW,HOME^%ZIS
+C< YDB>
+C> D STOP^ZTMKU
+C< NO// 
+C> YES
+C< NO// 
+C> YES
+C< NO// 
+C> NO
+C< YDB>
+C> D UP^ZZTASK(0)
+C< [TaskMan 0]
+C< YDB>
+C> HALT

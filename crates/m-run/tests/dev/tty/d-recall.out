@@ -1,0 +1,72 @@
+
+@>[?1h=R[CE[CC[CA[CL[CL[C
+
+
+@>R[CE[CC[CA[CL[CL[C [C1[C
+
+Recall Error : Number exceeds limit
+
+@>[?1l>
+
+@>[?1h=r[Ce[Cc[C [CW[C
+
+Recall Error : No matching string
+
+@>r[Ce[Cc[Ca[Cl[Cl[C [CZ[CZ[C
+
+Recall Error : No matching string
+
+@>W[C [C1[C[?1l>
+1
+@>[?1h=W[C [C2[C[?1l>
+2
+@>[?1h=S[C [CA[C=[C1[C[?1l>
+
+@>[?1h=W[C [C2[C[?1l>
+2
+@>[?1h=R[CE[CC[CA[CL[CL[C
+
+ 1 W 1
+ 2 W 2
+ 3 S A=1
+ 4 W 2
+
+@>R[CE[CC[CA[CL[CL[C [C2[C
+
+@>W 2[?1l>
+2
+@>[?1h=R[CE[CC[CA[CL[CL[C [CS[C
+
+@>S A=1     R[CE[CC[CA[CL[CL[C [CW[C
+
+@>W 2,[C![C[?1l>
+2
+
+@>[?1h=R[CE[CC[C
+
+ 1 W 1
+ 2 W 2
+ 3 S A=1
+ 4 W 2
+ 5 W 2,!
+
+@>R[CE[CC[CA[CL[CL[CX[C[?1l>
+%YDB-E-INVCMD, Invalid command keyword encountered
+	RECALLX
+	^-----
+
+@>[?1h=r[Ce[Cc[Ca[Cl[Cl[C [C [C2[C [C
+
+Recall Error : No matching string
+
+@>R[CE[CC[CA[CL[CL[C [C0[C
+
+@>R[CE[CC[CA[CL[CL[C [C-[C1[C
+
+Recall Error : No matching string
+
+@>r[Ce[Cc[Ca[Cl[Cl[C [C3[C3[C
+
+Recall Error : Number exceeds limit
+
+@>H[C[?1l>

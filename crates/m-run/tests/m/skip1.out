@@ -1,0 +1,66 @@
+W 0&$S(0:1,1:+U) => LVUNDEF, Undefined local variable: U R=^X(8,9) R=^X(8,9) G=0
+W 0&$S(0:1,1:U) => LVUNDEF, Undefined local variable: U R=^X(8,9) R=^X(8,9) G=0
+W 0&$S(1:1,1:U) => 0 R=^X(8,9) G=0
+W 0&$S(U:1,1:0) => LVUNDEF, Undefined local variable: U R=^X(8,9) R=^X(8,9) G=0
+W 0&($S(0:1,1:+U)[2) => LVUNDEF, Undefined local variable: U R=^X(8,9) R=^X(8,9) G=0
+W 0&($S(0:1,1:$$F(1))) => f0 R=^X(8,9) G=0
+W 0&$S(1:$$F(1)) => f0 R=^X(8,9) G=0
+W 0&$S($$F(1):1) => f0 R=^X(8,9) G=0
+W 0&$S(0:1) => SELECTFALSE, No argument to $SELECT was true R=^X(8,9) R=^X(8,9) G=0
+W 0&($S(0:1)+$$F(1)) => SELECTFALSE, No argument to $SELECT was true R=^X(8,9) R=^X(8,9) G=0
+W 0&($$F(1)+$S(0:1)) => SELECTFALSE, No argument to $SELECT was true R=^X(8,9) R=^X(8,9) G=0
+W 0&($$F(1)+$S(1:$$F(2))) => f0 R=^X(8,9) G=0
+W 0&(1+$S(1:$$F(2))) => f0 R=^X(8,9) G=0
+W 0&(1+$S(1:U)) => LVUNDEF, Undefined local variable: U R=^X(8,9) R=^X(8,9) G=0
+W 0&(U+$S(1:$$F(2))) => f0 R=^X(8,9) G=0
+W 0&($S(1:$$F(2))+U) => f0 R=^X(8,9) G=0
+W 0&$L($S(1:$$F(2))) => f0 R=^X(8,9) G=0
+W 0&$L($$F(1)) => 0 R=^X(8,9) G=0
+W 0&($S(1:1)&$$F(2)) => 0 R=^X(8,9) G=0
+W 0&(1&$S(1:$$F(2))) => f0 R=^X(8,9) G=0
+W 0&(0&$S(1:$$F(2))) => f0 R=^X(8,9) G=0
+W 1!$S(1:$$F(2)) => f1 R=^X(8,9) G=0
+W 1!($S(1:$$F(2))+1) => f1 R=^X(8,9) G=0
+W 0&A($S(1:$$F(2))) => f0 R=^X(8,9) G=0
+W 0&$S(1:^G(1)) => GVUNDEF, Global variable undefined: ^G(1) R=^G(1) R=^G(1) G=0
+W 0&$S(1:^G(E)) => NULSUBSC, $GET() failed R= R= G=0
+W 0&$S(1:$I(^G(-1))) => 0 R=^G(-1) G=1
+W 0&$S(1:1/0) => DIVZERO, Attempt to divide by zero R=^X(8,9) R=^X(8,9) G=0
+I 0&$S(1:$$F(2)) => f R=^X(8,9) G=0
+S A=0&$S(1:$$F(2)) => f R=^X(8,9) G=0
+S A=0&$S(1:$$F(2)) W A => f0 R=^X(8,9) G=0
+S:0&$S(1:$$F(2)) A=1 => f R=^X(8,9) G=0
+W $S(0&$S(1:$$F(2)):1,1:2) => f2 R=^X(8,9) G=0
+W 0&$S(1:$S(1:$$F(2))) => f0 R=^X(8,9) G=0
+W 0&@"U" => LVUNDEF, Undefined local variable: U R=^X(8,9) R=^X(8,9) G=0
+W 0&$G(@"U") => 0 R=^X(8,9) G=0
+W 0&@"A($$F(1))" => fLVUNDEF, Undefined local variable: A(1) R=^X(8,9) R=^X(8,9) G=0
+W 0&@$$F(1) => fVAREXPECTED, Variable expected in this context R=^X(8,9) R=^X(8,9) G=0
+W 0&@$S(1:$$F(1)) => fVAREXPECTED, Variable expected in this context R=^X(8,9) R=^X(8,9) G=0
+W 0&$P("a",$$F(1)) => 0 R=^X(8,9) G=0
+W 0&(+$S(1:$$F(1))) => f0 R=^X(8,9) G=0
+W 0&'$S(1:$$F(1)) => f0 R=^X(8,9) G=0
+W 0&($S(1:$$F(1))=1) => f0 R=^X(8,9) G=0
+W 0&($S(1:$$F(1))?1N) => f0 R=^X(8,9) G=0
+W 0&(X&U) => 0 R=^X(8,9) G=0
+W 0&(X+U) => 0 R=^X(8,9) G=0
+W 0&(X=1&U) => 0 R=^X(8,9) G=0
+W 0&($G(X)&(U)) => 0 R=^X(8,9) G=0
+W 0&(+(X!1)) => 0 R=^X(8,9) G=0
+W 0&(1+(U!1)) => 0 R=^X(8,9) G=0
+W 0&(1+(U&$$F(1))) => 0 R=^X(8,9) G=0
+W 0&(1+(1&$$F(1))) => 0 R=^X(8,9) G=0
+W 0&(1+(U=1)) => 0 R=^X(8,9) G=0
+W 0&(1+('U)) => 0 R=^X(8,9) G=0
+W 0&(1+$$F(1)) => 0 R=^X(8,9) G=0
+W 0&($L(1&$$F(1))) => 0 R=^X(8,9) G=0
+W 0&(A(1&$$F(1))) => 0 R=^X(8,9) G=0
+W 0&$$F(1&U) => 0 R=^X(8,9) G=0
+W 0&$$F(U) => 0 R=^X(8,9) G=0
+W 0&$$F($S(1:U)) => LVUNDEF, Undefined local variable: U R=^X(8,9) R=^X(8,9) G=0
+W 1!$$F($S(1:U)) => LVUNDEF, Undefined local variable: U R=^X(8,9) R=^X(8,9) G=0
+W 0&$G(A($S(1:$$F(1)))) => f0 R=^X(8,9) G=0
+W 0&$$F(^G(5)) => 0 R=^G(5) G=0
+W 0&^G(5,$$F(1)) => f0 R=^G(5,1) G=0
+W 0&^G(5,U) => LVUNDEF, Undefined local variable: U R=^G(5) R=^G(5) G=0
+W 0&$T(@$$F(1)) => 0 R=^X(8,9) G=0

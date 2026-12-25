@@ -1,0 +1,33 @@
+# Sign on, the menu tree, Edit an Existing User, Taskman Management
+< ?1h\e=
+> S DUZ=1,DUZ(0)="@",DTIME=60,U="^" D ^ZU
+< CODE: 
+> {ACCESS}
+< CODE: 
+> {VERIFY}
+< ion: 
+> User Management
+< ion: 
+> Edit an Existing User
+< NAME: 
+> USER,ONE
+< R,ONE                           \e[4;12H
+>> \e[B
+< 45m                              \e[5;12H
+> ^
+< 45m                              \e[24;10H
+> QUIT
+< ion: 
+> ^Taskman Management
+< ion: 
+> ?
+< ion: 
+> List Tasks
+< ting: 
+> ^
+< ion: 
+> ^
+< ion: 
+> 
+< YES// 
+> Y
