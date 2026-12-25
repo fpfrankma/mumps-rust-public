@@ -140,7 +140,7 @@ impl Job {
     /// YottaDB compiles a routine when it first links the source as it is now, and then complains, unless $ZCOMPILE has
     /// `-NOWARNING`. We compile in every process; within one, the same source is reported once.
     pub fn compiled(&mut self, found: &[Problem], src: &[u8], file: &Path) -> R<()> {
-        if self.sv.quiet || !self.ses.first_time(file, src) { return Ok(()) }
+        if self.sv.quiet || self.dev.was_there(file) || !self.ses.first_time(file, src) { return Ok(()) }
         self.sv.zcstatus = status(found);
         if found.is_empty() || !wants(&self.sv.zcompile, true) { return Ok(()) }
         let text = compiler(src, found, &self.dev.full(file)).join(&b'\n');
@@ -159,7 +159,7 @@ impl Job {
                 continue;
             };
             let found = m_parse::check_routine(b"ZCOMPILE", &src).1;
-            self.ses.first_time(&file, &src);
+            if !self.dev.was_there(&file) { self.ses.first_time(&file, &src); }
             if found.is_empty() { continue }
             self.sv.zcstatus = status(&found);
             if warn {

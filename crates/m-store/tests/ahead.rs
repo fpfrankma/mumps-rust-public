@@ -63,7 +63,7 @@ impl Both {
         for i in 0.. {
             self.run(1, Op::Set((b"FILL".to_vec(), vec![]), vec![b'x'; 500 + i % 2]));
             let now = logs(&self.dir);
-            if now.len() == 1 && before.iter().all(|f| !now.contains(f)) { break }
+            if before.iter().all(|f| !now.contains(f)) { break }
             assert!(t.elapsed() < Duration::from_secs(60), "nothing is moved");
         }
     }

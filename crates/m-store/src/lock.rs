@@ -84,6 +84,9 @@ impl Locks {
         v.into_iter().map(|(n, h)| (n.clone(), h.job, h.count)).collect()
     }
 
+    /// How many jobs stand in line.
+    pub fn waiting(&self) -> usize { self.table().waiting.len() }
+
     fn table(&self) -> MutexGuard<'_, Table> { self.0.lock().unwrap_or_else(|e| e.into_inner()) }
 }
 

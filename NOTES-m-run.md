@@ -39,7 +39,7 @@ Both engines raise an error; YottaDB another one than we.
 - A half made reference (`^G(1,U)` leaves $REFERENCE at `^G(1)`) with `$$` among its subscripts.
 - `D @A@(U)` with U undefined and the label missing or without parameters: LVUNDEF here.
 - SET of several targets with an undefined delimiter and an empty range of pieces; an error inside a pattern's text next to another error.
-- In a skipped operand (`0&...`) an overflowing literal as argument of $EXTRACT or $ASCII raises NUMOFLOW in YottaDB, not here. (Unknown functions,
+- In a skipped operand (`0&...`, `1!...`) an overflowing literal raises NUMOFLOW in YottaDB, not here: `0&"1E212AB"`, or as argument of $EXTRACT or $ASCII. (Unknown functions,
   other literals and the rest of the operand are treated as YottaDB does.)
 - After an overflowing number made of literals (`S B=("1E2"_123456789012345678!10]]Y)#10!0`), YottaDB raises NUMOFLOW and has already set B to 0.
 - `S (@X,Y)=1` with X="^G(1,U)" and U undefined leaves $REFERENCE as it was; YottaDB has `^G(1)` in it. With one target we do the same as YottaDB.

@@ -99,7 +99,7 @@ fn all_or_nothing_and_timeouts() {
     is(&l, 2, &[("^X", 1)]);
     scope(|s| {
         s.spawn(|| { assert!(l.acquire(2, &ns(&["^A", "^B"]), None)); });
-        sleep(Duration::from_millis(30));
+        wait_until(|| l.waiting() == 1);
         // The waiter holds no part of its list yet.
         assert!(l.acquire(3, &ns(&["^A"]), NOW));
         l.release_all(1);
@@ -116,15 +116,17 @@ fn waiters_go_in_order_and_before_the_owner() {
     let (tx, rx) = channel();
     l.acquire(1, &ns(&["^A"]), None);
     scope(|s| {
-        for j in 2..6 {
+        for j in 2..6u32 {
             let (tx, l) = (tx.clone(), &l);
             s.spawn(move || {
                 assert!(l.acquire(j, &ns(&["^A(1)"]), Some(Duration::from_secs(20))));
                 tx.send(j).unwrap();
                 l.release_all(j);
             });
-            sleep(Duration::from_millis(40));
+            wait_until(|| l.waiting() == j as usize - 1);
         }
+        // Without this, a job that gets nothing would leave the last line waiting for ever.
+        drop(tx);
         // LOCK ^A without a plus.
         l.release_all(1);
         assert!(l.acquire(1, &ns(&["^A"]), None));

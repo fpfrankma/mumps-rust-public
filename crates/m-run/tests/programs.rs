@@ -45,10 +45,11 @@ fn main() {
     }
 }
 
-/// Next to this test: target/.../debug/deps/programs-*.exe, target/.../debug/examples/mrun.exe
+/// target/.../examples/mrun, above wherever Cargo has put this test: that place is not the same in all its versions.
 fn program() -> PathBuf {
     let me = std::env::current_exe().unwrap();
-    me.parent().unwrap().parent().unwrap().join("examples").join(if cfg!(windows) { "mrun.exe" } else { "mrun" })
+    let name = if cfg!(windows) { "examples/mrun.exe" } else { "examples/mrun" };
+    me.ancestors().map(|d| d.join(name)).find(|p| p.is_file()).expect("mrun is not built")
 }
 
 fn one(here: &Path, dir: &Path, name: &str) -> Result<(), String> {

@@ -54,9 +54,8 @@ impl Session {
     /// This process itself.
     pub fn own(dirs: Vec<PathBuf>, ends: Ends) -> Session { Session::new(Env::default(), std::env::current_dir().unwrap_or_default(), dirs, ends) }
 
-    /// Is this the program's first job to compile the file as it is now?
+    /// Is this the program's first job to compile the file as it is now? For files that `Devices::was_there` calls new.
     pub fn first_time(&self, p: &Path, src: &[u8]) -> bool {
-        if std::fs::metadata(p).and_then(|m| m.modified()).is_ok_and(|t| t < self.compiled_until) { return false }
         let mut h = std::hash::DefaultHasher::new();
         std::hash::Hasher::write(&mut h, src);
         let h = std::hash::Hasher::finish(&h);

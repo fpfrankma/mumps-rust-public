@@ -11,8 +11,9 @@ YottaDB's in scripted test sessions.
 
 ## Results
 
-Measured on December 24 and 25, 2026, on Windows 10, against YottaDB r2.06 on the same PC, with the published code. Two rows are one build older: the
-kills, and the large SQL comparison, which was repeated with 2,000 fields and 200 queries.
+Measured on December 24 and 25, 2026, on Windows 10, against YottaDB r2.06 on the same PC, with commit `2774054`. The engine has changed since
+then only in how it dates routines that a program writes right after its start. Two rows are one build older: the kills, and the large SQL comparison,
+which was repeated with 2,000 fields and 200 queries.
 
 | What | Result |
 |---|---|
@@ -32,7 +33,11 @@ kills, and the large SQL comparison, which was repeated with 2,000 fields and 20
 The VistA sessions cover its setup, sign-on, FileMan (lookups, printing, a new file), the full-screen editor, ScreenMan forms, the browser,
 menus, and background tasks with TaskMan. In the last one two users and TaskMan work on one database at the same time.
 
-**Not tested:** Linux (it has never been built there), VistA's mail (MailMan) and its RPC broker, which the desktop programs use, more than
+**On Linux** (Ubuntu 24.04 in WSL) it builds from the same sources and passes the same tests. Also run there: 150 forced kills with 49,254 reported
+transactions, all there and whole; a scripted terminal session, byte for byte the same as YottaDB's; and 1,000 random programs, 999 the same and one
+known difference. The table above is from Windows.
+
+**Not tested:** VistA on Linux, VistA's mail (MailMan) and its RPC broker, which the desktop programs use, more than
 three users at once, and a power cut; the kills end the process, not the PC. 94 of VistA's data files, large code tables, were left out.
 
 **Not there:** FIFO devices, LOCAL sockets, TLS, alias variables, ZBREAK and ZSTEP. Speed was not a goal yet: depending on the work it is
@@ -40,7 +45,7 @@ faster than YottaDB or a few times slower. The `NOTES-*.md` files list every kno
 
 ## Build and run
 
-You need Rust; `rust-toolchain.toml` names the version. On Windows:
+You need Rust; `rust-toolchain.toml` names the version. On Linux you also need a C linker (`gcc`), and the program is `target/release/m`. On Windows:
 
 ```
 cargo build --release
@@ -69,6 +74,8 @@ without a program of its own, and `--stop` ends it. **Whoever can read the datab
 do not share that folder.
 
 ## Tests
+
+How the comparison with YottaDB was set up, what it missed at first and what is still unexplained: [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
 `cargo test --release` needs nothing else: YottaDB's answers are saved in the repository. The scripts in `harness/` compare with a live
 YottaDB in WSL and with VistA's sources, which are not included. The runner for the MVTS suite is not included either, because the suite

@@ -44,11 +44,12 @@ use params::{resolve, Par};
 use queue::{Limit, Queue};
 use socket::SocketDev;
 use state::{Closed, Dev};
+use std::collections::HashSet;
 use std::fs::File;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::AtomicBool;
 use std::sync::Arc;
-use std::time::Duration;
+use std::time::{Duration, SystemTime};
 use term::Term;
 
 /// `KEYWORD` or `KEYWORD=value`, keyword in upper case as written (abbreviations are not expanded). A plain expression has no
@@ -88,6 +89,10 @@ pub struct Devices {
     line: Option<Line>,
     /// This process's console is in raw mode for this job.
     raw: bool,
+    /// Files older than this were there before the program started,
+    start: SystemTime,
+    /// but not these: Linux dates a new file by its last clock tick, some milliseconds early, so this job's first ones can look older.
+    early: HashSet<PathBuf>,
 }
 
 impl Devices {
@@ -118,7 +123,7 @@ impl Devices {
     fn with(ses: &Session, home: Home, name: Vec<u8>, dev: Box<dyn Dev>, interrupt: Arc<AtomicBool>) -> Devices {
         Devices { interrupt, dir: ses.dir.clone(), env: ses.env.clone(), home, all: vec![Slot { name, dev, closed: false, errors: None }], cur: 0,
             failed: None, zclose: 0, halted: false, old_lines: Default::default(), searches: Default::default(), pool: Default::default(),
-            out: None, line: None, raw: false }
+            out: None, line: None, raw: false, start: ses.compiled_until, early: HashSet::new() }
     }
 
     /// YottaDB looks for JOB's INPUT twice: first in the folder of the job that starts the other one, here.
@@ -203,7 +208,13 @@ impl Devices {
                 Some(t) => { let mut t = t.twin(); t.use_dev(ps)?; Box::new(t) }
                 None => return Err(codes::open_fail(name, &std::io::ErrorKind::NotFound.into())),
             },
-            b"" => Box::new(FileDev::open(name, &self.dir.join(fs::to_path(name)), ps)?),
+            b"" => {
+                let p = self.dir.join(fs::to_path(name));
+                let new = ps.iter().any(|p| matches!(p.key, "NEWVERSION" | "TRUNCATE")) || !p.exists();
+                let d = FileDev::open(name, &p, ps)?;
+                if new && older(&p, self.start) { self.early.insert(fs::full(&self.dir, name)); }
+                Box::new(d)
+            }
             _ => return Err(MErr::with(codes::INVMNEMCSPC, mnemonic)),
         };
         self.add(name, dev, errors);
@@ -348,6 +359,8 @@ impl Devices {
     /// Arguments of $ZPARSE; missing ones are empty.
     pub fn zparse(&self, args: [&[u8]; 5]) -> Res<Vec<u8>> { fs::zparse(&self.env, &self.dir, args) }
 
+    /// Was the file there before the program started?
+    pub fn was_there(&self, p: &Path) -> bool { older(p, self.start) && !self.early.contains(&fs::full(&self.dir, &fs::from_path(p))) }
     /// A path as messages show it.
     pub fn full(&self, p: &Path) -> Vec<u8> { fs::from_path(&fs::full(&self.dir, &fs::from_path(p))) }
 
@@ -462,6 +475,7 @@ pub fn run_command(line: &[u8], dir: &Path, pretend: bool) -> i64 {
     pipe::system(line, &Env::default(), dir, &Home::Own, through.as_ref())
 }
 
+fn older(p: &Path, than: SystemTime) -> bool { std::fs::metadata(p).and_then(|m| m.modified()).is_ok_and(|t| t < than) }
 /// What was in the file before is gone, as with YottaDB.
 fn create(dir: &Path, name: &[u8]) -> std::io::Result<File> { File::create(dir.join(fs::to_path(name))) }
 fn bad_file(what: &str, name: &[u8]) -> MErr { MErr { code: m_value::err::codes::PARFILSPC, args: vec![what.into(), name.to_vec()] } }
