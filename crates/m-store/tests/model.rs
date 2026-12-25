@@ -17,17 +17,31 @@ fn folder(name: &str) -> std::path::PathBuf {
     d
 }
 
+/// Goes on from the last $ORDER or $QUERY, so that there are walks with other operations between their steps.
+fn go_on(walk: &Option<Op>, other: Op) -> Op { walk.clone().unwrap_or(other) }
+/// The next step after `op`, which gave `out`; the same walk if it was none.
+fn on_from(walk: Option<Op>, op: &Op, out: &Out) -> Option<Op> {
+    match (op, out) {
+        (Op::Order(top, _, back), Out::Val(v)) => v.as_ref().map(|v| Op::Order(top.clone(), v.clone(), *back)),
+        (Op::Query(top, back), Out::Node(v)) => v.as_ref().map(|v| Op::Query((top.0.clone(), v.0.clone()), *back)),
+        _ => walk,
+    }
+}
+
 /// One job, transactions included. `again` may close and reopen the store between transactions.
 fn single<S: Store>(seed: u64, n: u64, mut s: S, again: impl Fn(S) -> S) {
-    let (mut r, mut m) = (Rng::new(seed), Model::default());
+    let (mut r, mut m, mut walk) = (Rng::new(seed), Model::default(), None);
     for i in 0..n {
         let op = match r.below(40) {
             0 if m.saved.len() < 5 => Op::Start,
             1 | 2 if !m.saved.is_empty() => Op::Commit,
             3 if !m.saved.is_empty() && r.below(3) == 0 => Op::Rollback(r.below(m.saved.len() + 1) as u32),
+            4..=15 => go_on(&walk, random_op(&mut r, 7)),
             _ => random_op(&mut r, 7),
         };
-        assert_eq!(real(&s, 1, &op), Ok(m.run(&op)), "seed {seed}, step {i}: {op:?}\n{m:?}");
+        let out = m.run(&op);
+        walk = on_from(walk, &op, &out);
+        assert_eq!(real(&s, 1, &op), Ok(out), "seed {seed}, step {i}: {op:?}\n{m:?}");
         if m.saved.is_empty() && r.below(4000) == 0 { s = again(s) }
     }
 }
@@ -53,11 +67,13 @@ struct Event { at: u64, wrote: bool, committed: bool, job: u32, ops: Vec<(Op, Ou
 
 /// One job's part: single operations, and transactions with inner levels that are tried again until they commit.
 fn job<S: Store>(s: &S, job: u32, seed: u64, n: u64) -> (Vec<Event>, u64) {
-    let (mut r, mut log, mut done, mut restarts) = (Rng::new(seed * 1000 + job as u64), vec![], 0, 0);
+    let (mut r, mut log, mut done, mut restarts, mut walk) = (Rng::new(seed * 1000 + job as u64), vec![], 0, 0, None);
     while done < n {
         if r.below(3) == 0 {
-            let op = random_op(&mut r, 3);
+            let other = random_op(&mut r, 3);
+            let op = if r.below(2) == 0 { go_on(&walk, other) } else { other };
             let out = real(s, job, &op).unwrap();
+            walk = on_from(walk, &op, &out);
             let (at, wrote) = position();
             log.push(Event { at, wrote, committed: true, job, ops: vec![(op, out)] });
             done += 1;
@@ -79,8 +95,12 @@ fn job<S: Store>(s: &S, job: u32, seed: u64, n: u64) -> (Vec<Event>, u64) {
             let (mut ops, mut at, mut lost) = (vec![], (0, false), false);
             for op in &plan {
                 if r.below(6) == 0 { std::thread::yield_now() }
+                let op = &if matches!(op, Op::Order(..) | Op::Query(..)) { go_on(&walk, op.clone()) } else { op.clone() };
                 match real(s, job, op) {
-                    Ok(out) => ops.push((op.clone(), out)),
+                    Ok(out) => {
+                        walk = on_from(walk, op, &out);
+                        ops.push((op.clone(), out))
+                    }
                     Err(StoreErr::Restart) => { lost = true; break }
                     Err(e) => panic!("{e:?}"),
                 }

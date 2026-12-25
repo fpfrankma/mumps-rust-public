@@ -44,6 +44,8 @@ Both engines raise an error; YottaDB another one than we.
 - After an overflowing number made of literals (`S B=("1E2"_123456789012345678!10]]Y)#10!0`), YottaDB raises NUMOFLOW and has already set B to 0.
 - `S (@X,Y)=1` with X="^G(1,U)" and U undefined leaves $REFERENCE as it was; YottaDB has `^G(1)` in it. With one target we do the same as YottaDB.
 - `S ^(U,1/0)=$I(Z)`: LVUNDEF in YottaDB, DIVZERO here. `M ^(U)=^G(1)` and `S (^(U),B)=$D(^G(1))` with no last reference: LVUNDEF, here GVNAKED.
+- `S ^G(U)=X&$D(^(1))` with U undefined and nothing that `^(1)` could continue: two errors in one line. YottaDB reports GVNAKED, we LVUNDEF. Without the
+  `&` both say GVNAKED. Found by `fuzz.py`, seed 8101, one program of 3000.
 - `$Q(C)']C` with C undefined gave MAXSTRLEN in one random program (seed 801) on YottaDB; we say LVUNDEF. Looks like a slip of YottaDB's.
 - The last reference (which `^(...)` continues) after an expression with a `!` or `&`, a global and a function call is YottaDB's now, see
   order.rs. Two cases are not: `$INCREMENT` of a global inside the condition with a $SELECT behind it (`(X!$I(^Z(1)))_$S(1:^Z(2),1:0)` leaves
@@ -68,6 +70,30 @@ Both engines raise an error; YottaDB another one than we.
 
 ### mlib
 - `%RSEL` gives `./` as the folder for `.` in $ZROUTINES; YottaDB's gives the whole path.
+- `%PEEKBYNAME` knows one field, `node_local.ref_cnt`: how many programs and jobs have the database open. VistA asks for it at sign-on. The number
+  comes from `$VIEW("JOBCOUNT")`, which YottaDB does not have. Other fields give an error.
+
+## A web server written in M
+
+[M-Web-Server](https://github.com/shabiel/M-Web-Server) (Apache-2.0, commit 6c7d140) runs unchanged. `harness/web.py` starts it on YottaDB and here
+and compares the answers byte by byte:
+
+- **Alone:** 55 of 55 requests the same: pages, files, JSON in and out, errors, HEAD, OPTIONS, several requests on one connection, a body in parts.
+- **On two fresh VistA copies (`--vista`):** 107 of 107 the same: its FileMan file installed by its own setup, FileMan records and indexes,
+  VistA's remote procedures after signing on, wrong codes, and the lockout after too many of them. The server's globals are the same afterwards.
+- Eight clients at once: 328 requests, no answer unlike the one that a single client gets, on both.
+- Hidden before comparing: the Date line, process numbers, folders, the database file's name, FileMan's random "please wait" text.
+- To zip its answers the server calls `/bin/sh` and `gzip`. On Windows start it with its own switch: `D job^%webreq(9080,"","","",1)`.
+- Unzipped, the server has a flaw that shows on YottaDB too: behind an answer kept in ^TMP it goes on with whatever comes next in ^TMP. With many
+  clients that can be another job's data, which that job is just deleting: GVUNDEF, and the connection closes without an answer. In about 20,000 requests
+  here it happened 8 times, on YottaDB 4 times in 4,600.
+- Not explained: in one run, before the test kept such answers, 7 of 160 answers under load had other contents than expected. None in the 20,000
+  requests since. The store was tested for it on its own, see `many_at_once` in NOTES-m-store.md.
+- Every answer starts the program `date` and waits one second for it. On a full Windows PC that is not always enough; then the Date line is empty.
+- A job here is a thread of the program that has the database open. So the program that starts the server stays until the server is stopped
+  (`D stop^%webreq`), unless there is an `m --server` for the database.
+- This found two mistakes of ours: the missing `%PEEKBYNAME`, and that a command followed by something that does not belong there still ran
+  (`W 5)` wrote 5; YottaDB drops the whole command). Both are corrected.
 
 ## Speed
 Release build, against YottaDB in WSL on the same PC (milliseconds, one run each, PC in use):
@@ -83,7 +109,8 @@ Release build, against YottaDB in WSL on the same PC (milliseconds, one run each
 | 500,000 XECUTE of one text | 53 | 84 |
 | 500,000 `@N` | 141 | 114 |
 | 200,000 global SET | 214 | 288 |
-| $ORDER and read of 200,000 global nodes | 408 | 164 |
+| $ORDER and read of 200,000 global nodes | 220 (374 before keys were read ahead) | 58 |
+| $ORDER alone over 200,000 global nodes | 131 (262 before) | 31 to 53 |
 | 1 million DO of a label | 101 | 95 |
 | 300,000 times four string functions | 272 | 204 |
 | 200,000 `S X=X_"x"` | 10 | 5 |
@@ -94,6 +121,8 @@ Release build, against YottaDB in WSL on the same PC (milliseconds, one run each
 | 20,000 `S Y=X,Y=Y_"a"` with X of 100,000 characters | 46 | 8806 |
 | 10,000 `S $P(X,"^",I)=I` | 396 | 175 |
 
+The two rows with global nodes: best of several runs on 2026-12-25, nodes in the database file.
+
 Strings from 256 characters on get room to grow when something is appended to them or changed with SET $EXTRACT (`Val::Buf` in m-value). They
 are changed in place if no other variable holds the same string. SET $PIECE still makes a new string each time.
 
@@ -102,5 +131,10 @@ are changed in place if no other variable holds the same string. SET $PIECE stil
 - `cargo test -p m-cli`: devices, program starts, the prompt, terminal sessions; see NOTES-dev.md.
 - 219 of 227 programs in `tests/m` give YottaDB's output (2026-12-24). The other 8 are cmdorder2, errquit1, gapmisc1, ind5, ind8, patnf1,
   text3 and zdate2.
+- On the build of 2026-12-25: `fuzz.py` seeds 8201 and 8202, 6,000 of 6,000; `tpfuzz.py` seed 41, 3,000 of 3,000. Differences seen before in one of
+  3,000 programs remain, see above.
+- `xlf.py`, seed 9001: 99,998 of 100,000, then 100,000 of 100,000 with the same calls. The two were `$$WITHIN^XLFDT("40'","2990210")` and
+  `$$WITHIN^XLFDT("40D","3020124.1")`. YottaDB answered 0 that one time, and 1, like ours, in 72 repeats: alone, and with the same calls before them.
+  The cause is unknown.
 - MVTS part VV4TP: YottaDB itself fails 20 of the 57 tests. They compare a trace of two or three jobs that run at the same time, and which of
   those traces are the same as YottaDB's changes from run to run (13, 12 and 11 in three runs). Not looked into further.

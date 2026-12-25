@@ -1,6 +1,7 @@
 //! What one or two jobs see, step by step, on the in-memory store.
 mod util;
 use m_store::{MemStore, Store, StoreErr};
+use std::sync::atomic::{AtomicBool, AtomicU32, Ordering::Relaxed};
 use util::{key, one_sub, sub};
 
 fn store() -> MemStore { MemStore::new().with_split(one_sub) }
@@ -139,20 +140,24 @@ fn conflicts() {
 fn patience() {
     for (reads, pause) in [(200, 50), (60, 15_000)] {
         let s = store();
-        let go = std::sync::atomic::AtomicBool::new(true);
+        let (go, written) = (AtomicBool::new(true), AtomicU32::new(0));
         std::thread::scope(|t| {
-            t.spawn(|| (0..).take_while(|_| go.load(std::sync::atomic::Ordering::Relaxed)).for_each(|i: u32| put(&s, 2, &["n"], &i.to_string())));
+            t.spawn(|| (0..).take_while(|_| go.load(Relaxed)).for_each(|i: u32| { put(&s, 2, &["n"], &i.to_string()); written.store(i + 1, Relaxed) }));
             let mut tries = 0;
             loop {
                 tries += 1;
                 s.t_start(1).unwrap();
-                let r = (0..reads).try_for_each(|_| {
+                let r = (0..reads).try_for_each(|i| {
                     std::thread::sleep(std::time::Duration::from_micros(pause));
-                    s.get(1, b"A", &key(&["n"])).map(drop)
+                    s.get(1, b"A", &key(&["n"])).map(drop)?;
+                    // On a busy PC the other job may not get a turn by itself. Two writes: the first may have come before the read.
+                    let seen = written.load(Relaxed);
+                    while i == 0 && tries < 4 && written.load(Relaxed) < seen + 2 { std::thread::yield_now() }
+                    Ok(())
                 });
                 if r.and_then(|_| s.t_commit(1)).is_ok() { break }
             }
-            go.store(false, std::sync::atomic::Ordering::Relaxed);
+            go.store(false, Relaxed);
             assert_eq!(tries, 4);
         });
     }

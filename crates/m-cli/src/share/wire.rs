@@ -17,7 +17,7 @@ use std::sync::{Arc, Mutex, PoisonError};
 
 pub const MAGIC: [u8; 8] = *b"m share\n";
 /// Goes up whenever the frames change.
-pub const VERSION: u32 = 1;
+pub const VERSION: u32 = 2;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Want { Run = 1, Stop = 2 }
@@ -154,6 +154,8 @@ impl Start {
         o.number(self.process as i64);
         o.number(self.env.len() as i64);
         for (n, v) in &self.env { o.name(n); o.name(v) }
+        o.number(p.sql.is_some() as i64);
+        o.put(p.sql.as_deref().unwrap_or("").as_bytes());
         o.number(p.run.is_some() as i64);
         for b in [p.run.as_deref().unwrap_or(b""), &p.cmdline, &p.prompt] { o.put(b) }
         o.number(p.dirs.len() as i64);
@@ -171,6 +173,8 @@ impl Start {
         let mut r = Reader(b);
         let process = r.number()?.try_into().ok()?;
         let env = r.many(|r| Some((r.name()?, r.name()?)))?;
+        let asks = r.flag()?;
+        let sql = Some(String::from_utf8(r.get()?.to_vec()).ok()?).filter(|_| asks);
         let runs = r.flag()?;
         let run = Some(r.get()?.to_vec()).filter(|_| runs);
         let (cmdline, prompt) = (r.get()?.to_vec(), r.get()?.to_vec());
@@ -178,7 +182,7 @@ impl Start {
         let dir = PathBuf::from(r.name()?);
         let (messages, on_disk) = (r.flag()?, [r.flag()?, r.flag()?]);
         let tty = if r.flag()? { Some(terminal(&mut r)?) } else { None };
-        Some(Start { process, env, program: Program { run, cmdline, prompt, dirs, dir, messages, tty, on_disk } })
+        Some(Start { process, env, program: Program { run, sql, cmdline, prompt, dirs, dir, messages, tty, on_disk } })
     }
 }
 

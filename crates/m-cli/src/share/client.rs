@@ -89,7 +89,10 @@ impl Here {
         to.send(wire::START, &start.encode())?;
         let room: Room = Arc::new((Mutex::new(WINDOW), Condvar::new()));
         let (me, to2, room2) = (self.clone(), to.clone(), room.clone());
-        std::thread::Builder::new().name("keys".into()).stack_size(256 << 10).spawn(move || me.forward(&to2, &room2))?;
+        // A query has no use for input, which may be meant for whoever comes next.
+        if start.program.sql.is_none() {
+            std::thread::Builder::new().name("keys".into()).stack_size(256 << 10).spawn(move || me.forward(&to2, &room2))?;
+        }
         let mut from = BufReader::with_capacity(PIECE, from);
         // Rust's own standard output refuses bytes that are not UTF-8 on a console.
         let mut out = ManuallyDrop::new(std_file(1));

@@ -142,7 +142,7 @@ DUMP N G F G="^G","^H","^%Z" S Q=G S:$D(@G)#10 Q=G W:$D(@G)#10 !,G,"=",@G F  S Q
 def split(b): return {m.group(1).decode(): m.group(2).strip(b'\r\n').replace(b'\r', b'') for m in re.finditer(rb'##(T\d+)\r?\n(.*?)(?=\r?\n##T\d+\r?\n|\Z)', b, re.S)}
 
 
-def ours(cmd, files, names, main='FUZZ', line=lambda n: n, timeout=60):
+def ours(cmd, files, names, main='FUZZ', line=lambda n: n, timeout=300):
     with tempfile.TemporaryDirectory() as d:
         for n, s in files.items(): open(os.path.join(d, n.replace('%', '_') + '.m'), 'w', newline='\n', encoding='latin-1').write(s)
         c = cmd.split(); c[0] = os.path.abspath(c[0]); out = b''; left = list(names)

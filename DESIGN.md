@@ -6,8 +6,9 @@
 |---|---|
 | `m-value` | values, 18-digit decimals, subscript order, patterns, pure functions, error codes |
 | `m-parse` | source to syntax tree (`ast.rs` is the contract with the interpreter) |
-| `m-store` | globals, locks, transactions behind `trait Store` |
+| `m-store` | globals, locks, transactions behind `trait Store`; keys read ahead for `$ORDER` (`ahead.rs`) |
 | `m-run` | interpreter; `m-run/src/dev/` is devices and terminal |
+| `m-sql` | read-only SQL over FileMan's files, only through `trait Store` |
 | `m-cli` | the `m` program: direct mode, `-run`, options, several programs on one database |
 
 - Interpreter first, no native compiler. Indirection and XECUTE build code at run time, so one is needed anyway. They parse with the same
@@ -37,6 +38,8 @@ key size 1019, record size 32767, standard null collation, no null subscripts) w
 - `python harness/tpfuzz.py --n 1000 --seed N --cmd <m>`: random programs with transactions.
 - `python harness/xlf.py --n 100000 --seed N --cmd <m>`: random calls of VistA's own libraries.
 - `python harness/vista.py session --shared --cmd <m>`: VistA on both engines, screens and data (needs `files`, `ydb` and `ours` once).
+- `python harness/web.py --cmd <m>`, with `--vista` on top of VistA: a web server written in M on both engines, answers byte by byte.
+- `python harness/leaks.py SEED COUNT --cmd <m>`: `--check --leaks` against what random routines change on YottaDB.
 - `python harness/shrink.py work/fuzz/T1.m --cmd <m>`: makes a differing random program small.
 
 Tests go in `crates/<crate>/tests/`, with YottaDB's answers saved as files next to the script that asked for them, so they run without YottaDB.

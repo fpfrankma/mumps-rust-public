@@ -2,7 +2,7 @@
 use crate::range::Ranges;
 use crate::{Bytes, SRes};
 use std::collections::BTreeMap;
-use std::ops::Bound::{Excluded, Included};
+use std::ops::Bound::{Excluded, Included, Unbounded};
 
 /// `dead` hides ranges of what lies below. `live` is on top of both, so a kill followed by sets inside it needs nothing
 /// special.
@@ -58,12 +58,12 @@ impl Overlay {
         }
         let mine = first(&self.live, lo, hi);
         let lim = mine.unwrap_or(hi);
-        let mut pos = self.dead.holding(lo).map_or(lo, |(_, e)| e).to_vec();
+        let mut pos = self.dead.holding(lo).map_or(lo, |(_, e)| e);
         let mut steps = 0;
-        while pos.as_slice() < lim {
-            let Some(k) = below(&pos, lim)? else { break };
+        while pos < lim {
+            let Some(k) = below(pos, lim)? else { break };
             let Some((_, e)) = self.dead.holding(&k) else { return Ok((Some(k), steps)) };
-            pos = e.to_vec();
+            pos = e;
             steps += 1;
         }
         Ok((mine.map(|k| k.to_vec()), steps))
@@ -76,19 +76,20 @@ impl Overlay {
         }
         let mine = last(&self.live, lo, hi);
         // Only keys above `mine` can beat it.
-        let from = mine.map_or_else(|| lo.to_vec(), crate::range::after);
-        let mut end = hi.to_vec();
+        let above = mine.map(crate::range::after);
+        let from = above.as_deref().unwrap_or(lo);
+        let mut end = hi;
         let mut steps = 0;
         while from < end {
-            if let Some((s, e)) = self.dead.before(&end) {
-                if e >= end.as_slice() {
-                    end = s.to_vec();
+            if let Some((s, e)) = self.dead.before(end) {
+                if e >= end {
+                    end = s;
                     continue;
                 }
             }
-            let Some(k) = below(&from, &end)? else { break };
+            let Some(k) = below(from, end)? else { break };
             let Some((s, _)) = self.dead.holding(&k) else { return Ok((Some(k), steps)) };
-            end = s.to_vec();
+            end = s;
             steps += 1;
         }
         Ok((mine.map(|k| k.to_vec()), steps))
@@ -96,12 +97,11 @@ impl Overlay {
 }
 
 pub fn first<'a>(m: &'a BTreeMap<Bytes, Bytes>, lo: &[u8], hi: &[u8]) -> Option<&'a [u8]> {
-    if lo >= hi { return None }
-    m.range::<[u8], _>((Included(lo), Excluded(hi))).next().map(|(k, _)| k.as_slice())
+    // The map would search for both ends.
+    m.range::<[u8], _>((Included(lo), Unbounded)).next().map(|(k, _)| k.as_slice()).filter(|k| *k < hi)
 }
 pub fn last<'a>(m: &'a BTreeMap<Bytes, Bytes>, lo: &[u8], hi: &[u8]) -> Option<&'a [u8]> {
-    if lo >= hi { return None }
-    m.range::<[u8], _>((Included(lo), Excluded(hi))).next_back().map(|(k, _)| k.as_slice())
+    m.range::<[u8], _>((Unbounded, Excluded(hi))).next_back().map(|(k, _)| k.as_slice()).filter(|k| *k >= lo)
 }
 pub fn remove_range(m: &mut BTreeMap<Bytes, Bytes>, lo: &[u8], hi: &[u8]) {
     if first(m, lo, hi).is_none() { return }

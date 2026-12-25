@@ -24,13 +24,14 @@ pub fn after(k: &[u8]) -> Vec<u8> {
 /// The first key after `p` and everything that starts with `p`. Flat keys hold a zero byte, so there always is one.
 pub fn after_tree(p: &[u8]) -> Vec<u8> {
     let mut v = p.to_vec();
+    to_after_tree(&mut v);
+    v
+}
+pub fn to_after_tree(v: &mut Vec<u8>) {
     while let Some(b) = v.pop() {
-        if b < 0xFF {
-            v.push(b + 1);
-            return v;
-        }
+        if b < 0xFF { return v.push(b + 1) }
     }
-    END.to_vec()
+    v.extend_from_slice(END);
 }
 
 /// Above every flat key: names are ASCII.

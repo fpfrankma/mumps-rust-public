@@ -4,6 +4,7 @@
 //! it is reached, as YottaDB does. Dialect: the 1995 standard plus the YottaDB extensions that VistA needs.
 
 pub mod ast;
+pub mod leaks;
 pub mod parse;
 
 mod cmd;

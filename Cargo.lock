@@ -14,6 +14,7 @@ version = "0.0.1"
 dependencies = [
  "m-parse",
  "m-run",
+ "m-sql",
  "m-store",
  "m-value",
 ]
@@ -30,6 +31,14 @@ name = "m-run"
 version = "0.0.1"
 dependencies = [
  "m-parse",
+ "m-store",
+ "m-value",
+]
+
+[[package]]
+name = "m-sql"
+version = "0.0.1"
+dependencies = [
  "m-store",
  "m-value",
 ]

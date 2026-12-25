@@ -1,0 +1,10 @@
+[package]
+name = "m-sql"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+m-store = { path = "../m-store" }
+m-value = { path = "../m-value" }

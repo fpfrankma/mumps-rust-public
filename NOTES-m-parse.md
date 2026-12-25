@@ -72,6 +72,19 @@ Dialect
 - `'=]`, `'[]`, `'<]`, `'>]`, `'&]`, `'!]` and `'?]` all mean `']`.
 - `"a"?1B` compiles; PATNOTFOUND belongs to the moment the match runs, and `pattern::matches` cannot report it yet, as it gives only true or false.
 
+## Variables changed without NEW (`leaks.rs`, `m --check --leaks`)
+
+Names every variable that a routine changes for whoever calls it, at the command that does it. The rules are at the top of `leaks.rs`.
+
+- `harness/leaks.py` tests it against what really happens: random routines run on YottaDB with every variable set before each call. 2,970 calls
+  (seeds 11, 12, 13): nothing missed; without conditions exactly the variables that YottaDB changed; with conditions 631 calls where the check
+  names more than changed that time, which is what "may change" means.
+- The first version took a NEW behind an IF for granted and missed 4 of 600. Now it counts for the rest of its line only.
+- Results passed back in variables are normal in old M code, so there it names a lot: 479,267 in VistA's 36,070 routines, about 13 each, in 24 s. It
+  is meant for the routine one is working on. `;ZEXCEPT: A,B` in a label's lines says that A and B are meant; 108 of VistA's routines have that comment.
+- In M-Web-Server it finds, among others, `NODE` in LISTER^%webapi, `J` in ^%webhome, and `I`, `FAIL` and `PATTERN` in MATCHR^%webrsp.
+- Not reported: KILL, and variables passed by reference to other routines.
+
 ## Tools
 
 - `cargo run -p m-parse --example mparse -- FILE` lists the errors; `--tree FILE` prints the tree, `--x TEXT` that of commands.

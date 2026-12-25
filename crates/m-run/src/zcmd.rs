@@ -471,6 +471,8 @@ impl Job {
                 let next = self.rtns.keys().map(|r| m_parse::sym_bytes(*r)).filter(|n| *n > &from[..]).min();
                 s(next.unwrap_or(b""))
             }
+            // Not one of YottaDB's: how many programs and jobs have the database open, for our %PEEKBYNAME.
+            b"JOBCOUNT" => Ok(Val::Int(crate::engine::lock(&self.eng.jobs).len() as i64)),
             b"PATCODE" => s(b"M"),
             b"FULL_BOOLEAN" => s(b"GT.M Boolean short-circuit"),
             b"LVNULLSUBS" | b"LABELS" => Ok(Val::Int(1)),

@@ -10,6 +10,7 @@
 //! as it was after some earlier commit, normally about a second back (`SYNC_EVERY`); with `Options::sync`, after the last one.
 //!
 //! One process at a time: redb locks its file.
+use crate::ahead::{near, new_id};
 use crate::engine::{Engine, Tree};
 use crate::log::{first, io_err, replay, Call, LogFile};
 use crate::overlay::{remove_range, Change, Overlay};
@@ -57,31 +58,34 @@ struct Inner {
 pub struct DiskTree {
     mem: Overlay,
     old: Option<Arc<Overlay>>,
-    base: ReadOnlyTable<&'static [u8], &'static [u8]>,
+    base: Base,
 }
+/// The database file as it was after a move, and a name for that state. It never changes; the next move makes another one.
+struct Base { nodes: ReadOnlyTable<&'static [u8], &'static [u8]>, id: u64 }
 
 impl DiskTree {
-    fn base_next(&self, lo: &[u8], hi: &[u8]) -> SRes<Option<Bytes>> {
-        if lo >= hi { return Ok(None) }
-        let r = self.base.range(lo..hi).map_err(io_err)?.next().transpose().map_err(io_err)?;
-        Ok(r.map(|(k, _)| k.value().to_vec()))
-    }
-    fn base_prev(&self, lo: &[u8], hi: &[u8]) -> SRes<Option<Bytes>> {
-        if lo >= hi { return Ok(None) }
-        let r = self.base.range(lo..hi).map_err(io_err)?.next_back().transpose().map_err(io_err)?;
-        Ok(r.map(|(k, _)| k.value().to_vec()))
+    fn base_near(&self, lo: &[u8], hi: &[u8], back: bool) -> SRes<Option<Bytes>> {
+        near(self.base.id, lo, hi, back, |bound, n, give| {
+            let nodes = &self.base.nodes;
+            let mut r = if back { nodes.range(..bound) } else { nodes.range(bound..) }.map_err(io_err)?;
+            for _ in 0..n {
+                let Some(node) = (if back { r.next_back() } else { r.next() }) else { break };
+                give(node.map_err(io_err)?.0.value());
+            }
+            Ok(())
+        })
     }
     /// Below `mem`.
     fn settled_next(&self, lo: &[u8], hi: &[u8]) -> SRes<Option<Bytes>> {
         match &self.old {
-            Some(o) => Ok(o.next(lo, hi, |a, b| self.base_next(a, b))?.0),
-            None => self.base_next(lo, hi),
+            Some(o) => Ok(o.next(lo, hi, |a, b| self.base_near(a, b, false))?.0),
+            None => self.base_near(lo, hi, false),
         }
     }
     fn settled_prev(&self, lo: &[u8], hi: &[u8]) -> SRes<Option<Bytes>> {
         match &self.old {
-            Some(o) => Ok(o.prev(lo, hi, |a, b| self.base_prev(a, b))?.0),
-            None => self.base_prev(lo, hi),
+            Some(o) => Ok(o.prev(lo, hi, |a, b| self.base_near(a, b, true))?.0),
+            None => self.base_near(lo, hi, true),
         }
     }
     /// A killed range is joined to its neighbours if nothing lies between them further down. A queue that is emptied
@@ -100,7 +104,7 @@ impl Tree for DiskTree {
     fn get(&self, k: &[u8]) -> SRes<Option<Bytes>> {
         if let Some(v) = self.mem.get(k) { return Ok(v.cloned()) }
         if let Some(v) = self.old.as_ref().and_then(|o| o.get(k)) { return Ok(v.cloned()) }
-        Ok(self.base.get(k).map_err(io_err)?.map(|v| v.value().to_vec()))
+        Ok(self.base.nodes.get(k).map_err(io_err)?.map(|v| v.value().to_vec()))
     }
     fn next(&self, lo: &[u8], hi: &[u8]) -> SRes<Option<Bytes>> { Ok(self.mem.next(lo, hi, |a, b| self.settled_next(a, b))?.0) }
     fn prev(&self, lo: &[u8], hi: &[u8]) -> SRes<Option<Bytes>> { Ok(self.mem.prev(lo, hi, |a, b| self.settled_prev(a, b))?.0) }
@@ -210,8 +214,8 @@ fn stored_seq(db: &Database) -> SRes<u64> {
     }
     Ok(seq.unwrap_or(0))
 }
-fn reader(db: &Database) -> SRes<ReadOnlyTable<&'static [u8], &'static [u8]>> {
-    db.begin_read().map_err(io_err)?.open_table(NODES).map_err(io_err)
+fn reader(db: &Database) -> SRes<Base> {
+    Ok(Base { nodes: db.begin_read().map_err(io_err)?.open_table(NODES).map_err(io_err)?, id: new_id() })
 }
 
 struct Mover {

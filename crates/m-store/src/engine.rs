@@ -7,7 +7,7 @@
 //!
 //! Lock order: `writer`, then `shared`, then a transaction's `work`.
 use crate::overlay::{Change, Overlay};
-use crate::range::{after, after_tree, flat, Ranges, END};
+use crate::range::{after, after_tree, flat, to_after_tree, Ranges, END};
 use crate::{Bytes, SRes, Store, StoreErr};
 use std::cell::Cell;
 use std::collections::HashMap;
@@ -345,14 +345,24 @@ impl<T: Tree, L: Log> Store for Engine<T, L> {
         Ok(node as u8 + 10 * below as u8)
     }
     fn order(&self, job: u32, name: &[u8], parent: &[u8], last: &[u8], back: bool) -> SRes<Option<Bytes>> {
-        let up = flat(name, parent);
-        let (mut lo, mut hi) = (after(&up), after_tree(&up));
-        if !last.is_empty() {
-            let at = [&up, last].concat();
-            if back { hi = at } else { lo = after_tree(&at) }
+        let up = name.len() + 1 + parent.len();
+        // From behind the parent itself to behind all that is under it. `last` cuts off the part that was already seen.
+        let mut lo = Vec::with_capacity(up + last.len() + 1);
+        lo.extend_from_slice(name);
+        lo.push(0);
+        lo.extend_from_slice(parent);
+        let mut hi = after_tree(&lo);
+        if last.is_empty() {
+            lo.push(0);
+        } else if back {
+            hi = [&lo, last].concat();
+            lo.push(0);
+        } else {
+            lo.extend_from_slice(last);
+            to_after_tree(&mut lo);
         }
         let Some(mut k) = self.read().near(job, &lo, &hi, back)? else { return Ok(None) };
-        k.drain(..up.len());
+        k.drain(..up);
         let n = (self.one_sub)(&k);
         k.truncate(n);
         Ok(Some(k))

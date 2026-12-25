@@ -8,6 +8,7 @@
 //! can slip out of the transaction by accident. Unwind to the outermost TSTART and call `t_start`; a `t_rollback(job, 0)`
 //! before it does no harm. The store counts the tries itself, and after three lost ones holds other writers off.
 
+mod ahead;
 pub mod disk;
 pub mod engine;
 pub mod lock;

@@ -89,6 +89,30 @@ fn compiler(src: &[u8], found: &[Problem], file: &[u8]) -> Vec<Vec<u8>> {
     out
 }
 
+/// One error in a routine, for tools: line and column (in bytes) count from 1. The column is the one that YottaDB's compiler
+/// names. For a missing label it names none, and here it is where the label is called.
+pub struct Found { pub line: usize, pub column: usize, pub name: &'static str, pub text: String }
+
+/// One routine read from a file.
+pub struct Read { pub routine: m_parse::Routine, found: Vec<Problem> }
+pub fn read(name: &[u8], src: &[u8]) -> Read { let (routine, found) = m_parse::check_routine(name, src); Read { routine, found } }
+
+/// All errors in a routine, in the order of its lines.
+pub fn problems(r: &Read, src: &[u8]) -> Vec<Found> {
+    let mut found: Vec<&Problem> = r.found.iter().collect();
+    found.sort_by_key(|p| (p.line, p.at));
+    let lines: Vec<&[u8]> = src.split(|c| *c == b'\n').map(|l| l.strip_suffix(b"\r").unwrap_or(l)).collect();
+    found.iter().map(|p| {
+        let line = lines.get(p.line).copied().unwrap_or(b"");
+        let label = if p.code.num == codes::ACTLSTTOOLONG.num { called(line, p.at) } else if is_call(p) { label_near(line, p.at) } else { b"" };
+        let whole = String::from_utf8_lossy(&message(&MErr::with(p.code, label), b'%')).into_owned();
+        // Some texts have tabs and line breaks in them.
+        let text = whole.split_once(", ").map_or("", |w| w.1).split_whitespace().collect::<Vec<_>>().join(" ");
+        let at = if p.code.num == codes::LABELMISSING.num && !label.is_empty() { label.as_ptr() as usize - line.as_ptr() as usize } else { p.at };
+        Found { line: p.line + 1, column: at + 1, name: p.code.name, text }
+    }).collect()
+}
+
 /// What compiling gives in $ZCSTATUS: the number of the only error, or one that stands for several. Calls that lead nowhere
 /// count only when nothing else is wrong.
 fn status(found: &[Problem]) -> u32 {

@@ -144,6 +144,19 @@ fn job_numbers() {
 }
 
 /// Whatever a program does when it is killed: its locks are free, its transaction has not happened, and its jobs go on.
+/// VistA asks at sign-on how many have the database open.
+#[test]
+fn how_many() {
+    let p = Place::new(&[("P", "P W $$^%PEEKBYNAME(\"node_local.ref_cnt\",\"DEFAULT\"),! Q\nJ J W H .5 G P\nW H 3 Q\nE N $ET S $ET=\"W $EC,! H\" W $$^%PEEKBYNAME(\"x.y\",\"DEFAULT\") Q\n")]);
+    assert_eq!(text(&p.run("P")), "1\n");
+    assert_eq!(text(&p.run("J^P")), "2\n");
+    let mut t = p.talk();
+    t.say("W 6*7").hear("42");
+    assert_eq!(text(&p.run("P")), "2\n");
+    assert_eq!(text(&p.run("E^P")), ",U-NO FIELD x.y OF REGION DEFAULT,\n");
+    assert_eq!(t.end(), 0);
+}
+
 #[test]
 fn a_killed_program() {
     let p = Place::new(&[("K", "K S ^KID=0 F I=1:1:20 H .05 S ^KID=I\n S ^KID=\"done\" Q\n")]);
@@ -304,6 +317,9 @@ fn much_output() {
 
 // ---- those who are no `m` ----
 
+/// As in wire.rs: it goes up whenever what two programs say to each other changes.
+const PROTOCOL: u32 = 2;
+
 /// Port and keys as the host wrote them, the keys as bytes.
 fn address(db: &Path) -> (u16, Vec<u8>, Vec<u8>) {
     let t = std::fs::read_to_string(db.join("m.server")).unwrap();
@@ -334,14 +350,14 @@ fn a_wrong_secret() {
     let t = Instant::now();
     let mut wrong = key.clone();
     wrong[15] ^= 1;
-    for b in [greeting(&wrong, 1), greeting(&host, 1), greeting(&[0; 16], 1), b"GET / HTTP/1.1\r\nHost: localhost\r\n\r\n".to_vec()] {
+    for b in [greeting(&wrong, PROTOCOL), greeting(&host, PROTOCOL), greeting(&[0; 16], PROTOCOL), b"GET / HTTP/1.1\r\nHost: localhost\r\n\r\n".to_vec()] {
         assert_eq!(send(port, &b, false), b"", "nobody without the key hears anything");
     }
     assert!(t.elapsed() < Duration::from_secs(2), "closed at once, not after {:?}", t.elapsed());
     // Another version of m gets a reason that it can show.
     let answer = send(port, &greeting(&key, 77), false);
     assert_eq!(answer[..25], [&magic[..], &host, &[1]].concat());
-    assert!(String::from_utf8_lossy(&answer[29..]).contains("speaks protocol 1, this one 77"));
+    assert!(String::from_utf8_lossy(&answer[29..]).contains(&format!("speaks protocol {PROTOCOL}, this one 77")));
     assert_eq!(text(&p.run("P")), "runs\n");
 }
 
@@ -351,13 +367,16 @@ fn nonsense_from_a_guest() {
     let p = Place::new(&[("P", "P W \"runs\" Q\n"), ("J", "J S N=0 F I=1:1:99999 S N=N+$ZGETJPI(I,\"ISPROCALIVE\")\n W N Q\n")]);
     let _s = p.server();
     let (port, key, host) = address(&p.db());
-    let hello = [&b"m share\n"[..], &key, &1u32.to_le_bytes(), &[1]].concat();
+    let hello = [&b"m share\n"[..], &key, &PROTOCOL.to_le_bytes(), &[1]].concat();
     let yes = [&b"m share\n"[..], &host, &[0]].concat();
     let frame = |kind: u8, b: &[u8]| [&[kind][..], &(b.len() as u32).to_le_bytes(), b].concat();
     let part = |b: &[u8]| [&(b.len() as u32).to_le_bytes()[..], b].concat();
     let number = |n: i64| part(&n.to_le_bytes());
     // A program without environment or terminal that waits at a prompt, as wire.rs describes it.
-    let start = |dirs: i64| frame(1, &[number(1), number(0), number(0), part(b""), part(b""), part(b"@>"), number(dirs), part(b""), number(0), number(0), number(0), number(0)].concat());
+    let asks = |sql: i64, query: &[u8], dirs: i64| {
+        frame(1, &[number(1), number(0), number(sql), part(query), number(0), part(b""), part(b""), part(b"@>"), number(dirs), part(b""), number(0), number(0), number(0), number(0)].concat())
+    };
+    let start = |dirs: i64| asks(0, b"", dirs);
     let mut s = TcpStream::connect(("127.0.0.1", port)).unwrap();
     s.write_all(&[&hello[..], &start(0)].concat()).unwrap();
     let mut good = vec![0; yes.len() + 1];
@@ -366,6 +385,7 @@ fn nonsense_from_a_guest() {
     drop(s);
     let huge = [&[1u8][..], &u32::MAX.to_le_bytes()].concat();
     let bad: Vec<Vec<u8>> = vec![
+        asks(1, b"", 0), asks(1, b"show tables", 0), asks(1, b"\xFF\xFE", 0), asks(7, b"select", 0), [asks(1, b"show tables", 0), frame(2, b"x")].concat(),
         vec![], huge.clone(), frame(1, b""), frame(1, b"xxxx"), frame(1, &u32::MAX.to_le_bytes()), frame(9, b"abc"), start(-1), start(i64::MAX), start(3),
         [start(0), frame(4, b"1")].concat(), [start(0), frame(5, b"")].concat(), [start(0), frame(99, b"?")].concat(), [start(0), huge].concat(),
         [start(0), frame(2, &vec![b'x'; 2 << 20])].concat(), [start(0), vec![2, 200, 0, 0, 0, b'x']].concat(), [start(0), frame(4, &[7; 8]), frame(5, &[9; 4]), vec![0; 3]].concat(),

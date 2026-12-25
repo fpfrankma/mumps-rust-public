@@ -25,6 +25,8 @@ fn labels_and_levels() {
 fn errors_stay_in_their_line() {
     assert_eq!(tree(" W 1 W + W 2\n W 3"), [" (write 1) (ERROR EXPR)", " (write 3)"]);
     assert_eq!(problems(" W 1 W + W 2\n W 3"), [(1, 9, "EXPR")]);
+    // What does not belong behind a command takes that command along, with all its arguments
+    assert_eq!(tree(" W 1 W 2,3) W 4\n S A=$$F()% W 5"), [" (write 1) (ERROR SPOREOL)", " (ERROR SPOREOL)"]);
     // A FOR goes as a whole, however deep the error sits
     assert_eq!(tree(" W 1 F I=1:1:2 W 2 F J=1:1 W +"), [" (write 1) (ERROR EXPR)"]);
     // Unknown functions wait until they are evaluated

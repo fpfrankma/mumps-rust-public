@@ -1,17 +1,19 @@
 //! The program `m`: runs a routine or gives a prompt.
 
+mod check;
 mod load;
 mod program;
 mod share;
 
-use m_run::dev::{Devices, Ends};
+use m_run::dev::{std_file, Devices, Ends};
 use m_run::engine::lock;
 use m_run::{Engine, Env};
 use m_store::{DiskStore, MemStore, Store};
-use program::{work, Program};
+use program::{answer, work, Program};
 use share::client::{run, until_the_end};
 use share::host::Host;
 use share::{find, Start, Want, Way};
+use std::mem::ManuallyDrop;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
@@ -21,6 +23,11 @@ m [options] [-direct]              a prompt (YDB> or what M_PROMPT says)
 m [options] -run LABEL^ROUTINE ... runs a routine; the rest is in $ZCMDLINE
 m --db FOLDER --server             only keeps the database open for others, until --stop
 m --db FOLDER --stop               ends the program that has the database open, server or not
+m --check FILE|FOLDER ...          says what is wrong in routines without running them; exit code 1 if anything is
+m --check --leaks FILE|FOLDER ...  the same, and names variables that a routine changes for its callers without NEW
+
+m --db FOLDER --sql QUERY          answers a query about the files of VA FileMan, with tabs between the columns; it only reads.
+                                   SHOW TABLES and SHOW COLUMNS FROM a table say what there is
 
   --routines DIR[;DIR]   folders with routines (default: the current folder)
   --db FOLDER            the database; without it globals live in memory only
@@ -54,6 +61,9 @@ struct Args {
     mvts: bool,
     server: bool,
     stop: bool,
+    sql: Option<String>,
+    check: Vec<PathBuf>,
+    leaks: bool,
 }
 
 fn parse(mut it: impl Iterator<Item = String>) -> Result<Args, String> {
@@ -70,6 +80,15 @@ fn parse(mut it: impl Iterator<Item = String>) -> Result<Args, String> {
             "--db" => a.db = Some(value()?.into()),
             "--server" => a.server = true,
             "--stop" => a.stop = true,
+            "--sql" => a.sql = Some(value()?),
+            "--check" => {
+                let mut rest: Vec<String> = it.by_ref().collect();
+                let all = rest.len();
+                rest.retain(|w| w != "--leaks");
+                a.leaks = rest.len() < all;
+                if rest.is_empty() { return Err("--check needs a file or folder".into()) }
+                a.check = rest.into_iter().map(PathBuf::from).collect();
+            }
             "--load-gsa" => a.load.push((load::gsa, value()?.into())),
             "--load-zwr" => a.load.push((load::zwr, value()?.into())),
             "--tty-pipe" => { a.size.get_or_insert((66, 300)); }
@@ -82,7 +101,8 @@ fn parse(mut it: impl Iterator<Item = String>) -> Result<Args, String> {
     if a.routines.is_empty() { a.routines.push(".".into()) }
     if a.mvts && a.db.is_none() { a.db = Some("mumps.db".into()) }
     if (a.server || a.stop) && a.db.is_none() { return Err("--server and --stop need --db".into()) }
-    if (a.server || a.stop) && a.run.is_some() { return Err("--server and --stop do not run anything".into()) }
+    if (a.server || a.stop) && (a.run.is_some() || a.sql.is_some()) { return Err("--server and --stop do not run anything".into()) }
+    if a.sql.is_some() && a.run.is_some() { return Err("--sql and -run do not go together".into()) }
     Ok(a)
 }
 
@@ -107,13 +127,14 @@ fn program(a: &Args) -> Program {
     let ends = Ends::own(a.size);
     let usual = if a.mvts { "@>" } else { "YDB>" };
     Program {
-        run: a.run.clone(), cmdline: a.cmdline.clone(), prompt: std::env::var("M_PROMPT").unwrap_or(usual.into()).into_bytes(),
+        run: a.run.clone(), sql: a.sql.clone(), cmdline: a.cmdline.clone(), prompt: std::env::var("M_PROMPT").unwrap_or(usual.into()).into_bytes(),
         dirs: a.routines.clone(), dir: std::env::current_dir().unwrap_or_default(), messages: std::env::var_os("M_MESSAGES").is_some(),
-        tty: ends.tty, on_disk: ends.on_disk,
+        tty: ends.tty.filter(|_| a.sql.is_none()), on_disk: ends.on_disk,
     }
 }
 
-fn start(a: Args) -> Result<i32, String> {
+fn start(mut a: Args) -> Result<i32, String> {
+    if !a.check.is_empty() { return check::check(std::mem::take(&mut a.check), a.leaks) }
     let Some(db) = a.db.clone() else {
         let store = Arc::new(MemStore::new());
         load(&a, None, &*store)?;
@@ -152,10 +173,16 @@ fn host(a: &Args, db: &Path, eng: Arc<Engine>) -> Result<i32, String> {
 
 fn alone(a: &Args, eng: Arc<Engine>, host: Option<Arc<Host>>) -> Result<i32, String> {
     let program = program(a);
-    let ses = Arc::new(program.session(Env::default(), None));
-    let (run, console) = (program.run, program.tty.is_some_and(|t| t.real));
-    let job = eng.spawn(eng.new_job_id(), ses, |s| Ok(Devices::new(s)), move |job| work(job, run));
-    let code = job.map_err(|e| String::from_utf8_lossy(&e.text()).into_owned())?.join().ok().flatten().unwrap_or(1);
+    let console = program.tty.as_ref().is_some_and(|t| t.real);
+    let code = match &program.sql {
+        Some(q) => answer(&*eng.store, eng.new_job_id(), q, &mut *ManuallyDrop::new(std_file(1)), &mut std::io::stderr()),
+        None => {
+            let ses = Arc::new(program.session(Env::default(), None));
+            let run = program.run;
+            let job = eng.spawn(eng.new_job_id(), ses, |s| Ok(Devices::new(s)), move |job| work(job, run));
+            job.map_err(|e| String::from_utf8_lossy(&e.text()).into_owned())?.join().ok().flatten().unwrap_or(1)
+        }
+    };
     match host {
         Some(h) => {
             if console && h.has_guests() { eprintln!("m: other programs still use this database; this one ends when they do") }

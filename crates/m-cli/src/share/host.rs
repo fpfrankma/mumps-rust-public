@@ -2,7 +2,7 @@
 
 use super::secret::{same, Address};
 use super::wire::{self, halves, receive, Parts, Sender, Start, Want, MAGIC, PIECE, VERSION, WINDOW};
-use crate::program::work;
+use crate::program::{answer as answer_query, work};
 use m_run::dev::{Devices, Far};
 use m_run::engine::{lock, Halt, Why};
 use m_run::{Engine, Env};
@@ -133,6 +133,15 @@ impl Host {
         let (to, from) = halves(s);
         let mut from = BufReader::with_capacity(PIECE, from);
         let line = Arc::new(Line { to, state: Mutex::default(), news: Condvar::new(), halt: OnceLock::new() });
+        if let Some(q) = &program.sql {
+            let far = Remote(line.clone());
+            let code = answer_query(&*self.eng.store, self.eng.new_job_id(), q, &mut far.output(), &mut far.errors());
+            let _ = line.to.send(wire::EXIT, &code.to_le_bytes());
+            // As below: he hangs up when he has read it all.
+            let _ = from.read(&mut [0]);
+            line.to.hang_up();
+            return Ok(());
+        }
         let terminal = self.terminal();
         if let Some(t) = &mut program.tty { t.name.get_or_insert_with(|| format!("/dev/pts/{}", terminal.number).into_bytes()); }
         let ses = Arc::new(program.session(Env::of(env), Some(Arc::new(Remote(line.clone())))));

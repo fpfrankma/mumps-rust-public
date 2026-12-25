@@ -74,6 +74,46 @@ the order of magnitude, not a ranking.
 
 With 8 jobs on disk: 3.8-5.8 million gets per second in total, 166,000-171,000 sets, 65,000-79,000 transactions.
 
+## Keys read ahead
+
+`$ORDER` and `$QUERY` ask for one key per call, and a search in the file costs as much as reading four keys in a row. So `ahead.rs` reads the next
+keys along: 4 from the second step of a walk on, then 8, up to 64. Each thread remembers four walks, for loops in loops.
+
+- **Only from the database file.** A snapshot of it never changes; the next move makes another one with another number, and that number is
+  the only thing to check. What is newer (`mem`, `old`, the levels of a transaction) is looked at in every step as before. So a SET, KILL,
+  commit or rollback, by this job or another, cannot make a key wrong, and nothing has to be told of them.
+- **Transactions** note what the program was given, not what was read ahead. No restart comes from it.
+- **Large subtrees** are not walked through. If less than about a quarter of the keys was of use, the next steps search again, and the
+  next try comes after 4, 16, then 64 steps.
+- Not done: the same for `mem`. Its keys change with every commit, which would need the invalidation rules that this design avoids. Two smaller
+  changes helped there: `order` makes two temporary keys instead of five, and the map is searched for one end of the range, not both.
+
+Microseconds per step in M, 200,000 nodes, best of several runs in turn on a busy PC, before and after (2026-12-24):
+
+| | Before | After |
+|---|---|---|
+| `$ORDER`, nodes in the file | 1.26 | 0.61 |
+| the same, and each value read | 1.87 | 1.17 |
+| `$ORDER`, nodes still in memory | 1.28 | 0.70 |
+| the same, and each value read | 1.81 | 1.15 |
+| Backwards, in the file | 1.29 | 0.69 |
+| A loop in a loop | 1.83 | 0.91 |
+| `$ORDER` and a SET of another global | 4.78 | 4.11 |
+| `$ORDER` in a transaction | 2.96 | 2.39 |
+| Single `$ORDER`, random, in the file | 2.86 | 2.88 |
+| Single `$ORDER`, random, in memory | 1.73 | 0.95 |
+| SET | 3.43 | 3.49, and 3.42 for a second copy of the old program: noise |
+
+`tests/ahead.rs` changes the global during the walk: nodes killed or added at each place that matters, by the same job and another one, inside
+nested transactions, while the file is replaced, and at random. The random tests in `tests/model.rs` have walks too.
+Each rule in `ahead.rs`, and the ones around it, was then broken in a copy of the code, 16 faults, one at a time: the tests noticed all of them, some by
+never ending.
+
+`many_at_once` does it with 13 threads for five seconds: six walk past nodes that others write beside and below, three go through a queue that is filled
+behind and emptied in front, and counters say which key must come. About 5 million steps while the file is replaced 100 to 250 times. With one `id` for
+all states of the file it fails at once.
+
+
 ## What is promised, and tested
 
 Tested: **process kill** (TerminateProcess). Every reported commit is there and every transaction is whole.
@@ -82,7 +122,7 @@ with `Options::sync`, after the last one.
 
 | Test | Size |
 |---|---|
-| Kill rounds, on the final code | 1,000 of 1,000 good, 256,246 reported transactions; 150 more with the moment between two commits stretched (`KILL_PAUSE`) |
+| Kill rounds | 1,000 of 1,000 good, 256,246 reported transactions; again with keys read ahead: 1,000 of 1,000, 97,372 transactions; 150 more with the moment between two commits stretched (`KILL_PAUSE`) |
 | Killed while a new database is made | 600 of 600 can be opened afterwards |
 | Log cut at every byte, each byte damaged, gap between logs | all give the state after a whole commit |
 | Random operations of one job against a plain model | 1,000,000 on each store |
@@ -112,7 +152,7 @@ Larger runs: `MODEL_OPS=250000 cargo test -p m-store --test model`,
   `$TRESTART` can be lower here.
 - Writers take turns at the log, one system call for each commit, so sets do not get faster with more jobs. With
   `Options::sync` each commit syncs by itself; commits of several jobs are not combined.
-- `$ORDER` in sequence is 4 to 10 times slower than YottaDB's: each call searches from the top.
+- `$ORDER` in sequence is still slower than YottaDB's, see "Keys read ahead". The table under "Speed" is from before that change.
 - One process at a time can open a database; a second one gets an error.
 - The database file does not shrink after large kills.
 - An open transaction is held in memory. One commit can be at most 4 GB.

@@ -4,6 +4,7 @@ use std::collections::HashMap;
 use std::sync::Arc;
 
 pub fn routines() -> HashMap<Vec<u8>, Arc<[u8]>> {
-    let all: [(&str, &[u8]); 1] = [("%RSEL", include_bytes!("../../../mlib/_RSEL.m"))];
+    let all: [(&str, &[u8]); 2] =
+        [("%PEEKBYNAME", include_bytes!("../../../mlib/_PEEKBYNAME.m")), ("%RSEL", include_bytes!("../../../mlib/_RSEL.m"))];
     all.iter().map(|(n, s)| (n.as_bytes().to_vec(), Arc::from(*s))).collect()
 }

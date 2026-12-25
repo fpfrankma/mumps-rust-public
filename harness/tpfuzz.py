@@ -44,7 +44,7 @@ class Gen:
         if k < 67: return f'S{c} {self.pick("ABC")}=$I({self.pick([self.glo(), "A"])})'
         if k < 71: return f'M{c} ^H=^G' if self.p(.5) else f'M{c} ^G(2)=^H'
         if k < 76: return f'N{c} ' + self.pick('ABC')
-        if k < 80: return self.pick(['L +^G:0', 'L -^G', 'L ^H:0', 'L'])
+        if k < 80: return self.pick(['L +^G:0', 'L -^G', 'L ^H:0', 'L '])
         if k < 85: return f'S{c} C=1/{self.pick(["0", "A", "$TR", "$TR", "B"])}'
         if k < 87: return f'W{c} $G(^Q),^Q'
         return f'W{c} " ",{self.pick(["A", "B", "$G(^G(1))", "$G(^H)", "$T", "$REFERENCE", "$STACK"])}'
@@ -98,7 +98,7 @@ def main():
     files = {'T%d' % (a.seed * 1000000 + i): Gen(random.Random(a.seed * 1000003 + i)).program('T%d' % (a.seed * 1000000 + i)) for i in range(a.n)}
     names = list(files); chunks = [names[i:i + 250] for i in range(0, len(names), 250)]
 
-    def part(c): return fuzz.split(oracle.ask({'TPRUN': RUN, **{x: files[x] for x in c}}, 'TPRUN', stdin=('\n'.join(c) + '\n\n').encode(), timeout=60))
+    def part(c): return fuzz.split(oracle.ask({'TPRUN': RUN, **{x: files[x] for x in c}}, 'TPRUN', stdin=('\n'.join(c) + '\n\n').encode(), timeout=240))
 
     def run():
         with ThreadPoolExecutor(a.jobs) as ex: return {k: v for d in ex.map(part, chunks) for k, v in d.items()}

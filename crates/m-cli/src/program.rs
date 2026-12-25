@@ -3,6 +3,8 @@
 
 use m_run::dev::{Ends, Far, Tty};
 use m_run::{Env, Job, Session};
+use m_store::Store;
+use std::io::Write;
 use std::path::PathBuf;
 use std::sync::Arc;
 
@@ -10,6 +12,8 @@ use std::sync::Arc;
 pub struct Program {
     /// `-run`; None is direct mode.
     pub run: Option<Vec<u8>>,
+    /// `--sql`: a query to answer instead of running anything.
+    pub sql: Option<String>,
     pub cmdline: Vec<u8>,
     pub prompt: Vec<u8>,
     /// Folders with routines.
@@ -44,5 +48,16 @@ pub fn work(job: &mut Job, run: Option<Vec<u8>>) -> i32 {
     match run {
         Some(entry) => job.run(&entry),
         None => { let r = job.direct(); job.finish(r) }
+    }
+}
+
+/// Answers `--sql`; gives the exit code. A query is one read-only transaction and needs no job of the interpreter, only a
+/// number for the store to know it by.
+pub fn answer(store: &dyn Store, id: u32, sql: &str, out: &mut dyn Write, err: &mut dyn Write) -> i32 {
+    let a = m_sql::query(store, id, sql);
+    store.end_job(id);
+    match a {
+        Ok(a) => out.write_all(&m_sql::tabs(&a)).and_then(|_| out.flush()).is_err() as i32,
+        Err(e) => { let _ = writeln!(err, "m: {e}"); 1 }
     }
 }

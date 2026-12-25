@@ -65,7 +65,7 @@ impl P<'_> {
             out.push(cmd(None, kind));
             return Ok(());
         }
-        let has_condition = cond.is_some();
+        let (has_condition, before) = (cond.is_some(), out.len());
         for (n, (own, kind)) in self.arguments_of(word, name)?.into_iter().enumerate() {
             if n > 0 && has_condition { cond = Some(self.read_again(cond_at)?) }
             let both = match (cond.take(), own) {
@@ -74,7 +74,10 @@ impl P<'_> {
             };
             out.push(cmd(both, kind));
         }
-        if self.stop() || (out.last().is_some_and(|c| skips(&c.kind)) && self.dead_token()) { Ok(()) } else { self.bad(SPOREOL) }
+        if self.stop() || (out.last().is_some_and(|c| skips(&c.kind)) && self.dead_token()) { return Ok(()) }
+        // YottaDB drops a command when something follows that does not belong there: `W 5)` writes nothing.
+        out.truncate(before);
+        self.bad(SPOREOL)
     }
     /// Behind an IF that is false or fails without looking at any variable, YottaDB passes over one token that does not
     /// belong there: `I 0) D` is no error.

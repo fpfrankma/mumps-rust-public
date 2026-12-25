@@ -34,4 +34,5 @@ mod zfunc;
 
 pub use engine::{Engine, ZVERSION};
 pub use job::Job;
+pub use report::{problems, read, Found, Read};
 pub use session::{Env, Session};
